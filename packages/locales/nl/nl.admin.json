@@ -1,0 +1,77 @@
+{
+  "admin": {
+    "action": "Actie",
+    "booker": {
+      "tab_name": "Gebruikers"
+    },
+    "city": {
+      "active_spaces": "Actieve ruimtes",
+      "city_name": "Naam van de stad",
+      "region_name": "Naam van de regio",
+      "tab_name": "Steden"
+    },
+    "feedback": {
+      "company_name": "Organisatie",
+      "company_position": "Functie",
+      "delete_feedback": "Verwijder",
+      "feedback": "Feedback",
+      "modal": {
+        "add_button_text": "Toevoegen",
+        "company_name": "Organisatie (optioneel)",
+        "edit_button_text": "Bewerk",
+        "job_title": "Functie (optioneel)",
+        "title_add": "Nieuwe feedback toevoegen",
+        "title_edit": "Feedback bewerken",
+        "upload_user_avatar": "Upload gebruiker avatar",
+        "user_name": "Naam van de gebruiker"
+      },
+      "order": "Positie",
+      "tab_name": "Feedback",
+      "update_feedback": "Update",
+      "user_avatar": "Foto",
+      "user_name": "Naam",
+      "user_role": "Rol"
+    },
+    "highlighted": {
+      "add_new_button_text": "Nieuwe top toevoegen",
+      "description": "Drag & drop van ruimtekaarten om hun volgorde te veranderen",
+      "footer": {
+        "close_label": "Ruimtekaarten zijn bijgewerkt",
+        "revert_changes": "Wijzigingen ongedaan maken",
+        "save_changes": "Bewaar wijzigingen",
+        "save_label": "Ruimtekaarten zijn bijgewerkt"
+      },
+      "modal": {
+        "select_space": "Selecteer de ruimte",
+        "title": "Selecteer de ruimte die u wilt toevoegen als gemarkeerd"
+      },
+      "tab_name": "Uitgelichte locaties"
+    },
+    "payouts": {
+      "booking_id": "Boeking ID",
+      "iban_name": "Naam van de IBAN",
+      "iban_number": "IBAN nummer",
+      "invoice_date": "Factuurdatum",
+      "invoice_number": "Factuurnummer",
+      "payout_amount": "Uitbetalingsbedrag",
+      "payout_date": "Uitbetalingsdatum",
+      "payout_id": "Uitbetalings-ID",
+      "payout_status": "Uitbetalingsstatus",
+      "space_name": "Naam van de ruimte",
+      "tab_name": "Uitbetalingen",
+      "total_paid": "Totaal betaald",
+      "venue_name": "Naam van de locatie"
+    },
+    "records_shown": "Records getoond: {n}",
+    "space": {
+      "check_vendor": "Ga naar Host",
+      "organisation_name": "Naam van de bedrijf",
+      "space_name": "Naam van de ruimte",
+      "tab_name": "Ruimtes",
+      "venue_name": "Naam van de locatie"
+    },
+    "vendor": {
+      "tab_name": "Verhuurders"
+    }
+  }
+}

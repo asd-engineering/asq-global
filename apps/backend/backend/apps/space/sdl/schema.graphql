@@ -1,0 +1,194 @@
+enum SpaceBookingType {
+    DIRECT
+    MANUAL
+}
+type SpaceAvailability {
+    space_availability_id: Int
+    space_id: Int
+    "The space is opened from"
+    slot_from: Int!
+    "The space is closed to"
+    slot_to: Int!
+    "Whether the venue is opened or closed at the selected datetime"
+    is_opened: Boolean!
+
+    "Slot title"
+    slot_name: String
+
+    "Slot description"
+    slot_description: String
+}
+type SpaceSeo {
+    meta_title: String!
+    meta_description: String!
+    h1: String!
+    h2: String
+    description: String
+}
+type SpaceSEOExtra {
+    space_id: Int!
+    title: String!
+    description: String!
+    language: LocaleType!
+}
+type SpaceFAQ {
+    space_id: Int!
+    question: String!
+    answer: String!
+    language: LocaleType!
+}
+type Space {
+    space_id: Int!
+    space_name: String!
+    internal_name: String!
+    space_description: String
+    "System reference"
+    space_reference: Int!
+    "Parent venue object"
+    venue: Venue!
+    access_instructions: String
+    "Bookings limit amount per day for the Space. null for unlimited"
+    booking_limit: Int
+    "Space size in square meters"
+    space_size: Int
+    "If the space has a discount system"
+    has_discount: Boolean
+    discount_percentage: Int
+    discount_description: String
+    wifi_name: String
+    wifi_code: String
+    space_booking_type: SpaceBookingType!
+    "Time in hours during which the space booking can be cancelled"
+    cancellation_th: Int
+    "Time in hours before the event start the space can be booked. Current time in hours must be lower than this value for valid booking"
+    book_before_min_th: Int
+    "Time in hours before the event start the space can be booked. Current time in hours must be greater than this value for valid booking"
+    book_before_max_th: Int
+    "Time in hours the vendor is allowed to confirm or decline the booking"
+    host_approval_th: Int
+    "Space price for 2 hours"
+    short_day_price: Float
+    "Space price for 4 hours"
+    half_day_price: Float
+    "Space price for 8 hours"
+    day_price: Float
+    "Space price for 10 hours"
+    full_day_price: Float
+    "Time in minutes the vendor needs to prepare the space for event (set the required configuration etc."
+    preparation_time: Int
+    "Time in minutes the vendor needs to clean the space after the passed event"
+    service_break: Int!
+    "Space detail page URL"
+    space_url: String!
+    "Whether the space is active an is shown at the venue spaces listing"
+    is_active: Boolean!
+    min_guests: Int
+    max_guests: Int
+    space_features: [SpaceFeature]!
+    space_categories: [SpaceCategory]!
+    space_configurations: [SpaceConfiguration]!
+    space_services: [SpaceService]!
+    space_images: [Image]!
+    space_working_time: [WorkingTime]!
+    space_availability: [SpaceAvailability]!
+    organisation_name: String
+
+    "List of all synchronized space calendars for the user (user must be logged in)"
+    space_calendars: [Calendar] @show_if_auth
+
+    "Boolean if the current request user is an owner of the space"
+    is_current_user_owner: Boolean
+
+    "If the current user has active coupon applied for the given space"
+    coupon: Coupon
+
+    "If the space is added to user's favorites (for authenticated users only)"
+    is_favorite: Boolean @show_if_auth
+
+    "VAT rate from the parent organisation settings"
+    vat_rate: Int
+    "Service fee rate from the parent organisation settings"
+    service_fee_rate: Int
+
+    "The avatar image of the host. It is a venue manager (if exists) or the vendor him/herself"
+    host_avatar_link: String
+
+    is_afterpay_allowed: Boolean!
+    is_payment_options_selectable: Boolean!
+    is_highlighted: Boolean
+    is_prospect: Boolean!
+    organisation_rating: OrganisationReliabilityRating!
+    is_new: Boolean
+
+    "General SEO data for the space page"
+    seo: SpaceSeo!
+
+    "Extra SEO text for the space page"
+    seo_extra: [SpaceSEOExtra]!
+
+    "FAQs for the space page"
+    faqs: [SpaceFAQ]!
+}
+type FavoriteSpace {
+    "Current account ID"
+    account_id: Int
+    "Favorite space"
+    space: Space
+}
+input SpaceInput {
+    venue_id: Int!
+    internal_name: String
+    space_description: String
+    access_instructions: String
+    booking_limit: Int!
+    space_size: Int!
+    has_discount: Boolean!
+    discount_percentage: Int
+    discount_description: String
+    wifi_name: String
+    wifi_code: String
+    space_booking_type: SpaceBookingType!
+    cancellation_th: Int
+    book_before_min_th: Int
+    host_approval_th: Int
+    short_day_price: Float
+    half_day_price: Float
+    day_price: Float
+    full_day_price: Float
+    service_break: Int
+    label_id: Int!
+    is_afterpay_allowed: Boolean
+    is_payment_options_selectable: Boolean
+}
+input SpacesAvailabilityInput {
+    "Array of the spaces IDs to which the availability is applied to"
+    spaces_ids: [Int!]!
+
+    "The space is opened from"
+    slot_from: String!
+
+    "The space is closed to"
+    slot_to: String!
+
+    "Whether the venue is opened or closed at the selected datetime"
+    is_opened: Boolean!
+
+    "Determines from which view the request was made (true for month view, false for week view)"
+    is_month: Boolean!
+
+    "Slot closing reason"
+    reason: String
+}
+type AllCollectionSpaces {
+    result: [Space!]!
+    page: Int!
+    size: Int!
+    total_pages: Int!
+}
+input SpaceSeoDetails {
+    space_id: Int!
+    h1: String
+    h2: String
+    description: String
+    locale: LocaleType!
+}

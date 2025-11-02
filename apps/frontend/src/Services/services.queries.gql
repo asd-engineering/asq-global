@@ -1,0 +1,24 @@
+query getServicesByVenueId($venue_id: Int!, $first: Int, $skip: Int) {
+  inventory_services(venue_id: $venue_id, first: $first, skip: $skip) {
+    system_service_id
+    system_service_name
+    system_service_type
+    venue_service_id
+    description
+    price
+    vat_rate
+    is_venue
+    is_space
+    is_inventory_allowed
+    is_inventory_enabled
+    is_on_demand
+    is_enabled
+    is_mandatory
+    order_type
+    venue_service_order_type
+    max_inventory
+    related_spaces {
+      space_id
+    }
+  }
+}

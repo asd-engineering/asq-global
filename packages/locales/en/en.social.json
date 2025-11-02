@@ -1,0 +1,20 @@
+{
+  "social": {
+    "share_blog": "Share this blog",
+    "share_venue": "Share this location",
+    "share_space": "Share this space",
+    "share_facebook": "Share via Facebook",
+    "share_linkedin": "Share via LinkedIn",
+    "share_pinterest": "Share via Pinterest",
+    "share_x": "Share via X",
+    "facebook": "Facebook",
+    "google": "Google",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "links": {
+      "facebook": "https://www.facebook.com/ASQ Global",
+      "instagram": "https://www.instagram.com/asq.global",
+      "x": "https://twitter.com/asqglobal"
+    }
+  }
+}

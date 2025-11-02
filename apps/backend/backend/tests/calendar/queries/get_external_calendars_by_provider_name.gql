@@ -1,0 +1,17 @@
+query ($auth_code: String $provider_name: CalendarProviderType! $space_id: Int!) {
+    get_external_calendars_by_provider_name(
+        auth_code: $auth_code
+        provider_name: $provider_name
+        space_id: $space_id
+    ) {
+        account_id
+        space_id
+        calendar_deleted
+        is_synchronized
+        provider_name
+        profile_id
+        calendar_id
+        calendar_name
+        is_new
+    }
+}

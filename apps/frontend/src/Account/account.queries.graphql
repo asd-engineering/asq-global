@@ -1,0 +1,32 @@
+query getCompanies($company_name: String!) {
+  get_companies(company_name: $company_name) {
+    legal_name
+    coc_number
+    address
+  }
+}
+
+query organisationServiceFee($token: String!) {
+  viewerApiKey(apiKey: $token) {
+    getApiOrganisation {
+      serviceFee
+      vatRate
+    }
+  }
+}
+
+query getUserNotifications {
+    get_all_user_system_notifications {
+        event_id
+        is_enabled
+    }
+}
+
+query teamMembers {
+  all_team_members {
+    account_id
+    email
+    first_name
+    last_name
+  }
+}

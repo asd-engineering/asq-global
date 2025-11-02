@@ -1,0 +1,11 @@
+query{
+  all_finance_history{
+    payout_id
+    payout_amount
+    invoice_id
+    payout_status
+    booking_id
+    invoice_type
+    ts_created
+  }
+}

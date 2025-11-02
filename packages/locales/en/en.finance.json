@@ -1,0 +1,50 @@
+{
+  "finance": {
+    "title": "Finance",
+    "history": {
+      "document_types": {
+        "invoice": "Invoice",
+        "payout": "Payout",
+        "proof_of_payment": "Proof of payment",
+        "refund": "Refund"
+      },
+      "table": {
+        "columns": {
+          "created": "Created",
+          "document": "Document",
+          "invoice": "Number",
+          "booking": "Booking ID",
+          "amount": "Payment",
+          "status": "Status",
+          "host": "Host",
+          "invoiced": "Amount",
+          "paid": "Paid",
+          "refund": "Refund",
+          "resend_invoice": "Resend"
+        },
+        "not_found": "No history",
+        "resend_button": "Resend",
+        "resend_button_mobile": "Resend invoice"
+      },
+      "statuses": {
+        "completed": "COMPLETED",
+        "duplicated_request": "DUPLICATED REQUEST",
+        "pending": "PENDING"
+      }
+    },
+    "booking": {
+      "payouts": {
+        "title": "Payouts"
+      },
+      "invoices": {
+        "title": "Invoice"
+      },
+      "proofs": {
+        "title": "Proof of payment"
+      },
+      "refunds": {
+        "title": "Refunds"
+      }
+    }
+  }
+}

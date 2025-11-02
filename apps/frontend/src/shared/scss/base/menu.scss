@@ -1,0 +1,70 @@
+@use "src/shared/scss/base/mixins";
+@use "src/shared/scss/base/var";
+
+.menu {
+  list-style-type: none;
+
+  @media #{var.$small} {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  &-item {
+    margin-bottom: 12px;
+    padding-left: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+
+    @media #{var.$small} {
+      display: inline-flex;
+      flex-grow: 1;
+      justify-content: center;
+      margin-bottom: 0;
+      padding-left: 0;
+    }
+
+    &-link {
+      @include mixins.flex-center;
+      @include mixins.font-20px-24lh-Bold;
+      cursor: pointer;
+      user-select: none;
+
+      @media #{var.$small} {
+        width: 100%;
+        height: 100%;
+        padding: 18px 0 18px 0;
+        border-bottom: var.$border-1-dark-4;
+        @include mixins.font-12px-18lh-Bold-Upper;
+      }
+
+      &.expanded, &.router-link-exact-active {
+        color: var.$blue-1;
+
+        @media #{var.$small} {
+          border-bottom: 3px solid var.$blue-1;
+        }
+      }
+    }
+    &.sub-menu {
+      padding-left: 43px;
+      .menu-item-link {
+        @include mixins.font-18px-24lh-Regular;
+        @media #{var.$small} {
+          width: 100%;
+          height: 100%;
+          padding: 18px 0 18px 0;
+          border-bottom: var.$border-1-dark-4;
+          @include mixins.font-12px-18lh-Bold-Upper;
+        }
+      }
+      @media #{var.$small} {
+        padding-left: 0;
+      }
+    }
+  }
+}

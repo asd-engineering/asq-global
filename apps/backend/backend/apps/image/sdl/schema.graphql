@@ -1,0 +1,15 @@
+enum ImageEntityType {
+    ACCOUNT
+    ORGANISATION
+    SPACE
+    VENUE
+}
+type Image {
+    image_id: Int!
+    "ID of the entity the image belows to (space or venue)"
+    entity_id: Int!
+    entity_type: ImageEntityType!
+    "Order of the image while listing (considered `0` to be the main image)"
+    order: Int
+    image_url: String!
+}

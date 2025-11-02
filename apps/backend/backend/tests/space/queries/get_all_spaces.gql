@@ -1,0 +1,9 @@
+query {
+    get_all_spaces {
+        internal_name
+        organisation_name
+        venue {
+            venue_name
+        }
+    }
+}

@@ -1,0 +1,10 @@
+type Subscription {
+    "Track the booking with given ID updates in real-time with websockets"
+    wait_for_booking_status(
+        booking_id: Int!
+        account_id: Int
+    ): Booking
+
+    "Track notification updates in real-time with websockets"
+    unread_notifications(account_id: Int! venue_id: Int): UnreadNotificationCount!
+}

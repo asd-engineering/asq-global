@@ -1,0 +1,9 @@
+mutation DeclineBookingOffer($booking_id: Int! $reason: String!) {
+    offer_decline_by_customer (
+        booking_id: $booking_id
+        cancellation_reason: $reason
+    ) {
+        booking_id
+        booking_status
+    }
+}

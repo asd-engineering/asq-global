@@ -1,0 +1,7 @@
+query ($search_term: String!) {
+    search_helpdesk_stories(search_term: $search_term) {
+        stories {
+            story
+        }
+    }
+}

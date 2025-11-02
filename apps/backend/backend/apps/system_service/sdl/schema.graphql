@@ -1,0 +1,24 @@
+enum SystemServiceType {
+    FACILITY
+    CATERING
+    HUMAN_RESOURCE
+}
+enum SpaceOrderItemType {
+    "The service price is for arrangement"
+    ARRANGEMENT
+
+    "The service price is for one hour of usage"
+    PER_HOUR
+
+    "The service price is for each item"
+    PER_ITEM
+
+    "The service price is for each item or for one hour of usage"
+    PER_ITEM_OR_PER_HOUR
+
+    "The service price is for each person in the meeting"
+    PER_PERSON
+
+    "The service price is fixed"
+    STATIC
+}

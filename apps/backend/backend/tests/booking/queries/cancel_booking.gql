@@ -1,0 +1,18 @@
+mutation BookingCancelling($booking_id: Int!, $cancellation_reason: String! $only_updates: Boolean) {
+    booking_cancelling(
+        booking_id: $booking_id
+        cancellation_reason: $cancellation_reason
+        only_updates: $only_updates
+    ) {
+        booking_id
+        cancellation_reason
+        booking_meta {
+            venue_working_time {
+                week_day
+                open_time
+                close_time
+            }
+        }
+        is_deleted
+    }
+}

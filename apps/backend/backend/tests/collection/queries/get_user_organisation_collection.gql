@@ -1,0 +1,10 @@
+query {
+    get_user_organisation_collection {
+        collection_id
+        collection_name
+        logo {
+            image_url
+            image_id
+        }
+    }
+}

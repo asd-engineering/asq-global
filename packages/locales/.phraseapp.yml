@@ -1,0 +1,261 @@
+phraseapp:
+  access_token: 379d670c9a42bfd34c37672c97e5a0dd324b1f25be5f74eab4e8072e44427af6
+  file_format: nested_json
+  project_id: 1829a04a4f4f95914a14aab3d0f32a74
+  defaults:
+    keys/list:
+      sort: "updated_at"
+      order: "desc"
+  push:
+    sources:
+    - file: ./en/en.<tag>.json
+      params:
+        locale_id: 08f48688b1c05aea6036b6bce3caf290
+        update_translations: false
+  pull:
+    targets:
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "another_browser"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "booking"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "booking_calendar"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "booking_summary"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "burger_menu"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "chat"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "code_verify"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "common"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "components"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "customer"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "customer_bookings"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "day_names"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "email"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "email_verified"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "filter"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "header"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "home"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "inventory_management"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "login"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "notifications"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "onboarding"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "profile"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "services"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "shared"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "signup"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "signup_email"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "sms"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "social"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "space"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "spaces"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "status_pages"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "vendor_bookings"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "vendor_services"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "venue_settings"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290
+      -
+        file: "./<locale_code>/<locale_name>.<tag>.json"
+        params:
+          tag: "venue"
+          encoding: "UTF-8"
+          include_empty_translations: true
+          fallback_locale_id: 08f48688b1c05aea6036b6bce3caf290

@@ -1,0 +1,5 @@
+query ($article_slug: String! $preview: Boolean!) {
+    get_blog_article(article_slug: $article_slug preview: $preview) {
+        story
+    }
+}

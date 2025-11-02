@@ -1,0 +1,119 @@
+query getVenue($slug: String!) {
+  specific_instance_by_slug(slug: $slug){
+    ...on Venue{
+      venue_id
+      venue_name
+      venue_description
+      venue_rules
+      venue_geo {
+        longitude
+        latitude
+        city {
+          seo_entity_name
+          seo_entity_slug
+        }
+        region {
+          seo_entity_name
+          seo_entity_slug
+        }
+        address
+        postal_code
+      }
+      collection {
+        collection_name
+        has_public_page
+        slug
+      }
+      allow_customer_catering
+      contact_phone
+      contact_email
+      host_avatar_link
+      is_active
+      venue_slug
+      venue_url
+      venue_type
+      venue_images {
+        image_url
+      }
+      working_time {
+        week_day
+        open_time
+        close_time
+      }
+      venue_services {
+        venue_service_id
+        system_service_id
+        system_service_name
+        system_service_type
+        price
+        vat_rate
+        description
+        is_inventory_enabled
+        is_on_demand
+        is_enabled
+        max_inventory
+        is_inventory_allowed
+        is_vendor_manageable
+        is_venue
+        is_always_on_demand
+        order_type
+        venue_service_order_type
+        allow_on_demand
+        is_space
+        expect_quantity
+      }
+      venue_spaces {
+        space_id
+        space_name
+        internal_name
+        space_description
+        space_reference
+        access_instructions
+        space_url
+        space_size
+        half_day_price
+        space_booking_type
+        is_favorite
+        is_afterpay_allowed
+        space_images {
+          image_url
+        }
+        space_categories {
+          category_id
+        }
+        space_features {
+          feature_id
+        }
+        min_guests
+        max_guests
+        is_highlighted
+        is_new
+      }
+      venue_features {
+        feature_id
+        feature_type
+        feature_name
+        description
+      }
+      venue_meta_title
+      venue_meta_description
+      organisation_rating {
+        score
+      }
+    }
+  }
+}
+
+query getVenueTags($slug: String!) {
+  specific_instance_by_slug(slug: $slug){
+    ...on Venue{
+      venue_id
+      venue_tags {
+        tag_id
+        importance
+        nl
+        en
+      }
+    }
+  }
+}

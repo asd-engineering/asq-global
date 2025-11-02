@@ -1,0 +1,10 @@
+mutation AddCoupon($input: CouponCreationInput!) {
+    add_coupon(input: $input) {
+        space {
+            space_id
+        }
+        coupon_id
+        is_active
+        coupon_code
+    }
+}

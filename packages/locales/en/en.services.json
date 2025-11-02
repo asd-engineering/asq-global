@@ -1,0 +1,22 @@
+{
+  "services": {
+    "button_label_available": "AVAILABLE",
+    "button_label_disabled": "DISABLED",
+    "price_input": {
+      "advertised_price_label": "advertised price (excl. {n}VAT)",
+      "asking_price_label": "your asking price (excl. {n}VAT)",
+      "final_price_label": "final price (incl. {n}VAT)",
+      "service_fee_label": "service fee"
+    },
+    "table": {
+      "labels": {
+        "inventory": "INVENTORY",
+        "mandatory": "MANDATORY",
+        "name": "NAME",
+        "price": "PRICE",
+        "space": "SPACE",
+        "status": "STATUS"
+      }
+    }
+  }
+}

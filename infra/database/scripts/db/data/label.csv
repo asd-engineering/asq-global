@@ -1,0 +1,2 @@
+label_id,label_name,domain,scheme,host
+1,asq_global,http://localhost:3000,http,localhost:3000

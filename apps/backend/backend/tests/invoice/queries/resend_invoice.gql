@@ -1,0 +1,5 @@
+mutation (
+    $invoice_id: String!
+) {
+    resend_invoice(invoice_id: $invoice_id) {result}
+}

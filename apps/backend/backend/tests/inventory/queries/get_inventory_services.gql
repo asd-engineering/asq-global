@@ -1,0 +1,21 @@
+query InventoryServices (
+    $venue_id: Int!,
+    $pagination: Pagination
+) {
+    inventory_services (
+        venue_id: $venue_id,
+        pagination: $pagination
+    ) {
+        system_service_id
+        system_service_name
+        venue_service_id
+        is_mandatory
+        max_inventory
+        is_venue
+        is_space
+        related_spaces {
+            space_id
+            space_name
+        }
+    }
+}

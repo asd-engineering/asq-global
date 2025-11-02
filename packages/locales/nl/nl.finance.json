@@ -1,0 +1,50 @@
+{
+  "finance": {
+    "title": "Finance",
+    "history": {
+      "document_types": {
+        "invoice": "Factuur",
+        "payout": "De nota van je afrekening",
+        "proof_of_payment": "Betalingsbewijs",
+        "refund": "Creditnota"
+      },
+      "table": {
+        "columns": {
+          "created": "Aangemaakt op",
+          "document": "Document",
+          "invoice": "Nummer",
+          "booking": "Boeking ID",
+          "amount": "Uitbetaling",
+          "status": "Status",
+          "host": "Host",
+          "invoiced": "Bedrag",
+          "paid": "Betaald",
+          "refund": "Terugbetaling",
+          "resend_invoice": "Stuur rekening opnieuw"
+        },
+        "not_found": "Geen geschiedenis",
+        "resend_button": "Opnieuw sturen",
+        "resend_button_mobile": "Stuur opnieuw"
+      },
+      "statuses": {
+        "completed": "COMPLETED",
+        "duplicated_request": "DUPLICATED REQUEST",
+        "pending": "WACHTEN"
+      }
+    },
+    "booking": {
+      "payouts": {
+        "title": "Payouts"
+      },
+      "invoices": {
+        "title": "Invoice"
+      },
+      "proofs": {
+        "title": "Betalingsbewijs"
+      },
+      "refunds": {
+        "title": "Refunds"
+      }
+    }
+  }
+}

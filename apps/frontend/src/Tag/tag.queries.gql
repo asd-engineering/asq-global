@@ -1,0 +1,8 @@
+query getAllTags {
+  get_all_tags {
+    tag_id
+    importance
+    nl
+    en
+  }
+}

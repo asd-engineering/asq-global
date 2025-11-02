@@ -1,0 +1,7 @@
+{
+  "another_browser": {
+    "continue": "Continue with this browser",
+    "label_header": "It seems you are using a different browser now",
+    "label_info": "You were successfully authorized in a previous browser. If you want to continue in this browser just click the button below or go back to the previous browser"
+  }
+}

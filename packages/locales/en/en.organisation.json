@@ -1,0 +1,28 @@
+{
+  "organisation": {
+    "buttons": {
+      "search": "Search & Filter",
+      "show_all_spaces": "Show all",
+      "venue_page_btn": "Part of"
+    },
+    "editing_page": {
+      "about_us": "About us (max. 500 characters)",
+      "about_us_placeholder": "Write something about your collection and why you let spaces",
+      "company_name_label": "Company name",
+      "preview_tip": "Page preview available only after page activation",
+      "promo_text": "Promo text",
+      "promo_text_placeholder": "Introduce your collection, write about what makes the spaces you let attractive",
+      "social_links": "Social media links",
+      "social_links_popup": "Please add links to your social networks in the block below"
+    },
+    "errors": {
+      "collection_logo": {
+        "missing": "Please, upload the collection logo"
+      }
+    },
+    "meet": "Rent special and unique meeting locations at ",
+    "spaces_title": "Active Spaces in {venue_name}",
+    "spaces_title_all": "All active Spaces of {collection_name}",
+    "venues_title": "Venues of {0} available in:"
+  }
+}

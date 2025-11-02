@@ -1,0 +1,110 @@
+//Fonts
+$roboto: Roboto,
+sans-serif;
+
+//Media Query
+$small-px: 960px;
+$x-large-px: 1280px;
+$small-base: '(min-width: 960px)';
+$small: '(max-width: 960px)';
+$small-s: '(max-width: 400px)';
+$small-m: '(min-width: 400px) and (max-width: 960px)';
+$medium: '(min-width: 961px) and (max-width: 1200px)';
+$medium-s: '(min-width: 961px) and (max-width: 1024px)';
+$medium-m: '(min-width: 1025px) and (max-width: 1100px)';
+$medium-l: '(min-width: 1101px) and (max-width: 1200px)';
+$large: '(min-width: 1201px) and (max-width: 1360px)';
+$large-m: '(min-width: 1201px) and (max-width: 1280px)';
+$x-large: '(min-width: 1280px)';
+
+//Colors
+$white: white;
+$gray-bg: #FAFAFA;
+$gray-border: #E5E5E5;
+
+$dark-1: #000000;
+$dark-2: #3D3D3D;
+$dark-3: #969696;
+$dark-4: #E5E5E5;
+$dark-5: #F6F6F6;
+$dark-6: #686868;
+$dark-7: #b0b0b0;
+$dark-8: #cecece;
+
+$blue-1: #009FE3;
+$blue-2: #0190CE;
+$blue-3: #A6DFF7;
+$blue-4: #D7F3FF;
+$blue-5: #43ddff;
+$blue-6: #7BF2E4;
+$blue-7: #0070a1;
+
+
+$green-1: #00E384;
+$green-2: #C0F8DD;
+$green-3: #BEFFE4;
+$green-4: #4CB23A;
+$green-5: #006400;
+
+$red-1: #DA3636;
+$red-2: #FF4B4B;
+$red-3: #FFE8E8;
+
+$yellow-1: #F9C50D;
+$yellow-2: #FCF5D1;
+$yellow-3: #FFF615;
+
+$pink-1: #ff28b6;
+$pink-bg: #FFE8E8;
+
+// Theme
+$home-subtitle: #52575a;
+$home-footer-text: #1c1d1e;
+
+// Shadows
+$shadow-dark-1: 0 2px 4px rgba(0, 0, 0, 0.08);
+$shadow-dark-2: 0 4px 10px rgba(0, 0, 0, 0.18);
+$shadow-dark-3: 0 -2px 10px rgba(0, 0, 0, 0.1);
+$shadow-dark-4: 0 15px 30px rgba(0, 0, 0, .12);
+$shadow-dark-5: 0 8px 35px rgba(0, 0, 0, 0.12);
+$shadow-dark-6: 5px 10px 10px rgba(0, 0, 0, 0.1);
+$shadow-dark-7: 0px 0px 15px rgba(0, 0, 0, 0.3);
+$shadow-blue-1: 0 2px 8px rgba(0, 159, 227, 0.15);
+$shadow-blue-2: 0 4px 11px rgba(0, 159, 227, 0.5);
+$shadow-blue-3: 0 0 30px 10px rgba(0, 159, 227, 0.2);
+$shadow-red-1: 0 4px 18px rgba(218, 54, 54, 0.2);
+$shadow-red-2: 0 2px 8px rgba(218, 54, 54, 0.2);
+
+// Box shadows
+$box-shadow-down: 0 2px 5px -2px rgba(0, 0, 0, 0.23);
+$box-shadow-up: 0 -3px 6px rgba(0,0,0,0.16);
+
+// Shared vars
+$calendar-day-offset-left: 39px;
+$calendar-day-offset-right: 0;
+
+// Border
+$border-05-dark-3: 0.5px solid $dark-3;
+$border-1-blue-1: 1px solid $blue-1;
+$border-1-blue-2: 1px solid $blue-2;
+$border-1-blue-3: 1px solid $blue-3;
+$border-1-blue-4: 1px solid $blue-4;
+$border-1-dark-1: 1px solid $dark-1;
+$border-1-dark-3: 1px solid $dark-3;
+$border-1-dark-4: 1px solid $dark-4;
+$border-1-dark-5: 1px solid $dark-5;
+$border-1-gray: 1px solid $gray-border;
+$border-1-red-1: 1px solid $red-1;
+$border-1-red-3: 1px solid $red-3;
+$border-1-white: 1px solid $white;
+$border-2-white: 2px solid $white;
+$border-2-blue-1: 2px solid $blue-1;
+$border-2-blue-2: 2px solid $blue-2;
+$border-2-blue-3: 2px solid $blue-3;
+$border-2-blue-4: 2px solid $blue-4;
+$border-2-dark-3: 2px solid $dark-3;
+$border-2-dark-4: 2px solid $dark-4;
+$border-2-gray: 2px solid $gray-border;
+$border-3-blue-1: 3px solid $blue-1;
+$border-3-dark-3: 3px solid $dark-3;
+$border-3-dark-7: 3px solid $dark-7;

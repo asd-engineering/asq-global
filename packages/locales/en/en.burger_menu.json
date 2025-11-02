@@ -1,0 +1,9 @@
+{
+  "burger_menu": {
+    "button_label_menu": "Menu",
+    "button_label_signin": "Log in",
+    "button_label_sign_up": "Sign up",
+    "label_create_your_account": "Create your account with ASQ Global",
+    "label_signin": "Already have an account?"
+  }
+}

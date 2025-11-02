@@ -1,0 +1,25 @@
+[project]
+name = "asq-global-workspace"
+version = "0.1.0"
+description = "Workspace configuration for the ASQ Global monorepo."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "Proprietary" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+respect-gitignore = true
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+strict_optional = true

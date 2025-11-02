@@ -1,0 +1,64 @@
+enum OrderItemType {
+    CONFIGURATION
+    CUSTOM
+    SERVICE
+    SPACE
+    VENUE
+}
+enum OrderItemStatusType {
+    CANCELLED
+    DECLINED
+    DRAFT
+    EXPIRED
+    PAID
+    PAYMENT_PROCESSING
+    PENDING
+    REFUNDED
+}
+type OrderItem {
+    order_item_id: Int!
+    "Reference ID to the entity. If the order_item_type is `SPACE` then `reference_id` is the ID to that space entity"
+    reference_id: Int
+    order_item_type: OrderItemType!
+    "The name of the system service (only for type `SERVICE` else null)"
+    service_name: String
+    "The type of the system service (only for type `SERVICE` else null)"
+    service_type: SystemServiceType
+    invoice_id: Int
+    payment_id: Int
+    credit_note_id: Int
+    payout_id: Int
+    is_mandatory: Boolean!
+    "The order item price excluding VAT and service fee"
+    order_item_price: Float!
+    "The rate of the service fee applied to the order item price"
+    service_fee_rate: Int!
+    "The service fee value"
+    service_fee: Float!
+    "The rate of the VAT applied to the order item"
+    vat_rate: Int!
+    "The VAT value"
+    vat: Float!
+    "Order item price with VAT and service fee"
+    order_item_total: Float!
+    "If the discount was applied to the original item price"
+    discount_applied: Boolean!
+    "The rate of the discount (if any applied else null)"
+    discount_rate: Int
+    "The order item discount value"
+    discount: Float!
+    quantity: Int
+    order_item_status: OrderItemStatusType!
+    order_item_name: String
+    order_item_description: String
+}
+type OrderItemPreliminaryCalculation {
+    reference_id: Int
+    order_item_price_with_service_fee_vat_excl: Float!
+    order_item_total: Float!
+}
+input OrderItemCalculationInput {
+    order_item_type: OrderItemType!
+    reference_id: Int!
+    quantity: Int
+}

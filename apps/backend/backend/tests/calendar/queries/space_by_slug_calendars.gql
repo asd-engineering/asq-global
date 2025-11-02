@@ -1,0 +1,20 @@
+query ($slug: String!) {
+    specific_instance_by_slug(slug: $slug) {
+        ... on Space {
+            space_calendars{
+                account_id
+                space_id
+                calendar_deleted
+                is_synchronized
+                provider_name
+                profile_id
+                calendar_id
+                calendar_name
+            }
+        }
+        ... on Venue {
+            venue_id
+            venue_name
+        }
+    }
+}

@@ -1,0 +1,18 @@
+query ($slug: String!) {
+    specific_instance_by_slug(
+        slug: $slug
+    ) {
+        ...on Venue {
+            venue_id
+            organisation_rating {
+                score
+            }
+        }
+        ...on Space {
+            space_id
+            organisation_rating {
+                score
+            }
+        }
+    }
+}

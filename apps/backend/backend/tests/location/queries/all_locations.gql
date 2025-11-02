@@ -1,0 +1,24 @@
+query AllLocations (
+    $entity_type: LocationType! $pagination: Pagination $location: LocationInput
+) {
+    get_all_locations(entity_type: $entity_type pagination: $pagination location: $location) {
+      result {
+          seo_entity_id
+          seo_entity_name
+          seo_entity_type
+          seo_entity_slug
+          counter
+          cities {
+              result {
+                  seo_entity_name
+              }
+          }
+          venues {
+              result {
+                  venue_name
+              }
+          }
+      }
+      total_pages
+    }
+}

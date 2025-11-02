@@ -1,0 +1,10 @@
+space_configuration_id,configuration_type
+1,BLOCK
+2,U_SHAPE
+3,THEATRE
+4,CLASSROOM
+5,CIRCLE
+6,OPEN_SPACE
+7,COCKTAIL
+8,INFORMAL
+9,BANQUET

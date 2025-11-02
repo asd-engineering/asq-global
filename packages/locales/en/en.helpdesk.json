@@ -1,0 +1,49 @@
+{
+  "helpdesk": {
+    "categories": {
+      "about-we-meet": {
+        "description": "Information about ASQ Global",
+        "image": "https://media.asq.global/gallery/assets/home/logo_no_bg_QhDEwEbv.png?tr=w-380",
+        "stories_header": "Articles on: About ASQ Global"
+      },
+      "general": {
+        "description": "General information for all",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-general_PSj7HrOzi.png?tr=w-380",
+        "stories_header": "Articles on: General"
+      },
+      "general-conditions": {
+        "description": "General terms and conditions of ASQ Global",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-general-conditions_XD8PsW1oC.png?tr=w-380",
+        "stories_header": "Articles on: General Conditions"
+      },
+      "landlords": {
+        "description": "Frequently asked questions by landlords",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-landlords__q9yPMsz0.png?tr=w-380",
+        "stories_header": "Articles on: Landlords"
+      },
+      "tenants": {
+        "description": "Frequently asked questions by tenants",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-tenants_8MIHBbMP7Z.png?tr=w-380",
+        "stories_header": "Articles on: Tenants"
+      }
+    },
+    "description": "Explore FAQs, guides, and tutorials to make the most of our services",
+    "footer": {
+      "chat": "Chat with us",
+      "email": "Send us an e-mail",
+      "title": "Didn't find what you were looking for?"
+    },
+    "meta": {
+      "description": "Find answers to common questions and get support in our comprehensive Helpdesk. Explore FAQs, guides, and tutorials to make the most of our services.",
+      "title": "Helpdesk | ASQ Global"
+    },
+    "no_stories": {
+      "description": "Sorry but we couldn't find any articles in this category. We're constantly updating our Helpdesk, so please check back later.",
+      "title": "No articles found"
+    },
+    "search_no_results_text": "No articles found",
+    "search_placeholder": "Search in our Helpdesk",
+    "subtitle": "Find answers to common questions and get support in our comprehensive Helpdesk",
+    "title": "How can we help you?"
+  }
+}

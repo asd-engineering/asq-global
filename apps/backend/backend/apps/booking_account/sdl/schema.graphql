@@ -1,0 +1,14 @@
+input PhoneNumber {
+    formatted_number: String!
+    region_code: String!
+    phone_usage_type: String!
+}
+
+input PayerInput {
+    email: String!
+    full_name: String!
+    phone_number: PhoneNumber
+    booking_id: Int!
+    organisation: String
+    address: String
+}

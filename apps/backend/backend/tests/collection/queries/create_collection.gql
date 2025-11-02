@@ -1,0 +1,13 @@
+mutation CreateCollection($input: CollectionInput!) {
+    create_collection (input: $input) {
+        collection_id
+        about_us
+        collection_name
+        promo_text
+        website
+        social_media {
+            social_media_link
+        }
+        has_public_page
+    }
+}

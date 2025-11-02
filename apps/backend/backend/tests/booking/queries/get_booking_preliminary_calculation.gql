@@ -1,0 +1,18 @@
+mutation GetBookingPreliminaryCalculation($input: BookingPreliminaryCalculationInput!) {
+    get_booking_preliminary_calculation (
+        input: $input
+    ) {
+        space_price
+        configuration_price
+        order_items {
+            reference_id
+            order_item_total
+        }
+        total_vat_excl
+        vat_21
+        vat_9
+        total_vat
+        total_vat_incl
+        discount
+    }
+}

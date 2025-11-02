@@ -1,0 +1,20 @@
+{
+    "type": "user.updated",
+    "user": {
+        "id": "990644d7-dfc5-4c21-a05a-263c013d26d0",
+        "role": "user",
+        "created_at": "2021-11-25T16:52:05.193113Z",
+        "updated_at": "2021-11-25T16:55:12.694125Z",
+        "last_active": "2021-11-25T16:52:05.193113Z",
+        "banned": false,
+        "online": true,
+        "account_role": "customer",
+        "name": "John Doe",
+        "email": "john.doe@asq.global",
+        "phone": "+1000000000",
+        "account_id": "2140",
+        "avatar_link": "https://lh3.googleusercontent.com/a-/AOh14GiwmK-9u-eZ8K8iei6csTMwSSLjMQdkp2oW17_iiQ=s96-c"
+    },
+    "created_at": "2021-11-25T16:55:12.69658385Z",
+    "members": []
+}

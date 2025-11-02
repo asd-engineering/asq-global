@@ -1,0 +1,13 @@
+mutation addFavoriteSpace($spaceId: Int!) {
+    favor_space (space_id: $spaceId) {
+        space {
+            space_id
+        }
+    }
+}
+
+mutation removeFavoriteSpace($spaceId: Int!) {
+    remove_space_from_favorites (space_id: $spaceId) {
+        result
+    }
+}

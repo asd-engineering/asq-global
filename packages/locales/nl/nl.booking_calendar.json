@@ -1,0 +1,16 @@
+{
+  "booking_calendar": {
+    "input_checkbox_booked_label": "Alleen \"geboekt\"",
+    "label_create_offer": "Maak een offerte",
+    "label_customers": "Klanten",
+    "label_google_sync": "Je kalender synchroniseren",
+    "label_info_empty_bookings": "je hebt momenteel geen boekingen. Waarom deel je geen publieke link op social media?",
+    "label_manage_availability": "Beschikbaarheid managen",
+    "label_spaces_list": "Getoonde ruimten",
+    "label_stats_cancelled_number": "Geannuleerd",
+    "label_stats_expired_number": "Verlopen",
+    "label_stats_optional_number": "Optie",
+    "label_stats_paid_number": "Betaald",
+    "label_stats_pending_number": "In behandeling"
+  }
+}

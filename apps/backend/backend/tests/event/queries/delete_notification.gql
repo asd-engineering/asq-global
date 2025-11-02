@@ -1,0 +1,7 @@
+mutation ($event_notification_id: Int!) {
+    delete_notification (event_notification_id: $event_notification_id) {
+        event_notification_id
+        account_id
+        is_deleted
+    }
+}

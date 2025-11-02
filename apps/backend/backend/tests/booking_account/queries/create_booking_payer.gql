@@ -1,0 +1,11 @@
+mutation (
+    $input: PayerInput!
+) {
+    create_booking_payer (input: $input) {
+        account_id
+        first_name
+        last_name
+        email
+        organisation_id
+    }
+}

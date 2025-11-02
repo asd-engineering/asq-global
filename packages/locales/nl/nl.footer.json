@@ -1,0 +1,48 @@
+{
+  "footer": {
+    "security_policy": {
+      "action": "Actie:",
+      "conclusion": {
+        "content": "Door dit beleid te volgen, helpen ethische hackers de veiligheid van de systemen en bedrijfsmiddelen van het bedrijf te waarborgen. Als je vragen hebt over dit beleid of de procedures voor het melden van kwetsbaarheden, neem dan contact op met de betreffende afdeling.",
+        "title": "Conclusie:"
+      },
+      "confidentiality": {
+        "content": "Ethische hackers moeten de vertrouwelijkheid bewaren van alle informatie die ze verkrijgen tijdens beveiligingsbeoordelingen en mogen geen informatie vrijgeven aan onbevoegde partijen. Dit omvat het rapporteren van kwetsbaarheden, de methoden die worden gebruikt om ze te identificeren en alle informatie die tijdens de beoordeling wordt verkregen.",
+        "title": "Vertrouwelijkheid:"
+      },
+      "definition": "Definitie:",
+      "introduction": {
+        "content": "Dit beleid beschrijft de procedures en richtlijnen voor ethische hackers bij het uitvoeren van beveiligingsbeoordelingen voor het bedrijf. Ethische hackers zijn verantwoordelijk voor het identificeren van mogelijke zwakke plekken in de beveiliging van de systemen en infrastructuur van het bedrijf en het tijdig en professioneel rapporteren van deze bevindingen.",
+        "title": "Inleiding:"
+      },
+      "levels": {
+        "content": "De volgende 5 niveaus geven de ernst aan van de problemen die tijdens een beveiligingsbeoordeling zijn gevonden, en de juiste actie die door de ethische hacker moet worden ondernomen:",
+        "level_five_action": "De ethische hacker moet de bevinding onmiddellijk melden aan de relevante afdeling en nauw samenwerken met de afdeling om ervoor te zorgen dat het probleem zo snel mogelijk wordt aangepakt. Het bedrijf kan ook eisen dat de ethische hacker passende maatregelen neemt om het risico te beperken totdat een permanente oplossing kan worden geïmplementeerd.",
+        "level_five_definition": "Kwesties die een onmiddellijk en aanzienlijk risico vormen voor het bedrijf en zijn activa en die onmiddellijke actie vereisen.",
+        "level_five_title": "Niveau 5: Kwetsbaarheid in Noodsituaties",
+        "level_four_action": "De ethische hacker moet de bevinding onmiddellijk rapporteren aan de betreffende afdeling, een gedetailleerde aanbeveling voor herstel geven en nauw samenwerken met de afdeling om ervoor te zorgen dat het probleem zo snel mogelijk wordt aangepakt.",
+        "level_four_definition": "Kwesties die een kritiek risico vormen voor het bedrijf en zijn activa en die mogelijk aanzienlijke schade kunnen veroorzaken.",
+        "level_four_title": "Niveau 4: Kritieke Kwetsbaarheid",
+        "level_one_action": "De ethische hacker moet de bevinding rapporteren aan de betreffende afdeling en een aanbeveling doen voor herstel.",
+        "level_one_definition": "Kwesties met een laag risico voor het bedrijf en zijn activa.",
+        "level_one_title": "Niveau 1: Geringe Kwetsbaarheid",
+        "level_three_action": "De ethische hacker moet de bevinding onmiddellijk rapporteren aan de relevante afdeling, een gedetailleerde aanbeveling voor herstel geven en opvolgen om ervoor te zorgen dat het probleem met prioriteit wordt aangepakt.",
+        "level_three_definition": "Kwesties die een aanzienlijk risico inhouden voor het bedrijf en zijn activa.",
+        "level_three_title": "Niveau 3: Aanzienlijke Kwetsbaarheid",
+        "level_two_action": "De ethische hacker moet de bevinding rapporteren aan de relevante afdeling, een aanbeveling voor herstel geven en opvolgen om ervoor te zorgen dat het probleem tijdig wordt aangepakt.",
+        "level_two_definition": "Kwesties met een matig risico voor het bedrijf en zijn activa.",
+        "level_two_title": "Niveau 2: Matige Kwetsbaarheid",
+        "title": "Niveaus van problemen:"
+      },
+      "requirements": {
+        "content": "Alle bevindingen moeten op een professionele en beknopte manier worden gerapporteerd met behulp van het standaard rapportagesjabloon van het bedrijf. Het rapport moet de volgende informatie bevatten:",
+        "requirement_four": "Bewijs van de kwetsbaarheid (bijv. schermafbeeldingen, logbestanden)",
+        "requirement_one": "Een beschrijving van de kwetsbaarheid",
+        "requirement_three": "Aanbevelingen voor herstel",
+        "requirement_two": "Het risiconiveau van de kwetsbaarheid",
+        "title": "Rapportagevereisten:"
+      },
+      "title": "ASQ Global B.V. Veiligheidsbeleid"
+    }
+  }
+}

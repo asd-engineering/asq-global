@@ -1,0 +1,24 @@
+{
+  "tag": {
+    "errors": {
+      "already_exists": "Tag met deze naam bestaat al"
+    },
+    "modal": {
+      "button_text": "Toevoegen",
+      "choose_tag": "Kies een tag",
+      "create_new_text": "of maak nieuwe",
+      "tag_dutch_name_label": "Tagnaam in het Nederlands",
+      "tag_english_name_label": "Tagnaam in het Engels",
+      "tag_importance_label": "Stel de tag belangrijkheid waarde in (van 1 tot 10)",
+      "title": "Nieuwe locatie tag toevoegen"
+    },
+    "onboarding": {
+      "description": "Versterk je locatie door te kiezen uit een lijst met standaardtags om je bedrijf nauwkeurig weer te geven. Vergroot je zichtbaarheid, categoriseer je aanbod en maak moeiteloos contact met het juiste publiek. Pas je locatie aan met tags die je unieke identiteit en aanbod weerspiegelen.",
+      "error_message": "Selecteer ten minste 3 tags",
+      "list_title": "Selecteer minstens 3 tags uit de onderstaande lijst. Hoe meer tags u selecteert, hoe meer doelgroepen je locatie kunnen zien",
+      "title": "Pas je locatie aan: Selecteer tags voor uw bedrijf"
+    },
+    "title": "Tags",
+    "venue_page_button": "{tag} {city}"
+  }
+}

@@ -1,0 +1,65 @@
+enum CalendarProviderType {
+    apple
+    exchange
+    google
+    live_connect
+    office365
+}
+type CalendarAuthCodeLink {
+    "Auth link to proceed to Cronofy auth code fetching"
+    auth_code_link: String!
+}
+type Calendar {
+    account_id: Int
+    calendar_id: String!
+    calendar_name: String
+    calendar_deleted: Boolean!
+    is_synchronized: Boolean!
+    is_new: Boolean!
+    profile_id: String!
+    profile_name: String
+    provider_name: String
+    space_id: Int
+    ts_last_sync: Int
+}
+input CalendarAuthCodeInput {
+    "Calendar provider name chosen by the user"
+    provider_name: CalendarProviderType!
+
+    space_id: Int! @owner
+}
+
+type CalendarDataSpaceBooking {
+    space_id: Int!
+    space_name: String!
+    space_main_image: String!
+    booking_limit: Int!
+    booking_id: Int!
+    booking_start: String!
+    booking_end: String!
+    slot_start: String!
+    slot_end: String!
+    booking_status: BookingStatus!
+    order_state: OrderStateType!
+    closed_labels: [Int!]
+}
+type CalendarDataSpaceAvailability {
+    space_id: Int!
+    slot_from: String!
+    slot_to: String!
+    slot_name: String
+    is_opened: Boolean!
+    slot_description: String
+    closed_labels: [Int!]
+}
+type SpaceCalendarData {
+    day: String!
+    is_in_current_week: Boolean!
+    is_in_another_month: Boolean!
+    is_today: Boolean!
+    is_day_partially_closed: Boolean!
+    is_day_fully_closed: Boolean!
+    space_bookings: [CalendarDataSpaceBooking!]
+    space_availability: [CalendarDataSpaceAvailability]
+    is_venue_working_day: Boolean!
+}

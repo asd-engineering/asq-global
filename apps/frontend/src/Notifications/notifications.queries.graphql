@@ -1,0 +1,127 @@
+query vendorNotifications($venueId: Int) {
+    get_notifications(venue_id: $venueId) {
+        ...Notification
+        day_overview_bookings {
+            booking_id
+            attendees
+            slot_end
+            slot_start
+            order {
+                order_items {
+                    order_item_id
+                    order_item_type
+                    order_item_name
+                    order_item_description
+                    service_name
+                    service_type
+                    reference_id
+                    quantity
+
+                }
+            }
+            space {
+                space_configurations {
+                    configuration_id
+                    configuration_type
+                }
+                internal_name
+                space_description
+                space_images {
+                   image_url
+                }
+            }
+        }
+    }
+}
+
+fragment Notification on EventNotification {
+    event_name
+    event_notification_id
+    event_status
+    event_type
+    is_read
+    is_deleted
+    venue_id
+    event_type
+    space {
+        space_id
+        internal_name
+        venue {
+            venue_id
+        }
+    }
+    booking {
+        ts_reservation_end
+        booking_id
+        booking_status
+        slot_start
+        is_discount_applied
+        is_afterpay_requested
+        order {
+
+            ts_host_approval_dl
+            ts_customer_approval_dl
+
+            booker {
+                first_name
+                last_name
+            }
+            vendor {
+                first_name
+                last_name
+            }
+            order_state
+        }
+        space {
+            space_id
+        }
+    }
+}
+
+query customerNotifications {
+    get_notifications {
+        ...Notification
+    }
+}
+
+subscription unreadNotifications($accountId: Int!, $venueId: Int) {
+ unread_notifications(account_id: $accountId, venue_id: $venueId) {
+     count
+ }
+}
+
+mutation readNotification($notificationId: [Int]!) {
+    read_notification(event_notification_ids: $notificationId) {
+        event_notification_id
+        is_read
+    }
+}
+
+
+mutation clearNotifications($venueId: Int) {
+    clear_all_notifications(venue_id: $venueId) {
+        event_notification_id
+        is_deleted
+    }
+}
+
+mutation removeNotification($id: Int!) {
+    delete_notification(event_notification_id: $id) {
+        event_notification_id
+        is_deleted
+    }
+}
+
+query getSystemNotifications {
+    get_system_notifications {
+        event_id
+        event_name
+        event_scope
+        event_type
+        email
+        sms
+        is_editable
+        is_booker
+        is_vendor
+    }
+}

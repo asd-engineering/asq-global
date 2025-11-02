@@ -1,0 +1,24 @@
+{
+  "team": {
+    "confirmation": {
+      "actions": {
+        "approve": "Ik begrijp het",
+        "back": "Ga terug"
+      },
+      "heading": "Weet je het zeker?",
+      "text": "Je verwijdert {user} uit je team"
+    },
+    "enter_emails": "Vul e-mail adressen in",
+    "errors": {
+      "team_members": {
+        "already_members": "Gebruikers {users} kunnen niet worden uitgenodigd als teamlid, waarschijnlijk omdat ze leverancier zijn van een andere organisatie of al eerder zijn uitgenodigd"
+      }
+    },
+    "note": "Let op, Mensen die je uitnodigt om je te helpen bij de verhuur kunnen geen wijzigingen maken in betaalmethoden, ruimten toevoegen of verwijderen of het account verwijderen.",
+    "send_invites": "Verzend uitnodiging(en)",
+    "successfully_invited": "Uitnodiging voor {users} is verzonden",
+    "successfully_removed": "Gebruiker {email} is succesvol verwijderd uit de organisatie",
+    "title": "Nodig anderen uit je organisatie uit om je te helpen bij de verhuur",
+    "your_teammates": "Je teamgenoten"
+  }
+}

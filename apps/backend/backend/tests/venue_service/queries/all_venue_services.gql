@@ -1,0 +1,9 @@
+query ($venue_id: Int!) {
+    specific_venue (venue_id: $venue_id) {
+        venue_id
+        venue_services {
+            venue_service_id
+            is_mandatory
+        }
+    }
+}

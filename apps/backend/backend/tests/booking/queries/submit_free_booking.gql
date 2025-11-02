@@ -1,0 +1,6 @@
+mutation SubmitFreeBooking($booking_id: Int!) {
+    submit_free_booking (booking_id: $booking_id) {
+        booking_id
+        booking_status
+    }
+}

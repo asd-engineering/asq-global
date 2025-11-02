@@ -1,0 +1,7 @@
+mutation ($event_notification_ids: [Int]!) {
+    read_notification (event_notification_ids: $event_notification_ids) {
+        event_notification_id
+        account_id
+        is_read
+    }
+}

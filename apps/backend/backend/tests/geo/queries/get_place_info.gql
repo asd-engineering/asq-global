@@ -1,0 +1,9 @@
+query GetPlaceInfo($place_id: String!) {
+    get_place_info(place_id: $place_id) {
+        status
+        result {
+            formatted_address
+            place_id
+        }
+    }
+}

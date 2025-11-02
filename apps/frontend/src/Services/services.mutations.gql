@@ -1,0 +1,26 @@
+mutation updateService(
+  $venue_id: Int!
+  $system_service_id: Int!
+  $inventory_service: InventoryServiceUpdateInput!
+  $label_id: Int!
+  $space_ids: [Int!]
+) {
+  inventory_bulk_spaces_linking(
+    venue_id: $venue_id
+    system_service_id: $system_service_id
+    inventory_service: $inventory_service
+    label_id: $label_id
+    space_ids: $space_ids
+  ) {
+    system_service_id
+    system_service_name
+    venue_service_id
+    price
+    vat_rate
+    description
+    is_enabled
+    related_spaces {
+      space_id
+    }
+  }
+}

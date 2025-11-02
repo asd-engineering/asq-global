@@ -1,0 +1,5 @@
+mutation ($feedback_id: Int!) {
+    delete_feedback(feedback_id: $feedback_id) {
+        feedback_id
+    }
+}

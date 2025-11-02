@@ -1,0 +1,14 @@
+mutation addNewVenueTags($tagIds: [Int!]! $venueId: Int!) {
+  add_venue_tags(
+    venue_id: $venueId
+    tag_ids: $tagIds
+  ) {
+    tag_id
+  }
+}
+
+mutation createNewTag($tagNameNl: String! $tagNameEn: String! $tagImportance: Int!) {
+  add_new_tag(tag_name_nl: $tagNameNl tag_name_en: $tagNameEn tag_importance: $tagImportance) {
+    tag_id
+  }
+}

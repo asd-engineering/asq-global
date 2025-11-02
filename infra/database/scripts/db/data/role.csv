@@ -1,0 +1,7 @@
+role_id,role_name,role_type
+1,owner,OWNER
+2,venue_manager,VENUE_MANAGER
+3,cleaner,CLEANER
+4,key_manager,KEY_MANAGER
+5,support,SUPPORT
+6,finance,FINANCE

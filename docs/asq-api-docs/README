@@ -1,0 +1,4 @@
+This is a repository to store the current ASQ Global API documentation.
+
+It contains the `swagger.yaml` file with the Swagger schema of the REST API schema documentation and the `schema.graphql` for the respective GraphQL schema documentation.
+This is used within the ASQ Global monorepo.

@@ -1,0 +1,8 @@
+subscription UnreadNotifications($venue_id: Int $account_id: Int!) {
+    unread_notifications (
+        venue_id: $venue_id
+        account_id: $account_id
+    ) {
+        count
+    }
+}

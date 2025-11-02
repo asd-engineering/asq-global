@@ -1,0 +1,40 @@
+{
+  "chat": {
+    "dialogs": {
+      "is_read": "Message is not seen yet",
+      "remove": {
+        "actions": {
+          "cancel": "Go back",
+          "remove": "Remove"
+        },
+        "description": "You will not be able to undo this action",
+        "title": "Are you sure?"
+      },
+      "select": "Select a dialog",
+      "support": "ASQ Global support",
+      "title": "Dialogues"
+    },
+    "empty": {
+      "actions": {
+        "go_to_support": "Chat with ASQ Global"
+      },
+      "description": "We will inform you of important issues",
+      "title": "You don't have any messages (yet)"
+    },
+    "input": {
+      "placeholder": "Type your message here (press Shift+Enter to send)",
+      "remaining_symbols": "Remaining symbols: {count}"
+    },
+    "prepared_messages": {
+      "space_visit_requested": {
+        "text": "Dear {host_first_name}, I would like to visit your location to make sure it is suitable for the meeting I intend to organize."
+      }
+    },
+    "thread": {
+      "booking": {
+        "title": "This chat is related to this booking"
+      },
+      "is_typing": "{name} is typing..."
+    }
+  }
+}

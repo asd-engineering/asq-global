@@ -1,0 +1,6 @@
+query GetSocialNetworkAuthorizationUrl($auth_flow: AuthFlow!, $social_network: String!) {
+    get_social_network_authorization_url(auth_flow: $auth_flow social_network: $social_network) {
+        authorization_url
+        auth_flow
+    }
+}

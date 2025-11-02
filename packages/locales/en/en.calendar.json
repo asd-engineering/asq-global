@@ -1,0 +1,39 @@
+{
+  "calendar": {
+    "event": {
+      "automatically_generated": "This event has been created automatically by ASQ Global"
+    },
+    "provider": {
+      "apple": "iCloud",
+      "exchange": "Exchange",
+      "google": "Google",
+      "live_connect": "Outlook",
+      "office365": "Office 365"
+    },
+    "calendar_sync": {
+      "modal_subtitle": "Having issues connecting your calendar? Click <a class=\"link\" target=\"_blank\" href=\"https://asq.global/en/helpdesk/landlords/how-does-calendar-synchronization-work\">here</a>",
+      "modal_title": "Synchronize with your external calendar",
+      "no_spaces_title": "At least one space should be added to this venue",
+      "no_spaces_subtitle": "Please add your space or select another venue",
+      "select_placeholder": "Please select a calendar for synchronization",
+      "create_calendar_label": "Create a new calendar",
+      "helper_text": "Note, You can synchronize only one calendar with one space",
+      "warning_text": "Warning, please do not close the modal until synchronization is finished",
+      "loading": "Loading...",
+      "buttons": {
+        "synchronize": "Synchronize",
+        "cancel": "Cancel",
+        "pending": "Pending...",
+        "unsubscribe": "Unsubscribe"
+      },
+      "last_sync": "Last synchronized with {provider} calendar",
+      "synced_with": "Synchronized with {provider} calendar",
+      "unsubscribe_option_one": "Unsubscribe without removing events",
+      "unsubscribe_option_two": "Remove all the imported events from your ASQ Global space calendar",
+      "unsubscribe_checkbox": "I confirm my choice to unsubscribe"
+    },
+    "errors": {
+      "general_error": "Oops, something went wrong. Please contact support"
+    }
+  }
+}

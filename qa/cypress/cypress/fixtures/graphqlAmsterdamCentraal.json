@@ -1,0 +1,750 @@
+{
+  "data": {
+    "mutationViewerApiKey": {
+      "searchVenues": {
+        "hits": [
+          {
+            "startingPrice": 406,
+            "venueId": 49,
+            "venueName": "TechCenter",
+            "latitude": 52.3647,
+            "venueUrl": "/E4N0eZdH/techcenter",
+            "longitude": 4.89695,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": null,
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 406,
+                "spaceId": 105,
+                "favorite": false,
+                "spaceName": "TechCenter #4901",
+                "spaceUrl": "/E4N0eZdH/techcenter/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 267,
+            "venueId": 54,
+            "venueName": "Fletcher Hotel-Restaurant Elzenduin",
+            "latitude": 52.3597,
+            "venueUrl": "/pJm7NZei/fletcher-hotel-restaurant-elzenduin",
+            "longitude": 4.89179,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": null,
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 267,
+                "spaceId": 114,
+                "favorite": false,
+                "spaceName": "Fletcher Hotel-Restaurant Elzenduin #5401",
+                "spaceUrl": "/pJm7NZei/fletcher-hotel-restaurant-elzenduin/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 129,
+            "venueId": 95,
+            "venueName": "Amsterdam, Spaces Keizersqracht",
+            "latitude": 52.3871,
+            "venueUrl": "/m9Q7NimW/amsterdam-spaces-keizersqracht",
+            "longitude": 4.87002,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [1, 2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 129,
+                "spaceId": 191,
+                "favorite": false,
+                "spaceName": "Amsterdam, Spaces Keizersqracht #9502",
+                "spaceUrl": "/m9Q7NimW/amsterdam-spaces-keizersqracht/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [1],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 289,
+                "spaceId": 190,
+                "favorite": false,
+                "spaceName": "Amsterdam, Spaces Keizersqracht #9501",
+                "spaceUrl": "/m9Q7NimW/amsterdam-spaces-keizersqracht/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 199,
+            "venueId": 122,
+            "venueName": "Klein Wittenoord, privé vergaderlocatie",
+            "latitude": 52.3975,
+            "venueUrl": "/ayzx7VbN/klein-wittenoord-prive-vergaderlocatie",
+            "longitude": 4.87752,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [5, 2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 316,
+                "spaceId": 234,
+                "favorite": false,
+                "spaceName": "Klein Wittenoord, privé vergaderlocatie #12202",
+                "spaceUrl": "/ayzx7VbN/klein-wittenoord-prive-vergaderlocatie/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 199,
+                "spaceId": 233,
+                "favorite": false,
+                "spaceName": "Klein Wittenoord, privé vergaderlocatie #12201",
+                "spaceUrl": "/ayzx7VbN/klein-wittenoord-prive-vergaderlocatie/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 323,
+            "venueId": 20,
+            "venueName": "De Ark",
+            "latitude": 52.3927,
+            "venueUrl": "/em5txgpZ/de-ark",
+            "longitude": 4.86893,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 323,
+                "spaceId": 48,
+                "favorite": false,
+                "spaceName": "De Ark #2001",
+                "spaceUrl": "/em5txgpZ/de-ark/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 207,
+            "venueId": 73,
+            "venueName": "Koloniekerkje Wilhelminaoord",
+            "latitude": 52.3927,
+            "venueUrl": "/Yxe6svdL/koloniekerkje-wilhelminaoord",
+            "longitude": 4.86893,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 216,
+                "spaceId": 147,
+                "favorite": false,
+                "spaceName": "Koloniekerkje Wilhelminaoord #7304",
+                "spaceUrl": "/Yxe6svdL/koloniekerkje-wilhelminaoord/104",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": null,
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 207,
+                "spaceId": 146,
+                "favorite": false,
+                "spaceName": "Koloniekerkje Wilhelminaoord #7303",
+                "spaceUrl": "/Yxe6svdL/koloniekerkje-wilhelminaoord/103",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 477,
+                "spaceId": 145,
+                "favorite": false,
+                "spaceName": "Koloniekerkje Wilhelminaoord #7302",
+                "spaceUrl": "/Yxe6svdL/koloniekerkje-wilhelminaoord/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 225,
+                "spaceId": 144,
+                "favorite": false,
+                "spaceName": "Koloniekerkje Wilhelminaoord #7301",
+                "spaceUrl": "/Yxe6svdL/koloniekerkje-wilhelminaoord/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 116,
+            "venueId": 40,
+            "venueName": "Cafe Restaurant De Eendracht",
+            "latitude": 52.4135,
+            "venueUrl": "/Gzxq6hP5/cafe-restaurant-de-eendracht",
+            "longitude": 4.89106,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 417,
+                "spaceId": 88,
+                "favorite": false,
+                "spaceName": "Cafe Restaurant De Eendracht #4002",
+                "spaceUrl": "/Gzxq6hP5/cafe-restaurant-de-eendracht/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": null,
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 116,
+                "spaceId": 87,
+                "favorite": false,
+                "spaceName": "Cafe Restaurant De Eendracht #4001",
+                "spaceUrl": "/Gzxq6hP5/cafe-restaurant-de-eendracht/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 301,
+            "venueId": 86,
+            "venueName": "Hampshire Hotel - Zuid Drenthe",
+            "latitude": 52.3534,
+            "venueUrl": "/KKbtPGQa/hampshire-hotel--zuid-drenthe",
+            "longitude": 4.85426,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [3, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 498,
+                "spaceId": 175,
+                "favorite": false,
+                "spaceName": "Hampshire Hotel - Zuid Drenthe #8604",
+                "spaceUrl": "/KKbtPGQa/hampshire-hotel--zuid-drenthe/104",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [5, 2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 301,
+                "spaceId": 174,
+                "favorite": false,
+                "spaceName": "Hampshire Hotel - Zuid Drenthe #8603",
+                "spaceUrl": "/KKbtPGQa/hampshire-hotel--zuid-drenthe/103",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [1, 4, 2, 5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 335,
+                "spaceId": 173,
+                "favorite": false,
+                "spaceName": "Hampshire Hotel - Zuid Drenthe #8602",
+                "spaceUrl": "/KKbtPGQa/hampshire-hotel--zuid-drenthe/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 363,
+                "spaceId": 172,
+                "favorite": false,
+                "spaceName": "Hampshire Hotel - Zuid Drenthe #8601",
+                "spaceUrl": "/KKbtPGQa/hampshire-hotel--zuid-drenthe/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 286,
+            "venueId": 101,
+            "venueName": "Allegoeds Groepshotel Het Bosgoed, Lunteren",
+            "latitude": 52.3534,
+            "venueUrl": "/I4mTdBSG/allegoeds-groepshotel-het-bosgoed-lunteren",
+            "longitude": 4.85426,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": null,
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 286,
+                "spaceId": 202,
+                "favorite": false,
+                "spaceName": "Allegoeds Groepshotel Het Bosgoed, Lunteren #10101",
+                "spaceUrl": "/I4mTdBSG/allegoeds-groepshotel-het-bosgoed-lunteren/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 129,
+            "venueId": 44,
+            "venueName": "De Kloosterhoeve",
+            "latitude": 52.3545,
+            "venueUrl": "/d2dwMIDi/de-kloosterhoeve",
+            "longitude": 4.84136,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [5, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 326,
+                "spaceId": 96,
+                "favorite": false,
+                "spaceName": "De Kloosterhoeve #4402",
+                "spaceUrl": "/d2dwMIDi/de-kloosterhoeve/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [1, 4, 5, 3],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 129,
+                "spaceId": 95,
+                "favorite": false,
+                "spaceName": "De Kloosterhoeve #4401",
+                "spaceUrl": "/d2dwMIDi/de-kloosterhoeve/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          }
+        ],
+        "priceHistogram": {
+          "bins": [
+            {
+              "count": 3,
+              "from": 116,
+              "to": 129.56666666666666,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 129.56666666666666,
+              "to": 143.13333333333333,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 143.13333333333333,
+              "to": 156.7,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 156.7,
+              "to": 170.26666666666665,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 170.26666666666665,
+              "to": 183.83333333333331,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 183.83333333333331,
+              "to": 197.4,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 3,
+              "from": 197.4,
+              "to": 210.96666666666667,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 210.96666666666667,
+              "to": 224.53333333333333,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 224.53333333333333,
+              "to": 238.1,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 238.1,
+              "to": 251.66666666666666,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 251.66666666666666,
+              "to": 265.23333333333335,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 3,
+              "from": 265.23333333333335,
+              "to": 278.8,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 278.8,
+              "to": 292.3666666666667,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 292.3666666666667,
+              "to": 305.93333333333334,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 305.93333333333334,
+              "to": 319.5,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 319.5,
+              "to": 333.06666666666666,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 3,
+              "from": 333.06666666666666,
+              "to": 346.6333333333333,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 346.6333333333333,
+              "to": 360.2,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 360.2,
+              "to": 373.76666666666665,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 373.76666666666665,
+              "to": 387.3333333333333,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 387.3333333333333,
+              "to": 400.9,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 3,
+              "from": 400.9,
+              "to": 414.46666666666664,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 414.46666666666664,
+              "to": 428.0333333333333,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 428.0333333333333,
+              "to": 441.6,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 0,
+              "from": 441.6,
+              "to": 455.1666666666667,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 455.1666666666667,
+              "to": 468.73333333333335,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 3,
+              "from": 468.73333333333335,
+              "to": 482.3,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 482.3,
+              "to": 495.8666666666667,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 495.8666666666667,
+              "to": 509.43333333333334,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 509.43333333333334,
+              "to": 523,
+              "__typename": "BinsListItem"
+            }
+          ],
+          "maxPrice": 523,
+          "minPrice": 116,
+          "totalSpaces": 46,
+          "__typename": "VenueFindResponsePriceHistogram"
+        },
+        "availableFilters": {
+          "attendeesFrom": 10,
+          "attendeesTo": 34,
+          "categories": null,
+          "configurations": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+          "facilities": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "features": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          "isDirectBooking": true,
+          "priceFrom": 116,
+          "priceTo": 523,
+          "__typename": "VenueFindResponseAvailableFilters"
+        },
+        "__typename": "VenueFindResponse"
+      },
+      "__typename": "MutationViewerApiKey"
+    }
+  }
+}

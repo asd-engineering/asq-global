@@ -1,0 +1,27 @@
+{
+  "spaces": {
+    "button_label_add_venue": "Create a new venue",
+    "venue": {
+      "activities": "activities",
+      "button_label_activate_venue": "Activate venue",
+      "button_label_add_space": "Add new space",
+      "button_label_edit_space": "Manage Space",
+      "button_label_settings": "Manage Location",
+      "details": {
+        "button_description_activate": "This space will become a public page",
+        "button_description_deactivate": "The spaces will be temporarily not public",
+        "button_description_remove": "The space will be permanently deleted",
+        "button_label_activate": "Activate",
+        "button_label_deactivate": "Deactivate",
+        "button_label_preview": "Preview",
+        "button_label_remove": "Remove",
+        "button_label_share": "Share public link"
+      },
+      "label_no_spaces_description": "A venue must contain at least one space to be published",
+      "label_no_spaces_title": "You have created no spaces at this venue",
+      "max_guests": "people",
+      "price_prefix": "From",
+      "price_tag_label": "From {price} / half day (incl. {rate} VAT)"
+    }
+  }
+}

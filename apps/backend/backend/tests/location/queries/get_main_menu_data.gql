@@ -1,0 +1,12 @@
+query {
+    get_main_menu_data {
+        cities {
+            title
+            to
+        }
+        regions {
+            title
+            to
+        }
+    }
+}

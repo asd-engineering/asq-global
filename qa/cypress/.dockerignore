@@ -1,0 +1,11 @@
+.vscode
+report
+.eslintignore
+.eslintrc
+.gitignore
+.huskyrc.js
+.prettierrc.json
+Dockerfile
+Dockerfile.base
+README.md
+.husky

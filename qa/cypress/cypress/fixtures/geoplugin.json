@@ -1,0 +1,45 @@
+{
+    "ip_address": "143.179.26.28",
+    "city": "Amsterdam",
+    "city_geoname_id": 2755003,
+    "region": "North Holland",
+    "region_iso_code": "NH",
+    "region_geoname_id": 2749879,
+    "postal_code": "1018",
+    "country": "Netherlands",
+    "country_code": "NL",
+    "country_geoname_id": 2750405,
+    "country_is_eu": true,
+    "continent": "Europe",
+    "continent_code": "EU",
+    "continent_geoname_id": 6255148,
+    "longitude": 4.6296,
+    "latitude": 52.3831,
+    "security": {
+        "is_vpn": false
+    },
+    "timezone": {
+        "name": "Europe/Amsterdam",
+        "abbreviation": "CET",
+        "gmt_offset": 1,
+        "current_time": "12:22:08",
+        "is_dst": false
+    },
+    "flag": {
+        "emoji": "🇳🇱",
+        "unicode": "U+1F1F3 U+1F1F1",
+        "png": "https://static.abstractapi.com/country-flags/NL_flag.png",
+        "svg": "https://static.abstractapi.com/country-flags/NL_flag.svg"
+    },
+    "currency": {
+        "currency_name": "Euros",
+        "currency_code": "EUR"
+    },
+    "connection": {
+        "autonomous_system_number": 33915,
+        "autonomous_system_organization": "Vodafone Libertel B.V.",
+        "connection_type": "Corporate",
+        "isp_name": "A2000 / Kabeltelevisie Amsterdam B.V",
+        "organization_name": null
+    }
+}

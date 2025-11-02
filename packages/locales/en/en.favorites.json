@@ -1,0 +1,13 @@
+{
+  "favorites": {
+    "buttons": {
+      "add_to_favorites": "Add to favorites",
+      "remove_from_favorites": "Remove from favorites\n"
+    },
+    "description": "Welcome to your Favorites list, a personal page where you can keep track of all the spaces you love or wish to visit. Your Favorites list helps you save and organize these spots with ease.",
+    "error": "Sorry, something went wrong",
+    "favorites_list_info": "Your Favorites list is more than just a collection; it's your go-to guide for planning visits, sharing recommendations with friends, or simply keeping track of places that catch your eye. By marking locations as favorites, you ensure that your preferred spots are always within easy reach, ready for when you're planning your next adventure or looking for inspiration.",
+    "subtitle": "What Is This For?",
+    "title": "Your Favorite Spaces List"
+  }
+}

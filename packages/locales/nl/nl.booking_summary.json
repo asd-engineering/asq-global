@@ -1,0 +1,271 @@
+{
+  "booking_summary": {
+    "select_day": "Gekozen datum & tijd",
+    "attendees": "Gasten · {count}",
+    "catering": {
+      "booker_title": "Catering",
+      "breakfast": {
+        "title": "Ontbijt, p.p. | Ontbijt · {count}"
+      },
+      "breakfast_gluten_free": {
+        "title": "Ontbijt, glutenvrij, p.p. | Ontbijt glutenvrij · {count}"
+      },
+      "breakfast_halal": {
+        "title": "Ontbijt halal, p.p. | Ontbijt halal · {count}"
+      },
+      "breakfast_vegan": {
+        "title": "Ontbijt vegan, p.p. | Ontbijt vega · {count}"
+      },
+      "breakfast_vegetarian": {
+        "title": "Ontbijt, vegetarisch, p.p. | Ontbijt, vegetarisch · {count}"
+      },
+      "coffee_tea_is_served": {
+        "title": "Koffie, thee, water (geserveerd), p.p. | Koffie, thee · {count}"
+      },
+      "dinner": {
+        "title": "Diner, p.p. | Diner · {count}"
+      },
+      "dinner_gluten_free": {
+        "title": "Diner, glutenvrij, p.p. | Diner glutenvrij · {count}"
+      },
+      "dinner_halal": {
+        "title": "Diner halal, p.p. | Diner halal · {count}"
+      },
+      "dinner_vegan": {
+        "title": "Diner vegan, p.p. | Diner vega · {count}"
+      },
+      "dinner_vegetarian": {
+        "title": "Diner, vegetarisch, p.p. | Diner vegetarisch · {count}"
+      },
+      "drinks_alcoholic": {
+        "title": "Drankjes, p.p. (alcoholisch) | Drankjes (alcoholisch) · {count}"
+      },
+      "drinks_non_alcoholic": {
+        "title": "Drankjes, p.p. (non-alcoholisch) | Drankjes (non-alcoholisch) · {count}"
+      },
+      "lunch": {
+        "title": "Lunch, p.p.| Lunch · {count}"
+      },
+      "lunch_gluten_free": {
+        "title": "Lunch, glutenvrij , p.p. | Lunch, glutenvrij · {count}"
+      },
+      "lunch_halal": {
+        "title": "Lunch, halal, p.p. | Lunch, halal · {count}"
+      },
+      "lunch_vegan": {
+        "title": "Lunch, vengan, p.p. | Lunch, vegan · {count}"
+      },
+      "lunch_vegetarian": {
+        "title": "Lunch, vegetarisch, p.p. | Lunch, vegetarisch · {count}"
+      },
+      "snacks": {
+        "title": "Hapjes, p.p.| Hapjes · {count}"
+      },
+      "snacks_cakes": {
+        "title": "Zoete snacks, p.p. (taart) | Zoete snacks (taart) · {count}"
+      },
+      "snacks_cold": {
+        "title": "Hartige snacks, p.p. (koud) | Hartige snacks (koud) · {count}"
+      },
+      "snacks_cookies": {
+        "title": "Zoete snacks, p.p. (taart, koekjes) | Zoete snacks (taart, koekjes) · {count}"
+      },
+      "snacks_pretzels": {
+        "title": "Hartige snacks, p.p. (nootjes, zoutjes) | Hartige snacks (nootjes, zoutjes) · {count}"
+      },
+      "snacks_warm": {
+        "title": "Warme snacks, p.p. | Warme snacks · {count}"
+      },
+      "vendor_title": "Catering"
+    },
+    "collapse": {
+      "heading": "Boeking samenvatting",
+      "title": "Details bekijken"
+    },
+    "configurations": {
+      "banquet": {
+        "title": "Eetzaal"
+      },
+      "block": {
+        "title": "Blok / bestuurskamer "
+      },
+      "circle": {
+        "title": "Ronde tafel"
+      },
+      "classroom": {
+        "title": "Klassikaal"
+      },
+      "cocktail": {
+        "title": "Cocktail"
+      },
+      "informal": {
+        "title": "Informeel"
+      },
+      "open_space": {
+        "title": "Open ruimte"
+      },
+      "standing": {
+        "title": "Staand"
+      },
+      "theatre": {
+        "title": "Theater"
+      },
+      "u_shape": {
+        "title": "U-vorm"
+      }
+    },
+    "empty_price_popover": "Kies eerst een datum en tijd voor je boeking",
+    "facility": {
+      "audio_conferencing": {
+        "icon": "volume-high",
+        "title": "Audio conferencing | Audio conferencing · {count}"
+      },
+      "beamer": {
+        "icon": "person-chalkboard",
+        "title": "Beamer (inclusief scherm) | Beamer (inclusief scherm) · {count}"
+      },
+      "booker_title": "Faciliteiten| Faciliteiten",
+      "childcare": {
+        "icon": "hands-holding-child",
+        "title": "Kinderspeelplek (geen toezicht) |  Kinderspeelplek (geen toezicht) · {count}"
+      },
+      "copier": {
+        "icon": "foto's",
+        "title": "Kopieerapparaat | Kopieerapparaat · {count}"
+      },
+      "flatscreen_tv": {
+        "icon": "desktop",
+        "title": "Flatscreen TV | Flatscreen TV · {count}"
+      },
+      "flipover": {
+        "icon": "chalkboard-user",
+        "title": "Flipover | Flipover · {count}"
+      },
+      "general_assistant": {
+        "icon": "user",
+        "title": "Algemene ondersteuning | Algemene ondersteuning · {count}"
+      },
+      "hybrid_meeting": {
+        "icon": "video",
+        "title": "Hybride meeting faciliteiten  | Hybride meeting faciliteiten · {count}"
+      },
+      "kitchen": {
+        "icon": "kitchen-set",
+        "title": "Keuken (te gebruiken) | Keuken (te gebruiken) · {count}"
+      },
+      "light_installation": {
+        "icon": "lightbulb",
+        "title": "Lichtinstallatie | Lichtinstallatie · {count}"
+      },
+      "locker": {
+        "icon": "lock-open",
+        "title": "Kluisjes | Kluisjes · {count}"
+      },
+      "music_instruments": {
+        "icon": "music",
+        "title": "Muziekinstrumenten"
+      },
+      "parking": {
+        "icon": "square-parking",
+        "title": "Parkeren (geen valet) | Parkeren (geen valet) · {count}"
+      },
+      "printer": {
+        "icon": "print",
+        "title": "Printer | Printer · {count}"
+      },
+      "scanner": {
+        "icon": "copy",
+        "title": "Scanner | Scanner · {count}"
+      },
+      "self_service_beverages": {
+        "icon": "coffee",
+        "title": "Zelfbediening koffie, thee, water | Zelfbediening koffie, thee, water · {count}"
+      },
+      "self_service_coffee": {
+        "icon": "coffee",
+        "title": "Zelfbediening koffie, thee, water | Zelfbediening koffie, thee, water · {count}"
+      },
+      "smart_board": {
+        "icon": "play",
+        "title": "Digiboard / smart board | Digiboard / smart board · {count}"
+      },
+      "sound_system_excl_mic": {
+        "icon": "microphone-slash",
+        "title": "Geluidsinstallatie, excl. microfoon | Geluidsinstallatie, excl. microfoon · {count}"
+      },
+      "sound_system_incl_mic": {
+        "icon": "microphone",
+        "title": "Geluidsinstallatie  incl. microfoon | Geluidsinstallatie  incl. microfoon · {count}"
+      },
+      "stage_parts": {
+        "icon": "chalkboard",
+        "title": "Podiumdelen | Podiumdelen · {count}"
+      },
+      "vendor_title": "Faciliteit - op aanvraag | Faciliteiten - op aanvraag ",
+      "white_board": {
+        "icon": "display",
+        "title": "Whiteboard | Whiteboard · {count}"
+      }
+    },
+    "refund_info": {
+      "extra_payment": "Wanneer je wijzigingen zijn goedgekeurd door de host, moet je een extra betaling van {n}€ doen",
+      "refund": "Wanneer je wijzigingen zijn goedgekeurd door de host, krijg je {n}€ terugbetaald",
+      "no_payment": "Wanneer je wijzigingen zijn goedgekeurd door de host, hoef je niets extra's te betalen"
+    },
+    "status": {
+      "label": "Status",
+      "state": {
+        "cancelled_by_customer": "door jou | door {user}",
+        "cancelled_by_host": "door {user} | door jou",
+        "change_approval": "voor goedkeuring van wijzigingen",
+        "declined": "door {user} |",
+        "waiting_for_host": "op reactie van de host | op jouw reactie"
+      },
+      "type": {
+        "cancelled": "Geannuleerd",
+        "confirmed": "Bevestigd",
+        "declined": "Afgewezen",
+        "draft": "Concept",
+        "expired": "Verlopen",
+        "paid": "Betaald",
+        "passed": "Geslaagd",
+        "payment_processing": "Betalingsverwerking",
+        "pending": "Wachten",
+        "unpaid": "Niet betaald"
+      }
+    },
+    "summary": {
+      "paid": {
+        "title": "Betaald"
+      },
+      "price": {
+        "description": "Excl. btw",
+        "title": "Prijs"
+      },
+      "refunded": {
+        "description": "Btw specificatie",
+        "title": "Terugbetaald "
+      },
+      "total": {
+        "description": "Btw specificatie",
+        "title": "Totaal"
+      },
+      "vendor_customer_total": {
+        "description": "Btw specificatie",
+        "title": "Je verdient"
+      },
+      "vendor_service": {
+        "afterpay_description": "{service_fee_rate}% die je moet betalen",
+        "description": "{service_fee_rate}% doorberekend aan je gast",
+        "title": "Service fee (Btw incl.)"
+      },
+      "vendor_total": {
+        "description": "Je verdient",
+        "title": "Totaal"
+      }
+    },
+    "time": {
+      "hours": "({count} uur) | ({count} uren)"
+    }
+  }
+}

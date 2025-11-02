@@ -1,0 +1,24 @@
+{
+  "team": {
+    "confirmation": {
+      "actions": {
+        "approve": "I understand",
+        "back": "Go back"
+      },
+      "heading": "Are you sure?",
+      "text": "You are removing {user} from your team."
+    },
+    "enter_emails": "Enter e-mail addresses",
+    "errors": {
+      "team_members": {
+        "already_members": "Users {users} can't be invited as a team members probably because they are vendors of another organisations or have been already invited"
+      }
+    },
+    "note": "Note, people you invite to assist can not update payout methods, add or delete  spaces or remove your account",
+    "send_invites": "Send invite(s)",
+    "successfully_invited": "Invitation for {users} has been sent",
+    "successfully_removed": "User {email} has been successfully removed from the organisation",
+    "title": "Invite people in your organization to help you manage bookings",
+    "your_teammates": "Your teammates"
+  }
+}

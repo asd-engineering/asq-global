@@ -1,0 +1,92 @@
+{
+  "coupon": {
+    "add_new_coupon_button": "Add new coupon",
+    "already_activated": "You have {n}% discount coupon activated",
+    "applied": "Discount coupon applied",
+    "apply": "Apply coupon",
+    "button_delete": "Delete",
+    "coupon_block_title": "Do you have a discount coupon?",
+    "coupon_input_placeholder": "Coupon code",
+    "coupon_table_names": {
+      "for_all_spaces": "Coupons for all venue spaces",
+      "for_space": "Coupons for {name}"
+    },
+    "create_coupon_modal": {
+      "activate_immediately_checkbox": {
+        "helper_text": "By default, the new code is automatically activated. Uncheck if you want to create a coupon but activate it manually later",
+        "title": "Activate immediatelly?"
+      },
+      "button_add": "Add",
+      "button_cancel": "Cancel",
+      "coupon_code_description": {
+        "helper_text": "Enter a description for a coupon. This will not be seen by the guests and will only help you to give a meaningful description for the code, such as for what type of guests it is supposed to be used for. Max 500 characters",
+        "placeholder": "Christmas discount",
+        "title": "Coupon code description"
+      },
+      "coupon_code_input": {
+        "helper_text": "Enter a code for the discount coupon. Note that the codes are case sensitive. The code 'Meet Well' and 'MEET WELL' are different codes. Max 50 characters",
+        "placeholder": "Meet Well!",
+        "title": "Coupon code"
+      },
+      "discount_rate_input": {
+        "helper_text": "Specify a discount rate for the coupon. The minimum is 1% and the maximum is 100%. Note that coupons with 100% discount will make all bookings free, you won't earn anything",
+        "title": "Discount rate"
+      },
+      "for_all_spaces_label": "For all spaces",
+      "modal_title": "Add new coupon",
+      "reusable_coupon_checkbox": {
+        "helper_text": "If selected, the same guest will be able to reuse the code for future bookings. By default, this is not selected, which means that each guest can only use the code once",
+        "title": "Can be used again?"
+      },
+      "select_the_space_dropdown": {
+        "helper_text": "Please select the space for which you would like the coupon to be applied. You can also select 'For all spaces', which means that the coupon code can be applied to any space in that venue",
+        "title": "Select the space(s)"
+      },
+      "usage_limit_input": {
+        "helper_text": "Set how many times the code can be used in general. For example, if you set it to 1, the code can only be used once by each guest you shared the code with, and then it is no longer valid. If you set it to 10, the code can be used 10 times by different guests. The default is 1",
+        "title": "Usage limit"
+      },
+      "valid_from_selector": {
+        "helper_text": "Please select the date and time from which guest can use the coupon. You can select any date in the future if you want to create a delayed coupon",
+        "title": "Valid from"
+      },
+      "valid_to_selector": {
+        "helper_text": "Please select the date and time until which the coupon can be used by the guests. After this time, the coupon will be automatically deactivated and no one will be able to use it. You can leave this empty which means the coupon will be valid until you manually deactivate it",
+        "title": "Valid until"
+      }
+    },
+    "deactivate": "Deactivate",
+    "deactivated": "Discount coupon deactivated",
+    "delete_coupon_modal": {
+      "button_cancel": "Cancel",
+      "description": "This coupon will be deactivated",
+      "title": "Delete coupon?"
+    },
+    "edit_coupon_modal": {
+      "button_edit": "Edit",
+      "modal_title": "Edit coupon details"
+    },
+    "manage_discount_coupons_button": "Manage discount coupons",
+    "select_date": "Select date",
+    "select_time": "Select time",
+    "table_column_names": {
+      "action": "Action",
+      "active": "Active?",
+      "coupon_code": "Coupon code",
+      "created_at": "Created at",
+      "description": "Description",
+      "discount": "Discount",
+      "times_applied": "Times applied",
+      "times_used": "Times used",
+      "usage_limit": "Usage limit",
+      "valid_from": "Valid from",
+      "valid_until": "Valid until"
+    },
+    "toast_messages": {
+      "coupon_created": "The new coupon was created",
+      "coupon_deactivated": "Coupon deactivated",
+      "coupon_edited": "The coupon has been edited"
+    },
+    "question_mark": "Great, you have received or discovered a discount coupon granting you a discount for a (selection of) space on ASQ Global. Coupons can be used once and are typically limited in number and validity so why not make your booking today!"
+  }
+}

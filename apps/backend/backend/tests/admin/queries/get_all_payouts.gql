@@ -1,0 +1,5 @@
+query {
+    all_payouts {
+        booking_id
+    }
+}

@@ -1,0 +1,15 @@
+query ($slug: String!) {
+    get_collection(slug: $slug) {
+        collection_id
+        collection_name
+        logo {
+            image_id
+            image_url
+        }
+        slug
+        venues {
+            spaces_count
+        }
+        has_public_page
+    }
+}

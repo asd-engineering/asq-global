@@ -1,0 +1,436 @@
+{
+  "filter": {
+    "activity": {
+      "we_celebrate": {
+        "description": "Een feestelijke gelegenheid, maar geen dansfeest of harde muziek",
+        "title": "We Celebrate"
+      },
+      "we_meet": {
+        "description": "Algemene bijeenkomsten die gericht zijn op het uitwisselen van informatie en meningen",
+        "title": "ASQ Global"
+      },
+      "we_present": {
+        "description": "Een persoon is aan het presenteren voor het gezelschap. Of er wordt bijvoorbeeld een film vertoond",
+        "title": "We Present"
+      },
+      "we_train": {
+        "description": "De trainer legt iets uit maar interactie met de groep is ook belangrijk",
+        "title": "We Train"
+      },
+      "we_work": {
+        "description": "Een ruimte om te werken, alleen of samen met anderen",
+        "title": "We Work"
+      }
+    },
+    "attendees": {
+      "description": "Gebruik de schuifknop om het gewenste aantal zitplaatsen te selecteren",
+      "title": "Aantal personen"
+    },
+    "configurations": {
+      "banquet": {
+        "description": "Een aantal (ronde) tafels. Voor diners, vieringen, trainingen ",
+        "title": "Eetzaal"
+      },
+      "block": {
+        "description": "Een gesloten blokvorm. Uitstekend voor vergaderingen ",
+        "title": "Blok / bestuurskamer"
+      },
+      "circle": {
+        "description": "Een opstelling met een ronde tafel. Je ziet elkaar beter en er is geen beste plek",
+        "title": "Rond"
+      },
+      "classroom": {
+        "description": "Stoelen en individuele tafeltjes in rijen. Voor trainingen en seminars",
+        "title": "Klassikaal"
+      },
+      "cocktail": {
+        "description": "Met statafels. Heel handig voor borrels, vieringen en feestjes",
+        "title": "Cocktail"
+      },
+      "informal": {
+        "description": "Een informele (huis)kamer. Met bijvoorbeeld een bankstel, (eet)tafel, schemerlamp, etc.",
+        "title": "Informeel, huiselijk"
+      },
+      "open_space": {
+        "description": "Ruimte voor beweging of om zelf in te delen.",
+        "title": "Open ruimte"
+      },
+      "standing": {
+        "description": "Geen stoelen of tafels. Om zelf in te vullen of bijv. dans",
+        "title": "Staand"
+      },
+      "theatre": {
+        "description": "Stoelen in rijen, zonder tafels. Voor presentaties, speeches, films, etc. ",
+        "title": "Theater"
+      },
+      "u_shape": {
+        "description": "Een rechthoekige open opstelling. Voor goede interactie bij presentaties of trainingen",
+        "title": "U-vorm"
+      }
+    },
+    "date_filter_name": "Datum- en tijdfilter",
+    "direct": {
+      "subtitle": "Direct boeken",
+      "title": "Uitsluitend direct boeken"
+    },
+    "facility": {
+      "audio_conferencing": {
+        "icon": "volume-high",
+        "title": "Audio vergaderen"
+      },
+      "beamer": {
+        "icon": "person-chalkboard",
+        "title": "Beamer (inclusief scherm)"
+      },
+      "breakfast": {
+        "icon": "utensils",
+        "title": "Ontbijt, geen beperkingen, p.p."
+      },
+      "breakfast_gluten_free": {
+        "icon": "wheat-awn-circle-exclamation",
+        "title": "Ontbijt, glutenvrij, p.p."
+      },
+      "breakfast_halal": {
+        "icon": "star-and-crescent",
+        "title": "Ontbijt, halal, p.p."
+      },
+      "breakfast_vegan": {
+        "icon": "leaf",
+        "title": "Ontbijt, vegan, p.p."
+      },
+      "breakfast_vegetarian": {
+        "icon": "egg",
+        "title": "Ontbijt, vegetarisch, p.p."
+      },
+      "childcare": {
+        "icon": "hands-holding-child",
+        "title": "Kinder speelplek (geen toezicht)"
+      },
+      "coffee_tea_is_served": {
+        "icon": "coffee",
+        "title": "Koffie en thee, geserveerd"
+      },
+      "copier": {
+        "icon": "images",
+        "title": "Kopieerapparaat"
+      },
+      "dinner": {
+        "icon": "utensils",
+        "title": "Diner"
+      },
+      "dinner_gluten_free": {
+        "icon": "wheat-awn-circle-exclamation",
+        "title": "Diner, glutenvrij, p.p."
+      },
+      "dinner_halal": {
+        "icon": "star-and-crescent",
+        "title": "Diner halal, p.p."
+      },
+      "dinner_vegan": {
+        "icon": "leaf",
+        "title": "Diner, vegan, p.p."
+      },
+      "dinner_vegetarian": {
+        "icon": "egg",
+        "title": "Diner, vegetarisch, p.p."
+      },
+      "drinks": {
+        "icon": "glass",
+        "title": "Drankjes, p.p."
+      },
+      "drinks_alcoholic": {
+        "icon": "glass-martini",
+        "title": "Drankjes, p.p. (alcoholisch)"
+      },
+      "drinks_non_alcoholic": {
+        "icon": "glass-water",
+        "title": "Drankjes, p.p. (non-alcoholisch)"
+      },
+      "flatscreen_tv": {
+        "icon": "desktop",
+        "title": "Flatscreen TV"
+      },
+      "flipover": {
+        "icon": "chalkboard-user",
+        "title": "Flipover"
+      },
+      "general_assistant": {
+        "icon": "user",
+        "title": "Algemene assistentie"
+      },
+      "hybrid_meeting": {
+        "icon": "video",
+        "description": "Een ontmoeting waaraan een deel van het gezelschap op afstand deelneemt, mogelijk gemaakt door een combinatie van een (tv) scherm, camera en microfoon(s)",
+        "title": "Hybride meeting faciliteiten"
+      },
+      "kitchen": {
+        "icon": "kitchen-set",
+        "title": "Keuken (mag gebruikt worden)"
+      },
+      "light_installation": {
+        "icon": "lightbulb",
+        "title": "Lichtinstallatie"
+      },
+      "locker": {
+        "icon": "lock-open",
+        "title": "Kluisjes"
+      },
+      "lunch": {
+        "icon": "bowl-rice",
+        "title": "Lunch, (geen beperkingen), p.p."
+      },
+      "lunch_gluten_free": {
+        "icon": "wheat-awn-circle-exclamation",
+        "title": "Lunch, glutenvrij, p.p."
+      },
+      "lunch_halal": {
+        "icon": "star-and-crescent",
+        "title": "Lunch, halal, p.p."
+      },
+      "lunch_vegan": {
+        "icon": "leaf",
+        "title": "Lunch, vegan, p.p."
+      },
+      "lunch_vegetarian": {
+        "icon": "egg",
+        "title": "Lunch, vegetarisch, p.p."
+      },
+      "music_instruments": {
+        "icon": "music",
+        "title": "Muziekinstrumenten"
+      },
+      "order_type": {
+        "arrangement": "arrangement",
+        "per_hour": "per uur",
+        "per_item": "per stuk",
+        "per_person": "per persoon",
+        "static": "vaste prijs"
+      },
+      "parking": {
+        "icon": "square-parking",
+        "title": "Parkeren (geen valet)"
+      },
+      "printer": {
+        "icon": "print",
+        "title": "Printer"
+      },
+      "scanner": {
+        "icon": "copy",
+        "title": "Scanner"
+      },
+      "self_service_beverages": {
+        "icon": "coffee",
+        "title": "Koffie, thee, water (zelfbediening)"
+      },
+      "self_service_coffee": {
+        "icon": "coffee",
+        "title": "Zelfbediening koffie, thee, water"
+      },
+      "smart_board": {
+        "icon": "play",
+        "title": "Digiboard / smart board"
+      },
+      "snacks": {
+        "icon": "food",
+        "title": "Snacks, p.p."
+      },
+      "snacks_cakes": {
+        "icon": "cake-candles",
+        "title": "Zoete snacks, p.p. (taart)"
+      },
+      "snacks_cold": {
+        "icon": "cookie-bite",
+        "title": "Hartige snacks, p.p. (koud)"
+      },
+      "snacks_cookies": {
+        "icon": "cookie",
+        "title": "Zoete snacks, p.p. (taart, koekjes)"
+      },
+      "snacks_pretzels": {
+        "icon": "stroopwafel",
+        "title": "Hartige snacks, p.p. (noten, zoutjes)"
+      },
+      "snacks_warm": {
+        "icon": "hotdog",
+        "title": "Hartige snacks, p.p. (warm)"
+      },
+      "sound_system_excl_mic": {
+        "icon": "microphone-slash",
+        "title": "Geluidssysteem, excl. microfoon "
+      },
+      "sound_system_incl_mic": {
+        "icon": "microphone",
+        "title": "Geluidsinstallatie, incl. microfoon"
+      },
+      "stage_parts": {
+        "icon": "chalkboard",
+        "title": "Podiumdelen"
+      },
+      "white_board": {
+        "icon": "display",
+        "title": "Whiteboard"
+      }
+    },
+    "favorite_locations": {
+      "title": "Zoek alleen binnen je favoriete locaties"
+    },
+    "feature": {
+      "airconditioning": {
+        "icon": "fan",
+        "title": "Airconditioning"
+      },
+      "bar_cafe": {
+        "icon": "coffee",
+        "title": "Bar/café"
+      },
+      "cabled_internet": {
+        "icon": "globe",
+        "title": "Bekabeld internet"
+      },
+      "catering": {
+        "icon": "utensils",
+        "title": "Catering"
+      },
+      "garden_terrace_courtyard": {
+        "icon": "tree-city",
+        "title": "Tuin, terras of binnenplaats"
+      },
+      "host_on_site": {
+        "icon": "user",
+        "title": "Host aanwezig"
+      },
+      "inspiring_location": {
+        "icon": "star",
+        "title": "Inspirerende locatie"
+      },
+      "own_catering_allowed": {
+        "icon": "plate-utensils",
+        "title": "Eigen catering toegestaan"
+      },
+      "privacy": {
+        "icon": "shield-halved",
+        "title": "Privacy"
+      },
+      "public_transport_nearby": {
+        "icon": "bus",
+        "title": "Openbaar vervoer loopafstand"
+      },
+      "restaurant": {
+        "icon": "utensils",
+        "title": "Restaurant"
+      },
+      "rooms_for_overnight_stay": {
+        "icon": "moon",
+        "title": "Kamers voor overnachting"
+      },
+      "toilet_for_disabled": {
+        "icon": "wheelchair",
+        "title": "Invalidentoilet"
+      },
+      "waterside": {
+        "icon": "water",
+        "title": "Waterkant"
+      },
+      "wheelchair_accessible": {
+        "icon": "wheelchair",
+        "title": "Rolstoeltoegankelijk"
+      }
+    },
+    "google_map": {
+      "features_ten_minutes": "Binnen 10 minuten van deze locatie",
+      "hide_map": "Kaart verbergen",
+      "search_while_moving": "Zoeken terwijl je de kaart beweegt"
+    },
+    "label_activities": "Activiteiten",
+    "label_apply_filters": "Filters toepassen",
+    "label_attendees": "Personen",
+    "label_configurations": "Ruimte instellingen",
+    "label_direct": "Direct",
+    "label_direct_booking": "Direct boeken",
+    "label_facilities": "Diensten",
+    "label_favorite_locations": "Favoriete locaties",
+    "label_features": "Kenmerken",
+    "label_features_nearby": "In de buurt",
+    "label_filters": "Filters",
+    "label_guests": "Gasten",
+    "label_more": "Meer filters",
+    "label_more_mobile": "Filters",
+    "label_not_available": "Niet beschikbaar",
+    "label_no_results": "Geen resultaten",
+    "label_no_results_with_suggestions": "We konden geen exacte match voor je zoekopdracht vinden, maar we zijn er om je te helpen! Bekijk deze gerelateerde suggesties die misschien hebben wat je zoekt. Elke suggestie sluit nauw aan bij je oorspronkelijke zoekopdracht:",
+    "label_no_results_with_suggestions_more": "Selecteer een suggestie om verder te zoeken of verfijn uw zoektermen voor betere resultaten. We helpen u graag te vinden wat u zoekt.",
+    "label_no_results_become": "Wordt {0}",
+    "label_no_results_become_vendor": "Host",
+    "label_no_results_search": "Probeer een andere locatie",
+    "label_post_payment": "Op rekening betalen",
+    "label_price": "Prijs",
+    "label_price_from": "Halve dag vanaf €{price}",
+    "label_price_from_raw": "Halve dag vanaf",
+    "label_reset": "Reset",
+    "label_reset_filters": "Reset filter",
+    "label_results_spaces": "0 ruimtes | 1 ruimte | {n} ruimtes",
+    "label_show": "Tonen",
+    "label_show_all": "Toon alle",
+    "label_social_venue": "MVO",
+    "label_supported_activities": "Ondersteunde activiteiten",
+    "post_payment": {
+      "subtitle": "Betaling per factuur",
+      "title": "Ruimten met mogelijkheid op rekening betalen"
+    },
+    "price": {
+      "description": "Gebruik de schuifbalk om de linker- en rechtergrens van de prijs in te stellen",
+      "space": "0 ruimten | 1 ruimte | Ongeveer {n} ruimten",
+      "title": "Geselecteerde prijsklasse"
+    },
+    "social": {
+      "subtitle": "Sociale",
+      "title": "Locaties die zich onderscheiden door hun inzet voor maatschappelijk verantwoord ondernemen"
+    },
+    "sorting": {
+      "button_name": "Sorteren op",
+      "reset": "Reset",
+      "sort_by_price": "Prijs",
+      "sort_by_rating": "Rating",
+      "sort_by_size": "Ruimtegrootte",
+      "sorting_variables": {
+        "low_to_high": "Laag naar hoog",
+        "high_to_low": "Hoog naar laag",
+        "small_to_large": "Klein tot groot",
+        "large_to_small": "Groot tot klein"
+      }
+    },
+    "time": {
+      "afternoon": {
+        "description": "12:00 - 16:00",
+        "icon": "sun",
+        "title": "Middag"
+      },
+      "all_day": {
+        "description": null,
+        "title": "Hele dag"
+      },
+      "custom_time": {
+        "description": null,
+        "icon": null,
+        "placeholder": {
+          "from": "Vanaf",
+          "to": "Tot"
+        },
+        "title": "Tijd kiezen"
+      },
+      "evening": {
+        "description": "16:00 - 19:00",
+        "icon": "moon",
+        "title": "Avond"
+      },
+      "morning": {
+        "description": "9:00 - 12:00",
+        "icon": "business-time",
+        "title": "Ochtend"
+      },
+      "no_selection": {
+        "title": "Datum / Tijd"
+      }
+    }
+  }
+}

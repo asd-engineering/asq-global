@@ -1,0 +1,164 @@
+{
+  "components": {
+    "activate_confirmation": {
+      "label_description": "Space will be activated. Customers will be able to see this space in search results"
+    },
+    "activities_selector": {
+      "button_confirm": "Confirm",
+      "button_label_learn_more": "Learn more",
+      "button_label_primary": "Select activities",
+      "label_title": "This space is suitable for the following activities",
+      "label_title_selected": "Select the activities this space will support",
+      "options": {
+        "we_celebrate": {
+          "label_checkbox": "We Celebrate",
+          "label_description": "A joyous occasion, but not a dancing or high Db event"
+        },
+        "we_meet": {
+          "label_checkbox": "ASQ Global",
+          "label_description": "All purpose meetings focused on the exchange of ideas and opinions"
+        },
+        "we_present": {
+          "label_checkbox": "We Present",
+          "label_description": "Primarily, one person presents information to a group. Screening of films or documentaries"
+        },
+        "we_train": {
+          "label_checkbox": "We Train",
+          "label_description": "A trainer presents information to a group but (group) interaction is an essential element"
+        },
+        "we_work": {
+          "label_checkbox": "We Work",
+          "label_description": "A space to work, alone or together with others"
+        }
+      }
+    },
+    "agenda_synch_modal": {
+      "action_button_text": "Go to agenda synchronization",
+      "label_description": "Please connect an online agenda to this space before activating it",
+      "label_header": "Action required",
+      "link_text": "Instructions can be found here"
+    },
+    "booking": {
+      "answer": {
+        "answer_before": "Answer before",
+        "to_answer": "To answer"
+      },
+      "booking_time": "Booking time",
+      "pay": {
+        "pay_before": "Pay before",
+        "to_be_paid": "Payable"
+      }
+    },
+    "deactivate_confirmation": {
+      "label_description": "Space will be deactivated. Customers will not be able to see this space in search results. Warning! If you have an external calendar synchronized to this space, the synchronization will be automatically deactivated. If you decide to activate your space later, you will have to synchronize your agenda manually again"
+    },
+    "delete_confirmation": {
+      "button_label_back": "Go back",
+      "button_label_remove": "Remove",
+      "label_description": "You will not be able to undo this action",
+      "label_header": "Are you sure?"
+    },
+    "empty_view": {
+      "not_selected": {
+        "description": "Please select at least one space",
+        "title": "No spaces selected"
+      },
+      "space": {
+        "add_first_space": "Add my first space",
+        "create_first_space": "Create your first space and start earning with ASQ Global!",
+        "no_spaces": "No space created yet"
+      },
+      "venue": {
+        "add_first_venue": "Add my first venue",
+        "create_first_venue": "Create your first venue and start earning with ASQ Global!",
+        "no_venues": "You don’t have any venue yet"
+      }
+    },
+    "form_time_table_checkbox": {
+      "button_label_primary": "Apply",
+      "errors": {
+        "open_hours_less": "Venue must be open for a minimum of 4 hours"
+      },
+      "label_selector_popup": "business hours:"
+    },
+    "multiple_photo_selector": {
+      "label_advertised": "Advertised image",
+      "label_drag_and_drop_advertised": "You can use drag & drop option to select advertised image",
+      "label_drag_and_drop_info": "or simply drag & drop the image to this area"
+    },
+    "organisation_labels_rating": {
+      "unreliable": "Unreliable",
+      "low_rate": "Low Acceptance Rate ",
+      "moderate_rate": "Moderate Acceptance Rate",
+      "average_rate": "Average Acceptance Rate",
+      "reliable": "Reliable",
+      "super_reliable": "Super Reliable"
+    },
+    "social_location_modal": {
+      "description": "<h4>According to CSR Netherlands:</h4> <br/> <p>A company operates in a socially responsible way if it consciously focuses its activities on adding value to people, planet and profit, continually seeks a careful balance in this, is accountable for this in an active and transparent way and conducts an open dialogue with its stakeholders about it.<p> <br/> <p>Companies can even go a step further and focus on new market opportunities, growth and innovation with profit for people, society and the environment. Now and in the future.</p>",
+      "list": "<ul>CSR is the standard for doing business in the 21st century. <span>Starting points here are:</span></ul> <br/> <li>CSR is an integral vision of entrepreneurship, in which the company creates value in economic (profit), ecological (planet) and social (people) areas.</li> <br/> <li>CSR is embedded in all business processes. In every business decision a balance is made between different stakeholder interests: the interests of individuals, companies and organizations involved. CSR is customized. For each company, CSR activities look different. It depends on company size, sector, company culture and business strategy.</li><br/> <li>CSR is a process and not a final destination. The goals being pursued change over time and with each business decision. Feasible steps are sought by the company to shape social responsibility.</li>",
+      "title": "What is CSR?"
+    },
+    "space_configurations_selector": {
+      "default_switcher": {
+        "default": "Default",
+        "on_request": "On Request"
+      },
+      "input_placeholder_attendees": "attendees",
+      "input_placeholder_attendees_empty": "Maximum attendees",
+      "input_placeholder_price": "Enter your price",
+      "items": {
+        "banquet": {
+          "label_checkbox": "Banquet",
+          "label_description": "A relaxed home setting and atmosphere combining (dinner) table, couch, etc."
+        },
+        "block": {
+          "label_checkbox": "Block",
+          "label_description": "A closed rectangular table (setting). Great for meetings."
+        },
+        "circle": {
+          "label_checkbox": "Circle",
+          "label_description": "A round table (setting) Better view of other attendees. Promotes equality."
+        },
+        "classroom": {
+          "label_checkbox": "Classroom",
+          "label_description": "Seats and individual tables in rows. For training sessions and seminars"
+        },
+        "cocktail-style": {
+          "label_checkbox": "Cocktail Style",
+          "label_description": "No seats or tables. For activities such as dancing or bring your own seating"
+        },
+        "informal": {
+          "label_checkbox": "Informal",
+          "label_description": "A relaxed home setting and atmosphere combining (dinner) table, couch, etc."
+        },
+        "open_space": {
+          "label_checkbox": "No seats or tables",
+          "label_description": "Space to move about or furnish yourself. Yogaclass, dancing lessons, exposition?"
+        },
+        "relaxed-living-room": {
+          "label_checkbox": "Relaxed Living Room",
+          "label_description": "A relaxed home setting and atmosphere combining (dinner) table, couch, etc."
+        },
+        "standing": {
+          "label_checkbox": "No seats or tables",
+          "label_description": "No seats or tables. For activities such as dancing or own seating arrangement"
+        },
+        "theater": {
+          "label_checkbox": "Theater",
+          "label_description": "Seating in rows. No tables. For presentations, movies, etc."
+        },
+        "u-shape": {
+          "label_checkbox": "U-Shape",
+          "label_description": "An open rectangular table setting. Improved interaction during presentations or training sessions"
+        }
+      }
+    },
+    "space_selector": {
+      "select_all": "Select all spaces",
+      "spaces": "Spaces",
+      "tip": "Note 👆, you can manage the selected spaces here",
+      "whole_venue": "Whole venue"
+    }
+  }
+}

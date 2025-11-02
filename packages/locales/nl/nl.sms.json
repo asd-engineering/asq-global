@@ -1,0 +1,120 @@
+{
+  "sms_engine": {
+    "booking_cancelled_by_customer_without_refund": {
+      "text": "Beste host, boeking {booking_id} voor {booking_date} is door je gast geannuleerd. Je wordt gewoon uitbetaald en kunt nieuwe gasten accepteren",
+      "title": "Annulering - gast betaalt"
+    },
+    "booking_cancelled_by_customer_with_refund": {
+      "text": "Beste {user}, het is spijtig maar boeking {booking_id} voor {booking_date} is door je gast kosteloos geannuleerd",
+      "title": "Kosteloze annulering"
+    },
+    "booking_reservation_is_expiring": {
+      "text": "Beste {name}, Je reservering voor {space_name} in {venue_name} op {booking_date} vervalt op {reservation_deadline}",
+      "title": "Reservering loopt uit"
+    },
+    "booking_request_approved": {
+      "text": "Beste {name}, Fijn, Je boeking aanvraag bij {venue_name} is geaccepteerd. Ga aub naar je account om de boeking af te rekenen",
+      "title": "Boeking aanvraag geaccepteerd"
+    },
+    "booking_request_cancelled": {
+      "text": "Beste {name}, je gast heeft haar/zijn boeking aanvraag voor {space_name} voor {booking_date} weer ingetrokken. Je hoeft niets te doen",
+      "title": "Boeking aanvraag geannuleerd"
+    },
+    "booking_request_created_for_host": {
+      "text": "Beste {name}, je hebt een nieuwe boeking aanvraag voor {venue_name}. Ga naar je account en accepteer of weiger de aanvraag voor {ts_host_approval_dl}",
+      "title": "Nieuwe boeking aanvraag"
+    },
+    "booking_request_declined": {
+      "text": "Beste {name}, het is heel spijtig maar de host kon je verzoek op {booking_start} - {booking_end} bij {venue_name} niet accepteren. ",
+      "title": "Boeking verzoek afgewezen"
+    },
+    "change_request_cancelled_by_host": {
+      "text": "Beste {name}, het is heel spijtig maar de host heeft je boekingswijzigingen bij {venue_name} geannuleerd. Je oorspronkelijke boekingsinstellingen zijn nog steeds geldig",
+      "title": "Boekingswijziging"
+    },
+    "change_request_created_for_host": {
+      "text": "Beste {name}, je hebt een boekingswijzigingsaanvraag voor {venue_name}. Ga naar je account en accepteer of weiger de aanvraag voor {ts_host_approval_dl}",
+      "title": "Boekingswijziging"
+    },
+    "change_request_declined": {
+      "text": "Beste {name}, het is heel spijtig maar de host kon je boekingswijzigingen bij {venue_name} niet accepteren. Je oorspronkelijke boekingsinstellingen zijn nog steeds geldig",
+      "title": "Booking changes declined"
+    },
+    "change_request_expired_for_customer": {
+      "text": "Beste {name}, het is heel spijtig maar de host heeft niet gereageerd op je wijzigingsverzoek bij locatie {venue_name}. Je oorspronkelijke boeking is nog steeds geldig",
+      "title": "Booking changes expired"
+    },
+    "login_sms_verification": {
+      "text": "Om in te loggen vul je deze 4-cijferige code {code} in op je scherm of ga verder op je mobiel door op deze link te klikken: {verification_link}",
+      "title": "ASQ Global login"
+    },
+    "new_message_booking_chat_guest": {
+      "text": "Je hebt een bericht van {sender_name} op {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_booking_chat_host": {
+      "text": "Je hebt een bericht van {sender_name} over je locatie {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_space_chat_guest": {
+      "text": "Je hebt een bericht van {sender_name} op {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_space_chat_host": {
+      "text": "Je hebt een bericht van {sender_name} over je locatie {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_support_chat_admin": {
+      "text": "Je hebt een bericht van {sender_name} via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_support_chat_user": {
+      "text": "Je hebt een bericht van {sender_name} via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_venue_chat_guest": {
+      "text": "Je hebt een bericht van {sender_name} op {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_venue_chat_host": {
+      "text": "Je hebt een bericht van {sender_name} over je locatie {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "order_paid": {
+      "text": "Beste {name}, je boeking is bevestigd. Je kunt deze boeking kosteloos annuleren tot {cancellation_deadline}",
+      "title": "Boeking bevestiging"
+    },
+    "organisation_banned": {
+      "text": "Beste {name}, Onderwerp: Belangrijke Mededeling: Deactivering van de Locaties van Uw Organisatie. Wij vragen u vriendelijk om uw e-mail te controleren voor alle informatie.",
+      "title": "Onderwerp: Belangrijke Mededeling: Deactivering van de Locaties van Uw Organisatie"
+    },
+    "payout_failure": {
+      "text": "Uitbetaling voor boeking ID {order_id} is niet gelukt. Status: {payout_status}",
+      "title": "ASQ Global uitbetaal fout"
+    },
+    "phone_verification": {
+      "text": "Voor aub deze 4-cijferige code {code} in op je scherm of ga door op je mobiel door op deze link te klikken: {verification_link}",
+      "title": "ASQ Global verificatie code"
+    },
+    "post_payment_overdue": {
+      "text": "Beste {name}, Je betalingstermijn voor de doorgegeven boeking bij {venue_name} is verstreken. Je rekening wordt geblokkeerd als we de betaling niet snel ontvangen",
+      "title": "Betalingstermijn verstreken"
+    },
+    "post_payment_overdue_coming": {
+      "text": "Beste {name}, Je betalingstermijn voor de doorgegeven boeking bij {venue_name} gaat vervallen op {payment_deadline}",
+      "title": "Betalingstermijn loopt af"
+    },
+    "post_payment_request_approved": {
+      "text": "Beste {name}, Fijn, Je boeking aanvraag bij {venue_name} is geaccepteerd. Geniet van uw vergadering!",
+      "title": "Boeking aanvraag geaccepteerd"
+    },
+    "prospect_request_approved": {
+      "text": "Beste {name}! Fijn, je boeking aanvraag is geaccepteerd. Wij vragen u vriendelijk om uw e-mail te controleren voor alle informatie.",
+      "title": "Booking request approved"
+    },
+    "prospect_request_created_for_host": {
+      "text": "Beste {venue_name}! Goed nieuws! Er is een nieuwe boekingsaanvraag voor uw locatie ontvangen via ASQ Global. Wij vragen u vriendelijk om uw e-mail te controleren op {email} voor alle informatie.",
+      "title": "Nieuwe boeking aanvraag"
+    }
+  }
+}

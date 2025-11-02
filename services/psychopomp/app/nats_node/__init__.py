@@ -1,0 +1,3 @@
+"""
+app.nats_node
+"""

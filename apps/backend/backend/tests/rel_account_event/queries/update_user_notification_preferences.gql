@@ -1,0 +1,7 @@
+mutation ($input: [UpdatedUserNotificationInput!]!) {
+    update_user_notification_preferences (input: $input) {
+        account_id
+        event_id
+        is_enabled
+    }
+}

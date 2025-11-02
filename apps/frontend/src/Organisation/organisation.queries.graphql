@@ -1,0 +1,110 @@
+query getCollection($slug: String!) {
+  get_collection(slug: $slug) {
+    collection_id
+    collection_name
+    promo_text
+    about_us
+    website
+    social_media {
+      social_media_name
+      social_media_link
+    }
+    logo {
+      image_url
+    }
+    slug
+    venues {
+      venue_id
+      venue_name
+      venue_slug
+      venue_url
+      spaces_count
+      venue_geo {
+        longitude
+        latitude
+        city {
+          seo_entity_name
+          seo_entity_slug
+        }
+      }
+      venue_images {
+        image_url
+      }
+      venue_spaces {
+        space_id
+        space_name
+        is_afterpay_allowed
+        space_images {
+          image_url
+        }
+        space_url
+        half_day_price
+        space_booking_type
+      }
+    }
+  }
+}
+
+query getCollectionSpaces($collection_id: Int!, $venue_id: Int, $pagination: Pagination) {
+  get_collection_spaces(collection_id: $collection_id, venue_id: $venue_id, pagination: $pagination) {
+    result {
+      space_id
+      space_name
+      internal_name
+      space_images {
+        image_url
+      }
+      space_url
+      half_day_price
+      is_afterpay_allowed
+      space_booking_type
+      venue {
+        venue_id
+        venue_name
+      }
+      min_guests
+      max_guests
+      space_categories {
+        category_id
+      }
+      is_new
+    }
+    page
+    size
+    total_pages
+  }
+}
+
+query getCollectionName($slug: String!) {
+  get_collection(slug: $slug) {
+    collection_name
+  }
+}
+
+query getUserOrganisationCollection {
+  get_user_organisation_collection {
+    collection_id
+    collection_name
+    logo {
+      image_url
+      image_id
+    }
+    slug
+    promo_text
+    has_public_page
+    about_us
+    website
+    social_media {
+      social_media_id
+      social_media_name
+      social_media_link
+    }
+  }
+}
+
+query getSocialMedia {
+  get_all_social_media {
+    social_media_id
+    social_media_name
+  }
+}

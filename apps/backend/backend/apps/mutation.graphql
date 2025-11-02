@@ -1,0 +1,237 @@
+directive @owner on ARGUMENT_DEFINITION
+directive @vendor on FIELD_DEFINITION
+
+type EmptyResult{
+    result: String!
+}
+
+type Mutation {
+    "Mutation for switching the current user role state"
+    switch_user_role_state(role_state: UserRoleState!): Account! @auth
+
+    "Delete user account (soft delete, all data stays in the database, user can signup with the same email again"
+    delete_account: Account @auth
+
+    update_booking(
+        booking_id: Int!
+        input: BookingUpdateInput!
+    ): Booking! @auth
+
+    "Approve booking by vendor side"
+    booking_approve(
+        booking_id: Int! @owner
+    ): Booking!
+
+    "Cancel booking"
+    booking_cancelling (
+        booking_id: Int! @owner
+        cancellation_reason: String!
+        only_updates: Boolean
+    ): Booking! @auth
+
+    "Decline the booking request for vendor"
+    booking_decline_by_vendor (
+        booking_id: Int! @owner
+        cancellation_reason: String!
+        opted_out_as_prospect: Boolean
+    ): Booking! @auth
+
+    "Decline the booking offer for customer"
+    offer_decline_by_customer (
+        booking_id: Int! @owner
+        cancellation_reason: String!
+    ): Booking! @auth
+
+    "Update meeting information (name, description) and organisation details"
+    update_booking_meeting(
+        booking_id: Int!
+        input: BookingMeetingUpdateInput!
+    ): Booking! @auth
+
+    "Delete the booking with DRAFT status"
+    draft_booking_delete(
+        booking_id: Int!
+    ): Booking! @auth
+
+    create_space(
+        input: SpaceInput! @owner
+    ): Space!
+
+    "Create or update space categories in bulk"
+    bulk_create_space_categories(
+        objects: [SpaceCategoryCreateInput!]!
+        space_id: Int @owner
+    ): [SpaceCategory!]!
+
+    "Create or update space configurations in bulk"
+    bulk_create_space_configurations(
+        objects: [SpaceConfigurationCreateInput!]!
+        space_id: Int @owner
+    ): [SpaceConfiguration!]!
+
+    "Create or update space features in bulk"
+    bulk_create_space_features(
+        feature_ids: [Int!]!
+        space_id: Int @owner
+    ): [SpaceFeature!]!
+
+    "Link previously created images with space in bulk"
+    bulk_create_space_images(
+        images_ids: [Int!]!
+        space_id: Int @owner
+    ): [Image!]!
+
+    "Create or update space services in bulk"
+    bulk_create_space_services(
+        objects: [SpaceServiceCreateInput!]!
+        space_id: Int @owner
+        label_id: Int!
+    ): [SpaceService!]!
+
+    "Add space to favorites"
+    favor_space(
+        space_id: Int!
+    ): FavoriteSpace! @auth
+
+    "Remove space from favorites"
+    remove_space_from_favorites(
+        space_id: Int!
+    ): EmptyResult! @auth
+
+    "Generate a link for booking payment"
+    create_payment_link(input: PaymentInput!): PaymentLink
+
+    "Create account for payer"
+    create_booking_payer(input: PayerInput!): Account!
+
+    "Manage spaces availability in bulk"
+    manage_spaces_availability(input: SpacesAvailabilityInput! @owner): [SpaceAvailability]!
+
+    "Set is_read=True for particular event record"
+    read_notification(event_notification_ids: [Int]!): [EventNotification]! @auth
+
+    "Set is_delete=True for particular event record"
+    delete_notification(event_notification_id: Int!): EventNotification @auth
+
+    "Set is_delete=True for particular account"
+    clear_all_notifications(venue_id: Int): [EventNotification]! @auth
+
+    "Check specific organisation_bank info by iban and bank_ascription"
+    specific_organisation_bank_info(bank_ascription: String!, iban: String!): OrganisationBank @auth
+
+    "Sending invitation links from vendor to be a member of the team"
+    send_teammate_invitations(emails: [String]): [Account]! @auth
+
+    "Delete user from the vendor team"
+    delete_team_member(email: String!): [Account]! @auth
+
+    "Link service to venue spaces and/or update service details"
+    inventory_bulk_spaces_linking(
+        venue_id: Int!
+        system_service_id: Int!
+        label_id: Int!
+        inventory_service: InventoryServiceUpdateInput!
+        space_ids: [Int!]
+    ): [InventoryService!]! @auth
+
+    "Resend invoice to the user's email"
+    resend_invoice(invoice_id: String! @owner): EmptyResult!
+
+    "Generate a calendar auth link for obtaining the auth code"
+    get_calendar_auth_code_link(input: CalendarAuthCodeInput!): CalendarAuthCodeLink! @vendor
+
+    "Generate a link for extended calendar permissions"
+    get_extended_calendar_permissions(calendar_id: String! space_id: Int! @owner): CalendarAuthCodeLink! @auth
+
+    "Create the external calendar from scratch and migrate all the space events to it (bookings, availability slots)"
+    create_space_calendar(
+        space_id: Int! @owner
+
+        "Calendar synchronization security state token (fetched from URL parameters after redirect from the external API"
+        state_token: String!
+    ): Calendar!
+
+    "Synchronize internal space calendar with one of the existing external calendars (Google, iCloud, Outlook etc.)"
+    sync_space_calendar(
+        "ID of the external calendar to which the synchronization must be applied"
+        calendar_id: String!
+
+        space_id: Int! @owner
+    ): Calendar!
+
+    "Unlink the calendar for the space with provided ID"
+    unlink_calendar(space_id: Int! @owner has_rollback_selected: Boolean): Calendar!
+
+    "Get user access tokens from the email token"
+    get_access_tokens(email_token: String!): Account
+
+    "Get calculations for the booking setup"
+    get_booking_preliminary_calculation(input: BookingPreliminaryCalculationInput!): BookingPreliminaryCalculation!
+
+    "Create collection"
+    create_collection(input: CollectionInput): Collection! @vendor
+
+    "Update collection details"
+    update_collection(input: CollectionInput! @owner): Collection!
+
+    "Apply coupon code"
+    apply_coupon(code: String! space_id: Int!): Coupon! @auth
+
+    "Remove active coupon code"
+    remove_coupon(coupon_id: Int!): Coupon! @auth
+
+    "deactivate coupon"
+    deactivate_coupon(coupon_id: Int!): Coupon! @auth
+
+    "Add new coupon"
+    add_coupon(input: CouponCreationInput!): Coupon! @auth
+
+    "Edit existing coupon"
+    edit_coupon(input: CouponEditingInput!): Coupon! @auth
+
+    "Update city SEO"
+    update_city_seo(input: SeoCityDetails!): LocationSeo! @admin
+
+    "Add new tag to the system"
+    add_new_tag(tag_name_nl: String! tag_name_en: String! tag_importance: Int!): [Tag!] @admin
+
+    "Attach venue tags"
+    add_venue_tags(tag_ids: [Int!]! venue_id: Int!): [VenueTag]! @auth
+
+    "Delete feedback"
+    delete_feedback(feedback_id: Int!): [Feedback]! @admin
+
+    "Add new feedback"
+    add_feedback(
+        avatar_image: String
+        user_name: String!
+        user_company_name: String
+        user_company_position: String
+        user_role: UserRoleState!
+        feedback: String!
+    ): Feedback! @admin
+
+    "Edit feedback"
+    edit_feedback(
+        feedback_id: Int!
+        avatar_image: String
+        is_avatar_changed: Boolean!
+        user_name: String
+        user_company_name: String
+        user_company_position: String
+        user_role: UserRoleState
+        feedback: String
+    ): Feedback! @admin
+
+    "Edit highlighted locations"
+    edit_top_spaces(input: [UpdatedSpaceTopInput!]!): [Space!]! @admin
+
+    "Submit free booking (when the coupon code has 100% discount rate)"
+    submit_free_booking(booking_id: Int! @owner): Booking! @auth
+
+    "Update user notification preferences"
+    update_user_notification_preferences(input: [UpdatedUserNotificationInput!]!): [AccountEvent!]! @auth
+
+    "Update space SEO"
+    update_space_seo(input: SpaceSeoDetails!): SpaceSeo! @admin
+}

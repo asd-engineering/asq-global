@@ -1,0 +1,8 @@
+subscription WaitForBookingStatus($booking_id: Int!) {
+    wait_for_booking_status (
+        booking_id: $booking_id
+    ) {
+        booking_id
+        booking_status
+    }
+}

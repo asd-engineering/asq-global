@@ -1,0 +1,32 @@
+{
+  "code_verify": {
+    "button_label_change_login_email": "Update e-mail address",
+    "button_label_change_login_phone": "Update phone number",
+    "button_label_change_phone_number": "Change phone number",
+    "button_label_change_signup_email": "Change e-mail address",
+    "button_label_code_login": "Login",
+    "button_label_phone_verify": "Verify",
+    "button_label_resend_login_email": "Resend link",
+    "button_label_resend_login_phone": "Resend code",
+    "button_label_resend_signup_email": "Resend link",
+    "button_label_resend_timer": "Resend in",
+    "button_label_update_email": "Update e-mail",
+    "button_label_update_phone_number": "Update phone number",
+    "errors": {
+      "code_empty": "Please enter your code",
+      "email_empty": "Please enter your e-mail",
+      "email_incorrect": "E-mail format incorrect",
+      "phone_empty": "Please enter phone number",
+      "phone_incorrect": "Phone number format is incorrect"
+    },
+    "label_header": "Just one more thing..",
+    "label_login_email_info": "Please use the link we’ve sent to your email address to login",
+    "label_login_phone_info": "To log in with your phone number please enter the 4-digit code sent to your phone",
+    "label_phone_code": "4-digit code",
+    "label_phone_verification_info": "Please verify your phone number",
+    "label_question_login_email": "Did you receive a link?",
+    "label_question_login_phone": "Did not receive a code?",
+    "label_question_signup_email": "Did not receive a link?",
+    "label_signup_email_info": "Please verify your e-mail address with the link sent to your mailbox"
+  }
+}

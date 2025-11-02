@@ -1,0 +1,49 @@
+type SpaceServiceBalance {
+    "Venue service related to the specific space"
+    venue_service: VenueService
+
+    "Number of the remaining services for the specific space within the specific datetime range"
+    remaining_inventory: Int
+}
+type InventoryService {
+    system_service_id: Int!
+    system_service_name: String!
+    system_service_type: SystemServiceType!
+    venue_service_id: Int
+    price: Float
+    vat_rate: Int
+    description: String
+
+    "The max number of items that a customer can order"
+    max_inventory: Int
+
+    order_type: SpaceOrderItemType!
+    venue_service_order_type: SpaceOrderItemType
+
+    is_enabled: Boolean
+    is_inventory_enabled: Boolean
+    is_inventory_allowed: Boolean
+
+    "Items which can be provided on demand if host allowed"
+    is_on_demand: Boolean
+
+    is_mandatory: Boolean!
+
+    "Spaces related to the inventory service"
+    related_spaces: [Space]!
+    "Whether the service is a venue service"
+    is_venue: Boolean!
+    "Whether the service is a space service"
+    is_space: Boolean!
+}
+input InventoryServiceUpdateInput {
+    price: Float
+    vat_rate: Int
+    description: String
+    is_enabled: Boolean
+    max_inventory: Int
+    is_inventory_enabled: Boolean
+    is_on_demand: Boolean
+    order_type: SpaceOrderItemType
+    is_mandatory: Boolean
+}

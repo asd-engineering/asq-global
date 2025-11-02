@@ -1,0 +1,17 @@
+enum PhoneUsageType {
+    GENERAL
+    LOGIN
+}
+type PhoneValidity {
+    is_valid: Boolean!
+}
+input PhoneInput {
+    "National or E164 formatted phone number"
+    formatted_number: String!
+
+    "ISO 3166-1 formatted country code"
+    region_code: String!
+
+    "With LOGIN the phonenumber must be of type mobile; use GENERAL for any type of phonenumber"
+    phone_usage_type: PhoneUsageType!
+}

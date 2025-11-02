@@ -1,0 +1,7 @@
+mutation BulkCreateSpaceImages($images_ids: [Int!]! $space_id: Int) {
+    bulk_create_space_images (images_ids: $images_ids space_id: $space_id) {
+        image_id
+        entity_type
+        entity_id
+    }
+}

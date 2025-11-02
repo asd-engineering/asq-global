@@ -1,0 +1,46 @@
+{
+  "inventory_management": {
+    "maximum_inventory_limit": "Beschikbaar: {x}",
+    "modal": {
+      "apply_button_label": "Toepassen ",
+      "available_button_label": "Blokkeer voor nieuwe boekingen",
+      "disabled_button_label": "Mogelijk maken voor toekomstige boekingen",
+      "errors": {
+        "space_not_selected": "Selecteer ten minste één vakje"
+      },
+      "make_required_button_label": "Vereist maken voor boekingen",
+      "make_not_required_button_label": "Niet verplicht voor boekingen maken",
+      "no_spaces": "Je hebt op deze locatie nog geen ruimte(n) aangemaakt",
+      "order_type": {
+        "arrangement": {
+          "description": "Met een 'arrangement' geef je een redelijke of gebruikelijke hoeveelheid c.q. selectie eten of drankjes aan voor een persoon. Details kun je kwijt in het tekstvak omschrijving.",
+          "price_label": "per arrangement"
+        },
+        "per_hour": {
+          "description": "Bij een prijs per uur berekenen we aan je gast de uurprijs x het aantal geboekte uren.",
+          "price_label": "per uur"
+        },
+        "per_item": {
+          "description": "\"per stuk\" betekent een vaste prijs voor het gebruik of de consumptie van een product of dienst voor de duur/gedurende de boeking; bijvoorbeeld een locker of parkeerplaats.",
+          "price_label": "per stuk"
+        },
+        "per_item_or_per_hour": {
+          "description": "Bij een prijs per uur berekenen we aan je gast de uurprijs x het aantal geboekte uren. Een prijs per stuk is een vaste prijs voor het gebruik tijdens de boeking."
+        },
+        "per_person": {
+          "description": "Met een prijs 'per persoon' bedoelen we dat een bepaald product of dienst is afgestemd of bedoeld voor gebruik of consumptie door een persoon/gast.",
+          "price_label": "per persoon"
+        },
+        "static": {
+          "description": "Dit is een bepaalde faciliteit die al dan niet betaald kan worden gebruikt door de gast(en)",
+          "price_label": "vaste prijs"
+        }
+      },
+      "selector_label": "Selecteer ruimten",
+      "popover_required_service_description": "Is deze service verplicht voor alle boekingen? Als deze optie is ingeschakeld, kunnen klanten alleen een boeking aanvragen als de service is toegevoegd aan hun boekingsoverzicht.",
+      "space_level_service": "Dit is een service op ruimteniveau. Selecteer voor welke ruimtes je wilt dat deze service beschikbaar is voor boekingen",
+      "title_label": "Inventaris managen",
+      "venue_level_service": "Dit is een service op locatieniveau. Eenmaal ingeschakeld wordt het toegevoegd aan alle ruimtes op deze locatie"
+    }
+  }
+}

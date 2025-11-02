@@ -1,0 +1,120 @@
+{
+  "sms_engine": {
+    "booking_cancelled_by_customer_without_refund": {
+      "text": "Dear {user}, please note that booking {booking_id} on {booking_date} has been cancelled by the guest without a refund. The timeslot is again available for booking",
+      "title": "Cancellation - no customer refund"
+    },
+    "booking_cancelled_by_customer_with_refund": {
+      "text": "Dear {user}, we are sorry but booking {booking_id} on {booking_date} has been cancelled by the guest for a full refund",
+      "title": "Cancellation for refund"
+    },
+    "booking_reservation_is_expiring": {
+      "text": "Dear {name}, Your booking reservation for {space_name} at {venue_name} on {booking_date} is going to expire at {reservation_deadline}",
+      "title": "Booking reservation runs out"
+    },
+    "booking_request_approved": {
+      "text": "Dear {name}, great! Your booking request at {venue_name} was accepted. Please pay and complete the booking in your account",
+      "title": "Booking request accepted"
+    },
+    "booking_request_cancelled": {
+      "text": "Dear {name}, your guest has cancelled their booking request for {space_name} on {booking_date}. No action required",
+      "title": "Booking request cancelled"
+    },
+    "booking_request_created_for_host": {
+      "text": "Dear {name}, you have a new booking request for {space_name}. Go to your account to accept or decline it before {ts_host_approval_dl}",
+      "title": "New booking request"
+    },
+    "booking_request_declined": {
+      "text": "Dear {name}, we are sorry but the host could not accept your request for date {booking_start} - {booking_end} at venue {venue_name} this time",
+      "title": "Booking request declined"
+    },
+    "change_request_cancelled_by_host": {
+      "text": "Dear {name}, we are sorry but the host has cancelled your change request at venue {venue_name}. The original booking is still valid",
+      "title": "Booking change request cancelled"
+    },
+    "change_request_created_for_host": {
+      "text": "Dear {name}, you have a booking change request for {space_name}. Go to your account to accept or decline it before {ts_host_approval_dl}",
+      "title": "Booking change request"
+    },
+    "change_request_declined": {
+      "text": "Dear {name}, we are sorry but the host could not accept your change request at venue {venue_name}. Your original booking setup is still valid",
+      "title": "Booking changes declined"
+    },
+    "change_request_expired_for_customer": {
+      "text": "Dear {name}, we are sorry but the host didn't reply to your change request at venue {venue_name}. Your original booking is still valid",
+      "title": "Booking changes expired"
+    },
+    "login_sms_verification": {
+      "text": "To log in please enter the 4-digit code {code} in your login screen or continue on your phone by clicking this link: {verification_link}",
+      "title": "ASQ Global login"
+    },
+    "new_message_booking_chat_guest": {
+      "text": "You have a message from {sender_name} at {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_booking_chat_host": {
+      "text": "You have a message from {sender_name} about your venue {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_space_chat_guest": {
+      "text": "You have a message from {sender_name} at {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_space_chat_host": {
+      "text": "You have a message from {sender_name} about your venue {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_support_chat_admin": {
+      "text": "You have a message from {sender_name} at ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_support_chat_user": {
+      "text": "You have a message from {sender_name} at ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_venue_chat_guest": {
+      "text": "You have a message from {sender_name} at {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "new_message_venue_chat_host": {
+      "text": "You have a message from {sender_name} about your venue {venue_name}, via ASQ Global",
+      "title": "New chat message"
+    },
+    "order_paid": {
+      "text": "Dear {name}, your booking has been confirmed. Please note that you may cancel this booking for a refund until {cancellation_deadline}",
+      "title": "Booking confirmation"
+    },
+    "organisation_banned": {
+      "text": "Dear {name}, Important Notice: Deactivation of Your Organization's Locations. We kindly ask you to check your email for more information.",
+      "title": "Important Notice: Deactivation of Your Organization's Locations"
+    },
+    "payout_failure": {
+      "text": "Payout for order ID {order_id} failed with {payout_status}",
+      "title": "ASQ Global payout failure"
+    },
+    "phone_verification": {
+      "text": "Please enter the 4-digit code {code} in the appropriate screen or continue with your phone by clicking the link: {verification_link}",
+      "title": "ASQ Global phone verification code"
+    },
+    "post_payment_overdue": {
+      "text": "Dear {name}, Your payment deadline for the passed booking at {venue_name} has been expired. Your account is going to be blocked if we don't receive the payment soon",
+      "title": "Payment deadline expired"
+    },
+    "post_payment_overdue_coming": {
+      "text": "Dear {name}, Your payment deadline for the passed booking at {venue_name} is going to expire on {payment_deadline}",
+      "title": "Payment deadline runs out"
+    },
+    "post_payment_request_approved": {
+      "text": "Dear {name}, great! Your post payment request at {venue_name} was accepted. Enjoy your meeting!",
+      "title": "Booking request accepted"
+    },
+    "prospect_request_approved": {
+      "text": "Dear {name}! Fine, your booking request has been accepted. We kindly ask you to check your email for more information.",
+      "title": "Booking request approved"
+    },
+    "prospect_request_created_for_host": {
+      "text": "Dear {venue_name}! Good news!!! A new booking request for your venue has been received through ASQ Global. We kindly ask you to check your email at {email} for full information.",
+      "title": "New booking request"
+    }
+  }
+}

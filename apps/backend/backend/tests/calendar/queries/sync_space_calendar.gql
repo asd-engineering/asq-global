@@ -1,0 +1,16 @@
+mutation ($space_id: Int! $calendar_id: String!) {
+    sync_space_calendar (
+        space_id: $space_id
+        calendar_id: $calendar_id
+    ) {
+        account_id
+        space_id
+        calendar_deleted
+        is_synchronized
+        provider_name
+        profile_id
+        calendar_id
+        calendar_name
+        is_new
+    }
+}

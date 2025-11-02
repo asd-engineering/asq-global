@@ -1,0 +1,5 @@
+mutation RemovedSpace ($space_id: Int!) {
+    remove_space_from_favorites (space_id: $space_id) {
+        result
+    }
+}

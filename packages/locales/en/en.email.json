@@ -1,0 +1,478 @@
+{
+  "email_engine": {
+    "booking_cancelled_by_customer_without_refund": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Please note that booking {booking_id} on <b>{booking_date} ({booking_start}-{booking_end})</b> has been cancelled by the guest.<br/>Their cancellation was outside the limits set for a refund. As a result you will continue to receive full payment for this booking. The timeslot has been made available for booking once again.",
+      "title": "Booking cancelled"
+    },
+    "booking_cancelled_by_customer_with_refund": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "We regret to inform you that the booker has cancelled the reservation for <b>{booking_date} ({booking_start}-{booking_end})</b>.<br/>This booking will therefore be cancelled. The booker has given the following reason for the cancellation: <i>\"{cancellation_reason}\"</i>. The refund to the tenant of this reservation will take place within 48 hours, there is no further need for you to do anything. Thank you for choosing ASQ Global! Until the next meeting!",
+      "title": "Cancellation for refund"
+    },
+    "booking_cancelled_by_host": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "We regret to inform you that the landlord has cancelled the reservation for <b>{booking_date} ({booking_start}-{booking_end})</b>.<br/>The refund of this reservation will be on your account within 48 hours. The landlord has given the following reason for the cancellation: <i>\"{cancellation_reason}\"</i>. We are very sorry that this meeting is cancelled but we might be able to provide you with another location. Would you like to contact a staff member to find suitable replacements together? Please mail to help@asq.global.",
+      "title": "Cancellation for refund"
+    },
+    "booking_expired": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "You were busy making a booking at {venue_name} for date <b>{booking_start} - {booking_end}</b>.<br/>As you decided not to pay for this booking within the reservation time the space has become available to all ASQ Global users again.<br/><br/>To continue with your booking please click the button below and you will be redirected to the booking details page where you can book the space again.<br/><br/>Thank you for using ASQ Global!",
+      "title": "Booking expired"
+    },
+    "booking_reservation_is_expiring": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Pay now",
+      "text": "Your booking reservation for {space_name} at {venue_name} on <b>{booking_date}</b> is going to expire at <b>{reservation_deadline}</b>.<br/>You can still make a payment by following the link below.",
+      "title": "Booking reservation runs out"
+    },
+    "booking_request_approved": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Great! Your booking request for {space_name} in {venue_name} on <b>{booking_date} ({booking_start}-{booking_end})</b> has been accepted by the host.<br/>Please click the button below (or visit your account) in order to pay and complete your booking. We wish you a successful meeting. Thank you for using ASQ Global!",
+      "title": "Booking request accepted"
+    },
+    "booking_request_cancelled": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Your booking request for {space_name} at {venue_name} on <b>{booking_date} ({booking_start}-{booking_end})</b> has been cancelled.<br/>The timeslot is available again for new booking requests. No action required.",
+      "title": "Booking request cancelled"
+    },
+    "booking_request_created_for_customer": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Your booking request has been sent to the host. According to their response settings the host will reply within <b>{host_approval_th}</b> hour(s) to your request. In case the host does not respond your request expires. Thank you for using ASQ Global and we hope to see you again soon.",
+      "title": "Your booking request"
+    },
+    "booking_request_created_for_host": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "To the booking request",
+      "text": "You have received a booking request for {space_name} at {venue_name} from <b>{booking_start} - {booking_end}</b>.<br/>Please respond within {host_approval_th} hour(s). The request expires on {ts_host_approval_dl}.",
+      "title": "New booking request"
+    },
+    "booking_request_declined": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "Unfortunately the host has not accepted your booking request for <b>{booking_start} - {booking_end}</b> at location {venue_name}. Cancellation reason is: <i>\"{cancellation_reason}\"</i>. We may be able to help you find another location, click <a class=\"link\" target=\"_blank\" href=\"{site_url}\">here</a> to go directly to the homepage to find a new location. Would you like to contact a staff member to find a suitable location together? Then mail to help@asq.global",
+      "title": "Booking request declined"
+    },
+    "booking_request_expired_for_customer": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "As the host did not respond to your booking request {booking_id} at venue {venue_name}, your request has expired. Please use search to find another great space for your meeting on ASQ Global.",
+      "title": "Booking request expired"
+    },
+    "booking_request_expired_for_host": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "You did not respond to the booking {booking_id} for {space_name} at venue {venue_name} and the request has expired now. Perhaps you can still save the booking by contacting the customer via chat in your dashboard.",
+      "title": "Guest booking request expired"
+    },
+    "change_request_cancelled_by_customer": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "The booking changes for {venue_name} has been cancelled by the guest. Cancellation reason is: <i>\"{cancellation_reason}\"</i>. The original booking is still valid.",
+      "title": "Booking change request"
+    },
+    "change_request_cancelled_by_host": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Your booking change request for {venue_name} has been cancelled by the host. Cancellation reason is: <i>\"{cancellation_reason}\"</i>. The original booking is still valid.",
+      "title": "Booking change request"
+    },
+    "change_request_created_for_customer": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Your booking change request has been sent to the host. According to their response settings the host will reply within <b>{host_approval_th}</b> hour(s) to your request. In case the host does not respond your request expires and all changes to the booking will be discarded. Thank you for using ASQ Global and we hope to see you again soon.",
+      "title": "Booking change request"
+    },
+    "change_request_created_for_host": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "To the change request",
+      "text": "You have received a booking change request for {space_name} at {venue_name} from <b>{booking_start} - {booking_end}</b>.<br/>Please respond within {host_approval_th} hour(s). The request expires on {ts_host_approval_dl}.",
+      "title": "Booking change request"
+    },
+    "change_request_declined": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "Unfortunately the host has not accepted your booking changes at location {venue_name}. Cancellation reason is: <i>\"{cancellation_reason}\"</i>. Your original booking setup is still valid.",
+      "title": "Booking changes declined"
+    },
+    "change_request_expired_for_customer": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "Unfortunately the host didn't reply to your change request at location {venue_name} in time and it has expired. Your original booking is still valid.",
+      "title": "Booking changes expired"
+    },
+    "change_request_expired_for_host": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "Unfortunately you didn't reply to the change request at location {venue_name} in time and it has expired. The original booking is still valid.",
+      "title": "Booking changes expired"
+    },
+    "direct_booking_created": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to booking details",
+      "text": "Great, you have a new booking for {venue_name} / {space_name} at <b>{booking_start} - {booking_end}</b>.<br/>According to the cancellation policy you have chosen, the customer may cancel this booking for a refund until {ts_order_cancellation_dl}. Thank you for using ASQ Global!",
+      "title": "New booking"
+    },
+    "email_slogan": {
+      "text": "MEET WELL"
+    },
+    "first_organisation_created": {
+      "addressee": "Dear {name},",
+      "block_1": "Welcome to ASQ Global!",
+      "block_2": "Great that you have just signed up with your organization on our platform.",
+      "block_3": "ASQ Global was developed to facilitate meetings in buildings that “each of us owns a little bit of”. In this way we indirectly contribute to the preservation of these unique locations. ASQ Global has been developed to promote optimum use of your locations in a user friendly way and takes into account social requirements such as the possibility to grant discounts to certain user groups.",
+      "block_4": "You are currently a location manager or administrator in an. organization that engages in renting out space(s) for (business) meeting. Do you have the beautiful location that you can rent out? That would mean you're in the right place! On our platform will you find among others:",
+      "block_5": "You can manage everything in your own account with becoming a part of ASQ Global. After creating your own account, you can manage everything on it by yourself. A new application will always be checked by us, we will get in touch with you to get to know each other.",
+      "block_6": "Have we left things out or would you simply like more information? We are ready to help out, you can e-mail us to <a href=\"mailto:help@asq.global\" style=\"\">help@asq.global</a>.",
+      "block_7": "Greetings,",
+      "block_8": "Ps: We have prepared a <a href=\"https://asq.global/en/helpdesk/landlords/how-do-i-optimize-my-profile\" style=\"text-decoration: underline;\" target=\"_blank\">Helpdesk</a> to help you set up your account and make maximum use of ASQ Global features.",
+      "button_text": "Discover ASQ Global",
+      "organisation_categories": [
+        "Social real estate - all buildings owned by the government. Examples: community centers, sports clubs, schools, hospitals, etc.",
+        "Churches",
+        "Monuments",
+        "Charities with an ANBI status",
+        "Museums",
+        "Cultural centers",
+        "Business Premises",
+        "Startups",
+        "Event venues",
+        "And many more!"
+      ],
+      "title": "Just checking if we're still on the same track"
+    },
+    "login_email_verification": {
+      "addressee": "Dear {name},",
+      "button_text": "Login",
+      "text": "Please click the button below to login to your ASQ Global account. For your safety and convenience ASQ Global employs passwordless login technology. Thank you for using ASQ Global!",
+      "title": "Passwordless e-mail login"
+    },
+    "new_message_booking_chat_guest": {
+      "addressee": "Dear {name},",
+      "block_0": "Reference ID",
+      "block_1": "you have a new message from {sender_name} at {venue_name}, via ASQ Global",
+      "block_2": "and {unread_messages} older messages",
+      "block_3": "can also be reached at {sender_phone}",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: Reservation at {venue_name} on {booking_date}"
+    },
+    "new_message_booking_chat_host": {
+      "addressee": "Dear {name},",
+      "block_0": "Reference ID",
+      "block_1": "you have a new message from {sender_name} about your venue {venue_name}, via ASQ Global",
+      "block_2": "and {unread_messages} older messages",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: Reservation at {venue_name} on {booking_date}"
+    },
+    "new_message_space_chat_guest": {
+      "addressee": "Dear {name},",
+      "block_1": "you have a new message from {sender_name} about {space_name}, via ASQ Global",
+      "block_2": "and {unread_messages} older messages",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: Your enquiry about {space_name}"
+    },
+    "new_message_space_chat_host": {
+      "addressee": "Dear {name},",
+      "block_1": "you have a new message from {sender_name} about your space {space_name}, via ASQ Global",
+      "block_2": "and {unread_messages} older messages",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: A guest asks about your space {space_name}"
+    },
+    "new_message_support_chat_admin": {
+      "addressee": "Dear {name},",
+      "block_1": "Dear colleague, a user has sent us the following message via chat:",
+      "block_2": "and {unread_messages} older messages",
+      "block_3": "Let's try to respond quickly to this.",
+      "block_4": "Log in to ASQ Global or click the button below.",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: ASQ Global Support, user {sender_name} has sent you a message!"
+    },
+    "new_message_support_chat_user": {
+      "addressee": "Dear {name},",
+      "block_1": "thank you for your question or remark",
+      "block_2": "{sender_name} have sent you the following message",
+      "block_3": "and {unread_messages} older messages",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: ASQ Global have sent you a message"
+    },
+    "new_message_venue_chat_guest": {
+      "addressee": "Dear {name},",
+      "block_1": "you have a new message from {sender_name} at {venue_name}, via ASQ Global",
+      "block_2": "and {unread_messages} older messages",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: Your enquiry about the venue {venue_name}"
+    },
+    "new_message_venue_chat_host": {
+      "addressee": "Dear {name},",
+      "block_1": "you have a new message from {sender_name} about your venue {venue_name}, via ASQ Global",
+      "block_2": "and {unread_messages} older messages",
+      "action_button_text": "CHECK YOUR MESSAGES",
+      "title": "Re: A guest asks about your venue {venue_name}"
+    },
+    "order_paid": {
+      "add_to_calendar_text": "Add this event to your calendar",
+      "addressee": "Dear {name},",
+      "booking_details_text": "Booking Details",
+      "booking_ref_text": "Booking ref:",
+      "cancellation_text": "Cancellation with 100% refund is available until",
+      "catering_text": "Catering",
+      "contact_text": "Contact",
+      "coupon_text": "Your coupon code:",
+      "date_text": "Date",
+      "facility_services_text": "Facility / Services",
+      "feedback_text": "We would love to know how your experience was making this booking using ASQ Global. Could you leave a review <a style=\"text-decoration: underline; color: #0068A5;\" href=\"https://g.page/r/CcCYqDMe-nOwEAI/review\" target=\"_blank\" rel=\"noopener\">here</a>",
+      "guests_text": "Guests",
+      "location_text": "Location",
+      "quantity_text": "Quantity",
+      "seats_text": "guest(s)",
+      "title": "Booking confirmation",
+      "update_booking_text_guest": "Want to make changes to your booking? Learn <a style=\"text-decoration: underline; color: #0068A5;\" href=\"https://asq.global/en/helpdesk/tenants/changing-a-booking-tenant\" target=\"_blank\">how</a>",
+      "update_booking_text_host": "Want to make changes to your booking? Learn <a style=\"text-decoration: underline; color: #0068A5;\" href=\"https://asq.global/en/helpdesk/landlords/changing-a-booking-landlord\" target=\"_blank\">how</a>"
+    },
+    "organisation_banned": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to support chat",
+      "block_1": "We hope this email finds you well. We are reaching out to inform you about an important matter regarding your organization <b>{organisation_name}</b> and its presence on our platform. It is with regret that we must inform you that due to a decline in your reliability rating, we have been forced to block and deactivate all of your locations on our booking system.",
+      "block_2": "Our platform relies heavily on maintaining a high level of trust and reliability for both our customers and vendors. Unfortunately, your organization's reliability rating has fallen to 0, and as a result, we have had to take this necessary step to ensure the overall quality and credibility of our service.",
+      "block_3": "Please be aware that all your locations have been removed from our website listings, and customers will no longer be able to book or view your offerings. We understand that this situation may come as a disappointment, and we sincerely apologize for any inconvenience caused.",
+      "block_4": "If you believe there has been an error or if there are mitigating circumstances that have led to this decline in your reliability rating, we encourage you to contact our support team. By clicking on the button below, you will be directed to our support chat, where you can submit a request for reevaluation and discuss the situation further.",
+      "block_5": "We genuinely value the contributions of our vendors and aim to foster a positive and thriving community on our platform. Therefore, we want to give you an opportunity to regain access to our booking system by resolving any outstanding issues. Our support team will be more than willing to assist you in this process and provide guidance on how to improve your organization's reliability rating.",
+      "block_6": "Once again, we apologize for the inconvenience caused by this action, and we hope to see your organization reinstated on our platform soon. We believe that with your dedication and commitment, you can rebuild your reliability rating and continue to offer exceptional services to our customers.",
+      "block_7": "Thank you for your understanding and cooperation.",
+      "block_8": "Best regards,",
+      "block_9": "ASQ Global B.V. Support Team",
+      "title": "Important Notice: Deactivation of Your Organization's Locations"
+    },
+    "organisation_rating_critical": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to your organisation page",
+      "block_1": "We hope this email finds you well. We are reaching out to you today regarding the critical rating status of your organization <b>{organisation_name}</b> on our booking platform. As a valued vendor, we want to ensure that you are aware of the situation and provide you with guidance on how to improve your rating before it leads to the ban of all your vendor locations in our system.",
+      "block_2": "Based on recent customer interactions, your organization's rating has reached a critical level of 2 out of 10. This critical rating is a result of multiple declined booking requests, which has had a significant impact on your overall rating. We believe in fostering a positive and mutually beneficial environment for all our vendors and customers, and therefore, we encourage you to take immediate action to improve your rating.",
+      "block_3": "To improve your rating, we recommend implementing the following strategies:",
+      "block_4": "<b>Synchronize you space calendars</b>: Keep you space calendars synchronized with our platform to reduce the chances of bookings outside your working schedule and, therefore, the chances of the request cancellation.",
+      "block_5": "<b>Decline or cancel as few booking requests as possible</b>: We understand that there might be legitimate reasons for declining or canceling a booking request. However, we encourage you to carefully evaluate each request and consider alternative solutions whenever feasible. Reducing the number of declined or canceled bookings will positively impact your rating.",
+      "block_6": "<b>Accept and approve new booking requests</b>: Demonstrating a willingness to accommodate customer requests is essential in improving your rating. Whenever possible, strive to accept and approve new booking requests promptly. This responsiveness will enhance the overall customer experience and contribute to a better rating.",
+      "block_7": "<b>Arrange and successfully execute meeting events</b>: Organizing and executing meeting events effectively is crucial for both customer satisfaction and your rating. Pay attention to the details, provide excellent service during the events, and ensure that everything runs smoothly. A successful event can significantly improve your organization's reputation and rating.",
+      "block_8": "Please note that the following actions have contributed to the decline in your rating:",
+      "block_9": "<b>Booking cancellations at any time before the event start</b>: Each booking cancellation negatively impacts your rating. We understand that unforeseen circumstances may arise, but please make every effort to avoid canceling bookings unless absolutely necessary.",
+      "block_10": "<b>Booking request decline actions</b>: Each declined booking request leads to a decrement of your rating. Consider alternative options or communicate with customers to find mutually agreeable solutions whenever possible.",
+      "block_11": "<b>Booking request ignoring</b>: Ignoring booking requests has a detrimental effect on your rating. We highly encourage you to promptly respond to all booking requests, even if you cannot accommodate them. Clear and timely communication can help maintain a positive vendor-customer relationship.",
+      "block_12": "We believe that by implementing the recommended strategies and avoiding the negative actions outlined above, you can improve your organization's rating and ensure continued success on our platform. Please note that failure to improve your rating could result in the ban of all your vendor locations from our system.",
+      "block_13": "If you have any questions, concerns, or require further assistance, please do not hesitate to contact our support team. We are here to help you navigate through this situation and work towards a positive outcome.",
+      "title": "Urgent: Critical Vendor Rating Notice - Action Required!"
+    },
+    "payment_invoice": {
+      "addressee": "Dear {name},",
+      "booking_ref_text": "Booking ref:",
+      "configuration_text": "configuration",
+      "coupon_text": "Your coupon code:",
+      "discount_text": "Discount",
+      "from_text": "On behalf of: ",
+      "invoice_date_text": "Invoice date:",
+      "invoice_number_text": "Invoice No:",
+      "item_text": "Item",
+      "kvk_text": "CoC number",
+      "location_text": "Location",
+      "price_excl_vat_text": "Price excl. VAT",
+      "qty_text": "qty",
+      "seats_text": "guest(s)",
+      "service_fee_text": "Service Fee",
+      "space_text": "Space",
+      "subtotal_text": "Subtotal",
+      "time_text": "Time",
+      "title": "Invoice",
+      "total_paid_text": "Total paid:",
+      "total_text": "Total",
+      "to_text": "To",
+      "vat_text": "VAT"
+    },
+    "payout_credit_note": {
+      "addressee": "Dear {name},",
+      "booking_ref_text": "Booking ref:",
+      "booking_settlement_number_text": "Booking Settlement No",
+      "funds_transferred_text": "Funds transferred",
+      "from_text": "On behalf of:",
+      "item_text": "Item",
+      "price_excl_vat_text": "Price excl. VAT",
+      "settlement_date_text": "Settlement Date",
+      "subtotal_text": "Subtotal",
+      "title": "Credit note for successful payout",
+      "to_text": "To:",
+      "total_text": "Total",
+      "vat_text": "VAT"
+    },
+    "payout_details_submitted": {
+      "addressee": "Dear {name},",
+      "button_text": "Go to your account",
+      "text": "Your payout for the booked space <b>{space_name}</b> is ready, but we encountered an issue with the provided IBAN for your organisation <b>{organisation_name}</b>. Please update or provide the correct IBAN number as soon as possible to ensure a smooth and timely payout. Kindly proceed to your account details clicking the button below. Thank you for your prompt attention.",
+      "title": "Urgent: Update Required for Payout Process"
+    },
+    "post_payment_confirmation_for_host": {
+      "booking_ref_text": "Booking ref:",
+      "configuration_text": "configuration",
+      "contact_text": "Contact",
+      "date_text": "Date",
+      "discount_text": "Discount",
+      "item_text": "Item",
+      "kvk_text": "CoC number",
+      "location_text": "Location",
+      "price_excl_vat_text": "Price excl. VAT",
+      "qty_text": "qty",
+      "seats_text": "guest(s)",
+      "service_fee_text": "Service Fee",
+      "subtotal_text": "Subtotal",
+      "title": "Booking confirmation",
+      "total_paid_text": "Total paid:",
+      "total_text": "Total",
+      "vat_text": "VAT"
+    },
+    "post_payment_overdue": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Pay now",
+      "text": "Your payment deadline for the passed booking at {venue_name} has been expired. To avoid the account blocking please make a payment by following the button below.",
+      "title": "Payment deadline expired"
+    },
+    "post_payment_overdue_coming": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Pay now",
+      "text": "Your payment deadline for the passed booking at {venue_name} is going to expire on <b>{payment_deadline}</b>. To avoid the account blocking please make a payment by following the button below.",
+      "title": "Payment deadline runs out"
+    },
+    "post_payment_request_approved": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Great! Your post payment request for {space_name} in {venue_name} on <b>{booking_date} ({booking_start}-{booking_end})</b> has been accepted by the host. We wish you a successful meeting. Thank you for using ASQ Global!",
+      "title": "Post payment request accepted"
+    },
+    "proof_of_payment": {
+      "addressee": "Dear {name},",
+      "booking_ref_text": "Booking ref:",
+      "configuration_text": "configuration",
+      "coupon_text": "Your coupon code:",
+      "discount_text": "Discount",
+      "final_invoice_text": "You will receive the final invoice within <strong>24 hours</strong> after the booking has taken place.",
+      "from_text": "On behalf of: ",
+      "invoice_date_text": "Proof of payment date:",
+      "invoice_number_text": "Proof of payment No:",
+      "item_text": "Item",
+      "kvk_text": "CoC number",
+      "location_text": "Location",
+      "price_excl_vat_text": "Price excl. VAT",
+      "qty_text": "qty",
+      "seats_text": "guest(s)",
+      "service_fee_text": "Service Fee",
+      "space_text": "Space",
+      "subtotal_text": "Subtotal",
+      "time_text": "Time",
+      "title": "Proof of payment",
+      "total_paid_text": "Total paid:",
+      "total_text": "Total",
+      "to_text": "To",
+      "vat_text": "VAT"
+    },
+    "prospect_request_approved_for_guest": {
+      "addressee": "Dear {name},",
+      "button_text": "Click here to go to booking details",
+      "block_1": "<b>{venue_name}</b> has accepted your booking request for <b>{booking_date}</b>! On the booking details page you can see the details of the location. They will also contact you regarding the details of this booking. We wish you an inspiring meeting and thank you for using ASQ Global!",
+      "block_2": "Do you have any further questions?",
+      "block_3": "Feel free to contact us. We are happy to help you. Send an email to <b>help@asq.global</b> .",
+      "title": "Booking request approved"
+    },
+    "prospect_request_approved_for_host": {
+      "addressee": "Dear,",
+      "button_text": "Click here to claim your account",
+      "block_1": "Congratulations!!! You have successfully accepted the booking. How nice that we were able to arrange this booking for you! We would like to provide you with even more bookings, would you like that too? Then claim your account now and complete the information, then you can start renting right away!",
+      "block_2": "When you claim your account we will ask you to fill in the details of your location. Make sure you have the following things on hand:",
+      "block_3": "- <b>Organization details</b>: name, Chamber of Commerce number, VAT number.",
+      "block_4": "- <b>Account details</b>: contact name, email, phone number.",
+      "block_5": "- <b>Location details</b>: location name, description, photos, opening hours, catering and facilities.",
+      "block_6": "- <b>Room(s) details</b>: room name, booking settings, photos, room layout, prices, facilities and features.",
+      "block_7": "What can I expect next?",
+      "block_8": "Once you have successfully claimed and fully completed your account you can start renting through ASQ Global, activate your account and you will be visible on the website. Through our platform we will bring you in contact with suitable tenants for your location. The use of ASQ Global is and remains free of charge.",
+      "block_9": "Still have questions?",
+      "block_10": "Feel free to contact us. We are happy to help. Send an email to <b>help@asq.global</b>.",
+      "title": "Booking request approved"
+    },
+    "prospect_request_created_for_customer": {
+      "addressee": "Dear {name},<br/><br/>",
+      "button_text": "Go to booking details",
+      "text": "Your booking request has been sent to the host. According to their response settings the host will reply within <b>{host_approval_th}</b> hour(s) to your request. In case the host does not respond your request expires. Thank you for using ASQ Global and we hope to see you again soon.",
+      "title": "Your booking request"
+    },
+    "prospect_request_created_for_host": {
+      "addressee": "Dear,",
+      "block_1": "Great news! You are receiving this email because you received a booking request at your venue through our platform ASQ Global! Click on the link below to go directly to the details. Please note that you only have 48 hours to accept or decline. After this, the request will expire. So don't wait too long!",
+      "block_2": "ASQ Global? What is that?",
+      "block_3": "We are ASQ Global, the ideal matchmaker between tenants and landlords of exceptional spaces.",
+      "block_4": "- Free rental",
+      "block_5": "- Book directly",
+      "block_6": "- Automated platform",
+      "block_7": "- Account in-house",
+      "block_8": "- Direct payment, postpayment or both",
+      "block_9": "Want to know more? <a href=\"https://asq.global/en/about-us\" target=\"_blank\" style=\"text-decoration: underline; color: #009ef3;\" rel=\"noopener\">Click here!</a>",
+      "block_10": "Do I fit in with ASQ Global?",
+      "block_11": "Every unique meeting location fits with ASQ Global. ASQ Global provides a platform for many different but unique locations, such as a church or in the forest. ASQ Global supports social organizations by making their spaces visible and bookable. Originally designed to rent out social real estate, ASQ Global has now expanded to other parties. Want to take a look among our venues? <a href=\"https://asq.global/en/locations\" target=\"_blank\" style=\"text-decoration: underline; color: #009ef3;\" rel=\"noopener\">Click here!</a>",
+      "button_text": "Click here to go to booking details",
+      "title": "Received booking request for {venue_name} - Claim your profile and enjoy our services free of charge"
+    },
+    "prospect_request_unsubscribed_for_host": {
+      "addressee": "Dear,",
+      "block_1": "You have indicated that you no longer wish to receive booking requests from ASQ Global. We will remove your information from our system immediately.",
+      "block_2": "Would you still like to check out future opportunities? Then you can easily create a new account on our website! We wish you good luck in the future.",
+      "block_3": "Do you have any other questions?",
+      "block_4": "Feel free to contact us. We are happy to help you. Send an email to <b>help@asq.global</b>.",
+      "title": "Sorry see you go"
+    },
+    "refund_invoice": {
+      "addressee": "Dear {name},",
+      "booking_ref_text": "Booking ref",
+      "coupon_text": "Your coupon code:",
+      "credit_note_number_text": "Creditnote no.",
+      "due_to_cancellation_text": "Due to cancellation we have refunded your payment with reference",
+      "from_text": "From behalf of: ",
+      "item_text": "Item",
+      "location_text": "Location",
+      "price_excl_vat_text": "Price excl. VAT",
+      "refund_date_text": "Refund date",
+      "seats_text": "guest(s)",
+      "service_fee_text": "Service fee",
+      "space_text": "Space",
+      "subtotal_text": "Subtotal",
+      "time_text": "Time",
+      "title": "Creditnota",
+      "total_refund_text": "Total Refund",
+      "total_text": "Total",
+      "to_text": "To",
+      "vat_text": "VAT"
+    },
+    "signup_email_verification": {
+      "addressee": "Dear {name},",
+      "button_text": "Verify",
+      "text": "Please help us verify your e-mail address by clicking the button below. It is important to have the right e-mail address as we use it for logging you in and to keep you informed of bookings and other communications directly related to your role as host or customer.",
+      "title": "ASQ Global e-mail verification"
+    },
+    "team_membership_invitation": {
+      "addressee": "Dear {name},",
+      "button_text": "Accept invitation",
+      "text": "You were invited by {vendor_name} as a team member of the {organisation_name} organisation. To accept the invitation please click the button down below.",
+      "title": "ASQ Global team membership invitation"
+    },
+    "unsubscribe": "Unsubscribe",
+    "welcome_email": {
+      "addressee": "Dear {name},",
+      "block_1": "Welcome to ASQ Global, the platform with space for every meeting. Whether you are looking for a nice space for a meeting or you manage a location and would like to rent it out, we are excited to receive you!",
+      "block_2": "You now have a ASQ Global account. After you have logged in the way you prefer, you can now easily arrange everything yourself. Whether you want to make a new booking, adjust it or, as a landlord, add new photos or change the price for example, it's all possible. You do not need a password to log into your ASQ Global account.",
+      "block_3": "Do you have any questions? You can always contact our customer service by sending an email to help@asq.global.",
+      "block_4": "Have you found our <a href=\"https://asq.global/en/helpdesk\" target=\"_blank\" style=\"text-decoration: underline;\">Helpdesk</a> yet? It can answer your questions as well.",
+      "block_5": "Discover ASQ Global",
+      "title": "Welcome to ASQ Global"
+    }
+  }
+}

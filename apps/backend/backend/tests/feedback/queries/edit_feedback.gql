@@ -1,0 +1,29 @@
+mutation (
+    $feedback_id: Int!
+    $avatar_image: String
+    $user_name: String
+    $user_company_name: String
+    $user_company_position: String
+    $user_role: UserRoleState
+    $feedback: String
+    $is_avatar_changed: Boolean!
+) {
+    edit_feedback(
+        feedback_id: $feedback_id
+        user_name: $user_name
+        user_company_name: $user_company_name
+        user_company_position: $user_company_position
+        user_role: $user_role
+        feedback: $feedback
+        avatar_image: $avatar_image
+        is_avatar_changed: $is_avatar_changed
+    ) {
+        feedback_id
+        user_name
+        user_company_name
+        user_company_position
+        user_role
+        feedback
+        avatar_url
+    }
+}

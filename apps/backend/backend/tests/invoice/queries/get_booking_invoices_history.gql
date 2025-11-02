@@ -1,0 +1,13 @@
+query (
+    $booking_id: Int!
+) {
+    get_booking_invoices_history (booking_id: $booking_id) {
+        invoice_id
+        invoice_type
+        payout_status
+        order {
+            order_id
+        }
+        ts_created
+    }
+}

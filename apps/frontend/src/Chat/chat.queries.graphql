@@ -1,0 +1,58 @@
+query bookingChat($id: Int!) {
+    get_chat(booking_id: $id) {
+        channel_id
+        chat_id
+        chat_type
+        entity_id
+    }
+}
+
+query spaceChat($id: Int! $chatEventName: ChatMessageType) {
+    get_chat(space_id: $id event_name: $chatEventName) {
+        channel_id
+        chat_id
+        chat_type
+        entity_id
+    }
+}
+
+query venueChat($id: Int!) {
+    get_chat(venue_id: $id) {
+        channel_id
+        chat_id
+        chat_type
+        entity_id
+    }
+}
+
+query supportChat {
+    get_chat {
+        channel_id
+        chat_id
+        chat_type
+        entity_id
+    }
+}
+
+query chatSpace ($id: Int!) {
+    specific_space(space_id: $id) {
+        space_id
+        internal_name
+        space_url
+        space_images {
+            image_url
+        }
+    }
+}
+
+query chatVenue ($id: Int!) {
+    specific_venue(venue_id: $id) {
+        venue_id
+        venue_name
+        venue_url
+        venue_images {
+            image_url
+        }
+    }
+}
+

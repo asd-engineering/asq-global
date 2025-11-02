@@ -1,0 +1,14 @@
+type PayoutBooking {
+    booking_id: Int!
+    venue_name: String!
+    space_name: String!
+    iban_name: String!
+    amount_paid: Float!
+    payout_amount: Float!
+    iban_number: String!
+    invoice_number: String!
+    invoice_date: String!
+    payout_status: PayoutStatus!
+    payout_id: Int!
+    payout_date: String!
+}

@@ -1,0 +1,19 @@
+{
+  "status_pages": {
+    "coming_soon": {
+      "button_label_primary": "Go back",
+      "label_header": "The requested page is under construction",
+      "label_info": "We are working hard to bring you the best experience soon"
+    },
+    "not_found": {
+      "button_label_primary": "Go back to \"Home\"",
+      "label_header": "The requested page is not found",
+      "label_info": "This might be an old or disabled link"
+    },
+    "server_error": {
+      "button_label_primary": "Go back to \"Home\"",
+      "label_header": "Oops! Something is broken",
+      "label_info": "Unknown server error"
+    }
+  }
+}

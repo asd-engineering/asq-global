@@ -1,0 +1,8 @@
+mutation ($calendar_id: String! $space_id: Int!) {
+    get_extended_calendar_permissions (
+        calendar_id: $calendar_id
+        space_id: $space_id
+    ) {
+        auth_code_link
+    }
+}

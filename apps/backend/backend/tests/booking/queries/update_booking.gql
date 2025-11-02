@@ -1,0 +1,12 @@
+mutation UpdateBooking($booking_id: Int! $input: BookingUpdateInput!) {
+    update_booking (
+        booking_id: $booking_id
+        input: $input
+    ) {
+        booking_id
+        ts_reservation_end
+        is_reservation_extended
+        is_visible
+        is_on_dispute
+    }
+}

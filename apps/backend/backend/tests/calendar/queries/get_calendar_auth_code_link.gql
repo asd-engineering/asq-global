@@ -1,0 +1,7 @@
+mutation ($input: CalendarAuthCodeInput!) {
+    get_calendar_auth_code_link (
+        input: $input
+    ) {
+        auth_code_link
+    }
+}

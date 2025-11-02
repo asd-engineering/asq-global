@@ -1,0 +1,8 @@
+mutation ($tag_name_nl: String! $tag_name_en: String! $tag_importance: Int!) {
+    add_new_tag(tag_name_nl: $tag_name_nl, tag_name_en: $tag_name_en, tag_importance: $tag_importance) {
+        tag_id
+        importance
+        nl
+        en
+    }
+}

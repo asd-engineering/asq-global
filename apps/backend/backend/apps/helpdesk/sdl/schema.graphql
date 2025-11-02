@@ -1,0 +1,19 @@
+type FaqCategory {
+    faq_category_name_nl: String!
+    faq_category_name_en: String!
+    faq_category_slug_en: String!
+    faq_category_slug_nl: String!
+}
+type FaqStory {
+    name: String!
+    truncated_content: String!
+    description: String
+    slug_nl: String!
+    slug_en: String!
+    raw_content: String!
+}
+type FaqStoriesResponse {
+    stories: [FaqStory!]!
+    total: Int!
+    per_page: Int!
+}

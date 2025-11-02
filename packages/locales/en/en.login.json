@@ -1,0 +1,25 @@
+{
+  "login": {
+    "vendor": "VENDOR",
+    "booker": "BOOKER",
+    "button_label_continue_with_email": "Continue with E-mail",
+    "button_label_continue_with_phone": "Continue with Phone",
+    "button_label_login": "Login",
+    "change_login_method": "Change login method",
+    "default_role_text": "You are a guest by default but you can change it anytime in the account section",
+    "errors": {
+      "invalid_auth_link": "Oops, this link is invalid",
+      "login_empty": "Please enter your e-mail or phone number",
+      "login_incorrect": "Email or phone number format is incorrect"
+    },
+    "input_placeholder_email_login": "Enter E-mail",
+    "input_placeholder_login": "E-mail or Phone number",
+    "input_placeholder_phone_login": "Enter phone number",
+    "label_continue": "using",
+    "label_header": "Log in to your account",
+    "label_or": "or",
+    "link_label": "Don't have an account?",
+    "link_url_label": "Sign up",
+    "select_role_after_login": "Welcome, are you a guest or a host today?"
+  }
+}

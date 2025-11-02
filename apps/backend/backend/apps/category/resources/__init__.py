@@ -1,0 +1,3 @@
+"""
+backend.apps.category.resources
+"""

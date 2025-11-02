@@ -1,0 +1,15 @@
+mutation UpdateCollection($input: CollectionInput!) {
+    update_collection (input: $input) {
+        about_us
+        promo_text
+        website
+        social_media {
+            social_media_link
+        }
+        has_public_page
+        logo {
+            image_url
+            image_id
+        }
+    }
+}

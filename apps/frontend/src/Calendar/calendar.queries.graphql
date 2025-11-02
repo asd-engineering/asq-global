@@ -1,0 +1,90 @@
+query getSpacesCalendarData(
+  $venueId: Int
+  $spaceIds: [Int!]
+  $week: Int
+  $months: [Int!]
+  $year: Int!
+  $bookingEditMode: BookingEditModeInput
+) {
+  get_spaces_calendar_data(space_ids: $spaceIds week: $week months: $months year: $year venue_id: $venueId booking_edit_mode: $bookingEditMode) {
+    day
+    is_in_current_week
+    is_in_another_month
+    is_today
+    is_day_partially_closed
+    is_day_fully_closed
+    space_bookings {
+      space_id
+      space_name
+      space_main_image
+      booking_limit
+      booking_start
+      booking_end
+      booking_status
+      closed_labels
+      order_state
+      booking_id
+      slot_start
+      slot_end
+    }
+    space_availability {
+      space_id
+      slot_from
+      slot_to
+      slot_name
+      slot_description
+      closed_labels
+      is_opened
+    }
+    is_venue_working_day
+  }
+}
+
+query getSpacesCalendarSync($venueId: Int!, $show_all_spaces: Boolean) {
+  specific_venue(venue_id: $venueId) {
+    venue_id
+    venue_spaces(show_all_spaces: $show_all_spaces) {
+      space_id
+      space_name
+      internal_name
+      space_images {
+        image_url
+      }
+      space_calendars {
+        account_id
+        calendar_id
+        calendar_name
+        calendar_deleted
+        is_synchronized
+        profile_id
+        profile_name
+        provider_name
+        space_id
+        ts_last_sync
+      }
+    }
+  }
+}
+
+query getExternalCalendars(
+  $auth_code: String
+  $provider_name: CalendarProviderType!
+  $space_id: Int!
+) {
+  get_external_calendars_by_provider_name(
+    auth_code: $auth_code,
+    provider_name: $provider_name,
+    space_id: $space_id
+  ) {
+    account_id
+    space_id
+    calendar_deleted
+    is_synchronized
+    provider_name
+    profile_id
+    profile_name
+    calendar_id
+    calendar_name
+    ts_last_sync
+  }
+}

@@ -1,0 +1,33 @@
+query ($booking_hash: String!) {
+    specific_booking_by_hash (booking_hash: $booking_hash) {
+        booking_id
+        booking_hash
+        slot_start
+        slot_end
+        ts_reservation_end
+        order {
+            order_id
+            order_subtotal
+            service_fee
+            vat_total
+            order_total_vat_excl
+            order_total
+            booker {
+                account_id
+            }
+            vendor {
+                account_id
+            }
+            payer {
+                account_id
+                first_name
+                last_name
+                email
+                organisation_id
+        }
+            order_items {
+                order_item_id
+            }
+        }
+    }
+}

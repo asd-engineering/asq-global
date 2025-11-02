@@ -1,0 +1,447 @@
+query allUserBookings($filters: BookingOverviewFiltersInput) {
+  get_bookings(filters: $filters) {
+    booking_id
+    slot_start
+    start_time
+    end_time
+    tech_slot_start
+    slot_end
+    tech_slot_end
+    booking_type
+    booking_status
+    day_number
+    reservation_time
+    ts_reservation_end
+    is_afterpay_requested
+    ts_created
+    order {
+      order_status
+      order_state
+    }
+    replacement {
+      booking_id
+      booking_status
+    }
+    space {
+      space_name
+      service_fee_rate
+      discount_percentage
+      space_reference
+      space_id
+      space_images {
+        image_url
+      }
+    }
+  }
+}
+
+query getBooking($id: Int!) {
+  specific_booking(booking_id: $id) {
+    ...SpecificBooking
+    replacement {
+      booking_id
+    }
+    origin {
+      order {
+        ts_host_approval_dl
+        ts_customer_approval_dl
+        ts_order_cancellation_dl
+        ts_payment_expiration_dl
+        vendor {
+          email
+          phone
+          first_name
+          last_name
+        }
+      }
+      booking_meta {
+        coupon {
+          discount_percentage
+        }
+      }
+    }
+    order {
+      ts_host_approval_dl
+      ts_customer_approval_dl
+      ts_order_cancellation_dl
+      ts_payment_expiration_dl
+      vendor {
+        email
+        phone
+        first_name
+        last_name
+      }
+    }
+    booking_meta {
+      coupon {
+        discount_percentage
+      }
+    }
+  }
+}
+
+query getBookingByHash($hash: String!) {
+  specific_booking_by_hash(booking_hash: $hash) {
+    ...SpecificBooking
+    order {
+      payer {
+        account_id
+        email
+      }
+    }
+    origin {
+      order {
+        payer {
+          account_id
+          email
+        }
+      }
+    }
+  }
+}
+
+query isRefund($booking_id: Int!) {
+  check_refund(booking_id: $booking_id) {
+    is_available
+    refund_total
+    refund_currency
+  }
+}
+
+subscription paymentBookingSubscribe($bookingId: Int!, $accountId: Int!) {
+  wait_for_booking_status(booking_id: $bookingId, account_id: $accountId) {
+    booking_id
+    booking_status
+    order {
+      order_state
+    }
+    origin {
+      booking_id
+      booking_status
+      order {
+        order_state
+      }
+    }
+  }
+}
+
+query getVenues($token: String!) {
+  viewerApiKey(apiKey: $token) {
+    venuesGet {
+      venueId
+      venueName
+      workingTime {
+        closeTime
+        openTime
+        weekDay
+      }
+    }
+  }
+}
+
+query venue($venueId: Int!) {
+  specific_venue(venue_id: $venueId) {
+    venue_id
+    working_time {
+      close_time
+      open_time
+      week_day
+    }
+  }
+}
+
+query getSpacesByVenueId($token: String!, $venueId: Int!) {
+  viewerApiKey(apiKey: $token) {
+    getSpacesByVenueId(venueId: $venueId) {
+      spaceId
+      spaceReference
+      internalName
+      spaceName
+      spaceImages {
+        imageId
+        imageUrl
+      }
+    }
+  }
+}
+
+query getVenueAndSpacesByVenueId($venueId: Int!, $show_all_spaces: Boolean) {
+  specific_venue(venue_id: $venueId) {
+    venue_name
+    venue_geo {
+      address
+    }
+    venue_images {
+      order
+      image_url
+    }
+    venue_spaces(show_all_spaces: $show_all_spaces) {
+      space_id
+      space_name
+      internal_name
+      space_images {
+        order
+        image_url
+      }
+    }
+  }
+}
+
+query bookingFinance($bookingId: Int!) {
+  get_booking_invoices_history(booking_id: $bookingId) {
+    invoice_id
+    invoice_type
+    payout_status
+    order {
+      total_paid
+      service_fee
+      service_fee_total
+      order_total
+      refunded_total
+      order_subtotal
+      vendor {
+        first_name
+        last_name
+      }
+    }
+  }
+}
+
+fragment SpecificBooking on Booking {
+  booking_id
+  slot_start
+  slot_end
+  start_time
+  end_time
+  attendees
+  reservation_time
+  meeting_name
+  meeting_description
+  is_reservation_extended
+  is_discount_applied
+  is_afterpay_requested
+  is_deleted
+  replacement {
+    booking_id
+  }
+  booking_type
+  is_on_dispute
+  is_visible
+  booking_status
+  booking_hash
+  ts_reservation_end
+  cancellation_reason
+  ts_created
+  origin {
+    booking_id
+    slot_start
+    slot_end
+    start_time
+    end_time
+    attendees
+    reservation_time
+    meeting_name
+    meeting_description
+    is_reservation_extended
+    is_discount_applied
+    is_afterpay_requested
+    is_deleted
+    booking_type
+    is_on_dispute
+    is_visible
+    booking_status
+    booking_hash
+    ts_reservation_end
+    cancellation_reason
+    ts_created
+    booking_meta {
+      coupon {
+        coupon_id
+        coupon_code
+      }
+      is_prospect_booking
+    }
+    order {
+      order_dispute_th
+      order_id
+      order_status
+      order_state
+      service_fee_vat
+      order_total
+      payout_total
+      order_total_vat_excl
+      ts_order_cancellation_dl
+      order_subtotal
+      refunded_total
+      discount_total
+      service_fee
+      service_fee_total
+      total_paid
+      vat_total
+      payment_link
+      booker {
+        first_name
+        last_name
+        email
+        phone
+      }
+      order_items {
+        is_mandatory
+        order_item_id
+        reference_id
+        order_item_type
+        order_item_total
+        order_item_price
+        service_name
+        service_type
+        quantity
+        vat_rate
+        vat
+        service_fee
+      }
+      order_meta {
+        organisation_name
+        billing_address
+        kvk_number
+        afterpay_description
+      }
+      order_state
+
+    }
+    space {
+      venue {
+        venue_geo {
+          address
+        }
+        venue_name
+        venue_url
+        venue_rules
+      }
+      space_id
+      space_name
+      internal_name
+      space_reference
+      discount_percentage
+      is_afterpay_allowed
+      is_payment_options_selectable
+      is_prospect
+      service_fee_rate
+      space_images {
+        image_url
+      }
+      space_configurations {
+        configuration_id
+        configuration_type
+        configuration_price
+      }
+      space_services {
+        system_service_name
+        system_service_type
+        system_service_id
+        price
+      }
+      space_url
+    }
+    booking_history {
+      booking_status
+      order_status
+      order_state
+      ts_created
+    }
+  }
+  booking_meta {
+    coupon {
+      coupon_id
+      coupon_code
+    }
+    is_prospect_booking
+  }
+  order {
+    order_dispute_th
+    order_id
+    order_status
+    order_state
+    service_fee_vat
+    order_total
+    payout_total
+    order_total_vat_excl
+    ts_order_cancellation_dl
+    order_subtotal
+    refunded_total
+    discount_total
+    service_fee
+    service_fee_total
+    total_paid
+    vat_total
+    payment_link
+    booker {
+      first_name
+      last_name
+      email
+      phone
+    }
+    order_items {
+      is_mandatory
+      order_item_id
+      reference_id
+      order_item_type
+      order_item_total
+      order_item_price
+      service_name
+      service_type
+      quantity
+      vat_rate
+      vat
+      service_fee
+    }
+    order_meta {
+      organisation_name
+      billing_address
+      kvk_number
+      afterpay_description
+    }
+    order_state
+
+  }
+  space {
+    venue {
+      venue_geo {
+        address
+      }
+      venue_name
+      venue_url
+      venue_rules
+    }
+    space_id
+    space_name
+    internal_name
+    space_reference
+    discount_percentage
+    is_afterpay_allowed
+    is_payment_options_selectable
+    is_prospect
+    service_fee_rate
+    space_images {
+      image_url
+    }
+    space_configurations {
+      configuration_id
+      configuration_type
+      configuration_price
+    }
+    space_services {
+      system_service_name
+      system_service_type
+      system_service_id
+      price
+    }
+    space_url
+  }
+  can_be_edited
+  booking_history {
+    booking_status
+    order_status
+    order_state
+    ts_created
+  }
+}

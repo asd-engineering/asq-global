@@ -1,0 +1,107 @@
+query getVendors {
+  get_vendors {
+    account_id
+    first_name
+    last_name
+    phone
+    email
+    organisation_name
+  }
+}
+
+query getVendorTokens($accountId: Int!) {
+  get_vendor_tokens(account_id: $accountId) {
+    access_token
+    refresh_token
+  }
+}
+
+query getCustomers {
+  get_customers {
+    account_id
+    first_name
+    last_name
+    phone
+    email
+  }
+}
+
+query getCustomerTokens($accountId: Int!) {
+  get_customer_tokens(account_id: $accountId) {
+    access_token
+    refresh_token
+  }
+}
+
+query getAllCities($entityType: LocationType!, $showAll: Boolean! $pagination: Pagination!) {
+  get_all_locations(entity_type: $entityType show_all: $showAll pagination: $pagination) {
+    result {
+      seo_entity_id
+      seo_entity_name
+      counter
+      seo_entity_slug
+      seo_region_name
+    }
+  }
+}
+
+query getAllActiveSpaces {
+  get_all_active_spaces {
+    space_id
+    space_name
+    internal_name
+    is_afterpay_allowed
+    space_images {
+      image_url
+    }
+    space_booking_type
+    space_url
+    space_features {
+      feature_id
+    }
+    space_categories {
+      category_id
+    }
+    venue {
+      venue_name
+      venue_geo {
+        city {
+          seo_entity_name
+          seo_entity_slug
+        }
+      }
+    }
+    half_day_price
+    space_size
+    min_guests
+    max_guests
+  }
+}
+
+query getAllSpaces {
+  get_all_spaces {
+    space_id
+    internal_name
+    venue {
+      venue_name
+    }
+    organisation_name
+  }
+}
+
+query getAllPayouts {
+  all_payouts {
+    booking_id
+    venue_name
+    space_name
+    iban_name
+    amount_paid
+    payout_amount
+    iban_number
+    invoice_number
+    invoice_date
+    payout_status
+    payout_id
+    payout_date
+  }
+}

@@ -1,0 +1,104 @@
+enum PlaceAPIStatus {
+    INVALID_REQUEST
+    NOT_FOUND
+    OK
+    OVER_QUERY_LIMIT
+    REQUEST_DENIED
+    UNKNOWN_ERROR
+    ZERO_RESULTS
+}
+type LatLngLiteral {
+    "Latitude in decimal degrees"
+    lat: Float
+    "Longitude in decimal degrees"
+    lng: Float
+}
+type Bounds {
+    northeast: LatLngLiteral!
+    southwest: LatLngLiteral!
+}
+type Geometry {
+    location: LatLngLiteral!
+    viewport: Bounds!
+}
+type AddressComponent {
+    "The full text description or name of the address component as returned by the Geocoder"
+    long_name: String!
+    "An abbreviated textual name for the address component, if available"
+    short_name: String!
+    "An array indicating the type of the address component"
+    types: [String!]!
+}
+type PlaceDetailsResult {
+    "An array containing the separate components applicable to this address"
+    address_components: [AddressComponent!]!
+    "A string containing the human-readable address of this place"
+    formatted_address: String
+    "Contains the location and viewport for the location"
+    geometry: Geometry
+    "A textual identifier that uniquely identifies a place"
+    place_id: String
+}
+type PlaceInfo {
+    "May contain a set of attributions about this listing which must be displayed to the user (some listings may not have attribution)"
+    html_attributions: [String!]!
+    "Contains the detailed information about the place requested"
+    result: PlaceDetailsResult!
+    "Contains the status of the request, and may contain debugging information to help you track down why the request failed"
+    status: PlaceAPIStatus!
+}
+type Geo {
+    geo_id: Int!
+    place_id: String!
+    longitude: Float!
+    latitude: Float!
+    city: SeoEntity!
+    street: String!
+    street_number: String!
+    region: SeoEntity!
+    address: String!
+    postal_code: String!
+}
+type PlaceAutocompleteMatchedSubstring {
+    "Length of the matched substring in the prediction result text"
+    length: Int!
+    "Start location of the matched substring in the prediction result text"
+    offset: Int!
+}
+type PlaceAutocompleteStructuredFormat {
+    "Contains the main text of a prediction, usually the name of the place"
+    main_text: String!
+    "Contains an array with offset value and length"
+    main_text_matched_substrings: [PlaceAutocompleteMatchedSubstring!]!
+    "Contains the secondary text of a prediction, usually the location of the place"
+    secondary_text: String
+}
+type PlaceAutocompleteTerm {
+    "Defines the start position of this term in the description, measured in Unicode characters"
+    offset: Int!
+    "The text of the term"
+    value: String!
+}
+type SuggestedPlace {
+    "Contains the human-readable name for the returned result"
+    description: String!
+    "A list of substrings that describe the location of the entered term in the prediction result text, so that the term can be highlighted if desired"
+    matched_substrings: [PlaceAutocompleteMatchedSubstring]!
+    "A textual identifier that uniquely identifies a place"
+    place_id: String!
+    "Provides pre-formatted text that can be shown in your autocomplete results"
+    structured_formatting: PlaceAutocompleteStructuredFormat!
+    "Contains an array of terms identifying each section of the returned description (a section of the description is generally terminated with a comma)"
+    terms: [PlaceAutocompleteTerm!]!
+    "Contains an array of types that apply to this place"
+    types: [String!]!
+    url: String
+}
+type PlacesSuggestion {
+    predictions: [SuggestedPlace!]!
+    status: PlaceAPIStatus!
+}
+input LocationInput {
+    longitude: Float!
+    latitude: Float!
+}

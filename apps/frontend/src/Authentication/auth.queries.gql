@@ -1,0 +1,126 @@
+# queries
+query logout($token: String!) {
+  viewerApiKey(apiKey: $token) {
+    logout {
+      accountId
+    }
+  }
+}
+
+# TODO: Move below queries to separate profile.gql in future
+
+query profile($token: String!) {
+  viewerApiKey(apiKey: $token) {
+    getProfile {
+      accountId
+      email
+      emailVerified
+      firstName
+      lastName
+      locale
+      phone
+      accountState
+      chatToken
+      chatUserId
+      organisationId
+      socialNetworks
+      phoneVerified
+      isAdmin
+      avatarImage
+      roleType
+      eventPermissions
+    }
+  }
+}
+
+query getSocialNetworkAuthUrl(
+  $socialNetwork: String!
+  $authFlow: AuthFlow!
+) {
+  get_social_network_authorization_url(
+    social_network: $socialNetwork
+    auth_flow: $authFlow
+  ) {
+    authorization_url
+  }
+}
+
+# mutations
+mutation updateUserState(
+  $token: String!
+  $profile: UpdateAccountProfileInput!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    updateProfile(updateAccountProfileInput: $profile) {
+      accountId
+      email
+      emailVerified
+      firstName
+      lastName
+      locale
+      phone
+      accountState
+      chatToken
+      chatUserId
+      organisationId
+      socialNetworks
+      phoneVerified
+      isAdmin
+      avatarImage
+      roleType
+    }
+  }
+}
+
+mutation completeAccount(
+  $token: String!
+  $profile: UpdateAccountProfileInput!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    updateProfile(updateAccountProfileInput: $profile) {
+      firstName
+      lastName
+      phone
+      phoneVerified
+      accountState
+      accountId
+      roleType
+      isAdmin
+      avatarImage
+    }
+  }
+}
+
+mutation getAccessByEmailToken($email_token: String!) {
+  get_access_tokens(email_token: $email_token) {
+    account_id,
+    email,
+    first_name,
+    last_name,
+    locale,
+    phone,
+    account_state,
+    chat_token,
+    chat_user_id,
+    phone_verified,
+    social_networks {
+      network
+    },
+    organisation_id,
+    access_token,
+    refresh_token
+  }
+}
+
+mutation updateRefreshAndAccessTokens($input: RefreshTokenInput!) {
+  updateRefreshAndAccessTokens(refreshTokenInput: $input) {
+    accessToken
+    refreshToken
+  }
+}
+
+mutation deleteUserAccount {
+  delete_account {
+    account_id
+  }
+}

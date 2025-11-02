@@ -1,0 +1,4 @@
+input UpdatedSpaceTopInput {
+    space_id: Int!
+    rank: Int!
+}

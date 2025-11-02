@@ -1,0 +1,78 @@
+{
+  "profile": {
+    "account_modal": {
+      "button_not_booker": "Meld je aan als huurder",
+      "not_booker_label": "Wil je een ruimte boeken?",
+      "toast_logged_in": "Je bent nu ingelogd als {role}"
+    },
+    "account_page": {
+      "account_delete_button": "Account verwijderent",
+      "account_deletion_modal": {
+        "back_button_text": "Nee, ga terug",
+        "confirmation_button": "JA, verwijder mijn account",
+        "description": "Uw account zal volledig worden verwijderd. U kunt echter een nieuwe account aanmaken met hetzelfde e-mailadres",
+        "heading": "Weet je het zeker?",
+        "success_toast_message": "Account succesvol verwijderd"
+      },
+      "change_email": "E-mail adres wijzigen",
+      "change_phone_number": "Telefoonnummer aanpassen",
+      "current_email": "Huidig e-mailadres ",
+      "email_address": "E-mailadres ",
+      "email_verification": "Verifieer je e-mail adres via de link die naar je e-mail gestuurd is",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "new_email": "Bijgewerkt e-mail adres",
+      "new_phone_number": "Bijgewerkt telefoonnummer",
+      "organisation_name": "Naam van de organisatie",
+      "phone": "Telefoonnummer",
+      "phone_code": "4-cijferige code",
+      "phone_code_placeholder": "Vul de 4-cijferige code in",
+      "phone_verification": "Om in te loggen met je mobiel voer je de 4-cijferige code in die je per SMS hebt ontvangen.",
+      "preferred_language": "Voorkeurstaal",
+      "resend_code": "Stuur code opnieuw",
+      "resend_link": "Stuur link nogmaals",
+      "update_email": "E-mail bijwerken",
+      "update_phone_number": "Telefoonnummer wijzigen",
+      "verified": "Geverifieerd "
+    },
+    "avatar": {
+      "upload_new_photo": "Upload een nieuwe foto"
+    },
+    "footer": {
+      "close_label": "Profielgegevens zijn bijgewerkt",
+      "revert_changes": "Wijzigingen ongedaan maken",
+      "save_changes": "Bewaar wijzigingen",
+      "save_label": "Profiel instellingen zijn bijgewerkt"
+    },
+    "history_page": {
+      "no_history": "Geen gegevens"
+    },
+    "history_type": {
+      "all": "Alle",
+      "pending": "IN BEHANDELING",
+      "under_review": "WORDT BEOORDEELD"
+    },
+    "payout_page": {
+      "bank_account_name": "Account naam",
+      "change_bank_details": "Bijwerken",
+      "iban_number": "IBAN rekeningnummer",
+      "iban_verification": "Je bankrekening moet op naam staan van je organisatie",
+      "name_associated": "Tenaamstelling van de rekening",
+      "spaces_button": "Ga naar ruimten",
+      "validate": "Valideer"
+    },
+    "side_menu": {
+      "account": "Account",
+      "details": "Details",
+      "finance": "Finance",
+      "general": "Algemeen",
+      "history": "Historie",
+      "log_out": "Uitloggen ",
+      "notifications": "Meldingen",
+      "organisation": "Organisatie",
+      "payout": "Uitbetalen",
+      "social": "Social Media",
+      "team": "Team"
+    }
+  }
+}

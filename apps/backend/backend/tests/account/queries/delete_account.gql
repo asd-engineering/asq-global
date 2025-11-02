@@ -1,0 +1,5 @@
+mutation DeleteAccount {
+    delete_account {
+        account_id
+    }
+}

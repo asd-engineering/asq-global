@@ -1,0 +1,12 @@
+query AllVenueTags($venue_id: Int!) {
+    specific_venue (venue_id: $venue_id) {
+        venue_id
+        venue_tags {
+            tag_id
+            nl
+            en
+            importance
+            is_active
+        }
+    }
+}

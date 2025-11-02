@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+    },
+    "outDir": "./dist",
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "lib": [
+      "es6",
+      "dom",
+      "es2017",
+      "esnext",
+      "scripthost",
+      "dom.iterable",
+    ],
+    "baseUrl": ".",
+    "strict": true,
+    "allowJs": true,
+    "noEmit": false,
+    "sourceMap": false,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "removeComments": false,
+    "noImplicitAny": false,
+    "allowSyntheticDefaultImports": true,
+    "importHelpers": true,
+    "pretty": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "jsx": "preserve",
+    "jsxFactory": "h",
+    "typeRoots": ["src/typings/*", "node_modules/@types"],
+    "types": []
+  },
+  "include": [
+    "*.ts",
+    "*.vue",
+    "src/*",
+    "src/**/*",
+    "src/**/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "docs",
+    "config",
+    "**/*.{js,json}"
+  ]
+}

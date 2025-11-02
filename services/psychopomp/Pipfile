@@ -1,0 +1,38 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[packages]
+aiojobs = "==1.1.0"
+aioredis = {editable = true, ref = "master", git = "https://github.com/we-meet/aioredis-py"}
+coloredlogs = "==15.0.1"
+fastapi = "==0.109.2"
+httpx = "==0.25.0"
+nats-py = "==2.6.0"
+phonenumbers = "==8.13.22"
+pydantic = "==1.10.8"
+PyYAML = "==6.0.1"
+stream-chat = "==4.6.0"
+uvicorn = "==0.20.0"
+
+[dev-packages]
+bandit = "==1.7.4"
+black = "==23.1.0"
+fakeredis = "==2.13.0"
+flake8 = "==7.0.0"
+flake8-assertive = "==2.1.0"
+flake8-bugbear = "==23.5.9"
+flake8-comprehensions = "==3.12.0"
+mypy = "==1.0.1"
+pre-commit = "==3.1.1"
+pytest = "==7.2.2"
+pytest-asyncio = "==0.21.0"
+types-PyYAML = "==6.0.12.8"
+isort = {extras = [ "pipfile",], version = "==5.12.0"}
+
+[requires]
+python_version = "3.8"
+
+[pipenv]
+allow_prereleases = true

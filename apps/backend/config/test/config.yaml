@@ -1,0 +1,175 @@
+TEST_MODE: 'True'
+DEBUG: 'True'
+ENVIRONMENT: test
+TRACEBACK_ENABLED: 'True'
+
+BACKEND_HOST: '127.0.0.1'  
+BACKEND_PORT: 8000         
+
+SITE_URL: 'https://localhost'  
+BACKEND_URL: 'http://127.0.0.1:8000'
+
+DATABASE:
+  drivername: 'postgresql'
+  user: 'legion'        
+  password: 'password'
+  host: '127.0.0.1'     
+  port: 5432            
+  database: 'test'       
+  username: ''
+  sslmode: disable
+  pool_min: 10
+  pool_max: 20
+
+REDIS:
+  host: '0.0.0.0'    
+  port: 6379         
+  db: 1
+
+LABEL_ID: 1
+DEFAULT_LOCALE: 'NL'
+DEFAULT_TIMEZONE: 'Europe/Amsterdam'
+
+NATS_HOST: '0.0.0.0'
+NATS_PORT: 4222
+
+ACCESS_TOKEN_KEY: 'test-access-token-key'
+REFRESH_TOKEN_KEY: 'test-refresh-token-key'
+AUTH_TOKEN_LIFETIME: 1000000
+ACCESS_TOKEN_LIFETIME: 1000000
+INVITE_TOKEN_LIFETIME: 1000000
+REFRESH_TOKEN_LIFETIME: 86400
+RESEND_AUTH_TOKEN_DELAY: 60
+ACCESS_TOKEN_CACHE_PREFIX: 'access_token'
+EMAIL_AUTH_TOKEN_LIFETIME: 432000  # 5 days
+COUPON_FAILURE_COOLDOWN: 600  # 10 minutes
+
+POSTMARK_API_KEY: 'test-postmark-api-key'
+POSTMARK_API_URL: 'https://api.postmarkapp.com/'
+#POSTMARK_API_URL: 'http://127.0.0.1:8090/email'
+DEFAULT_FROM_EMAIL: 'admin@asq.global'
+POSTMARK_WEBHOOK_SECRET: 'test-postmark-webhook-secret'
+
+SPRYNGSMS_API_KEY: 'test-spryngsms-api-key'
+SMS_SENDER: 'ASQ Global'  
+
+KVK_API_URL_V1: 'https://api.kvk.nl/api/v1/'
+KVK_API_URL_V2: 'https://api.kvk.nl/api/v2/'
+KVK_PROFILE_RESOURCE_NAME: 'basisprofielen'
+KVK_SEARCH_RESOURCE_NAME: 'zoeken'
+KVK_SEARCH_TYPES:
+        - 'naam'
+        - 'kvkNummer'
+MOCK_KVK_SUGGEST: 'True'
+KVK_API_USER_KEY: 'test-kvk-api-user-key'
+
+MOLLIE_API_KEY: 'test-mollie-api-key'
+
+API_KEY_PLACES_API: "test-google-places-api-key"
+
+FACEBOOK_APP_ID: 'test-facebook-app-id'
+FACEBOOK_APP_SECRET: 'test-facebook-app-secret'
+
+GOOGLE_APP_ID: 'test-google-app-id'
+GOOGLE_APP_SECRET: 'test-google-app-secret'
+GOOGLE_MAPS_API_KEY: 'test-google-maps-api-key'
+MOCK_GOOGLE_MAPS_CLIENT_FIND_PLACE_RESPONSE: 'True'
+MOCK_GOOGLE_MAPS_CLIENT_PLACE_RESPONSE: 'True'
+MOCK_GOOGLE_MAPS_CLIENT_AUTOCOMPLETE_RESPONSE: 'True'
+GOOGLE_CACHE_EXPIRATION_TIME: 15778800 # 6 months
+
+LINKEDIN_APP_ID: 'test-linkedin-app-id'
+LINKEDIN_APP_SECRET: 'test-linkedin-app-secret'
+
+IMAGEKIT_APIKEY: 'test-imagekit-apikey'
+IMAGEKIT_APISECRET: 'test-imagekit-apisecret'
+IMAGEKIT_ENV: 'test'
+IMAGES_FORMAT:
+        - 'png'
+        - 'jpg'
+        - 'bmp'
+        - 'jpeg'
+        - 'gif'
+        - 'svg'
+        - 'webp'
+IMAGE_MAX_SIZE: 20971520 # bytes
+MOCK_IMAGEKIT: 'True'
+
+LOGGER:
+  level: 'DEBUG'
+  logger_publisher_socket: 'tcp://127.0.0.1:4999'
+
+SWAGGER_YAML_PATH: 'asq-api-docs/swagger.yaml'
+VERSION_FILE_PATH: 'version.json'
+
+DEFAULT_SERVICE_FEE_RATE: 10
+DEFAULT_SERVICE_FEE_VAT_RATE: 21
+RESERVATION_DEFAULT_TIME: 4320  # minutes = 72 hrs
+ORDER_DISPUTE_DEFAULT_TIME: 24  # hours
+BOOK_BEFORE_MAX_TH: 4320  # hours
+
+# Pagination
+DEFAULT_PAGINATION_START: 1
+DEFAULT_PAGINATION_END: 100
+SEO_PAGE_PAGINATION_SIZE: 12
+PAGINATION_DEFAULT_PAGE_SIZE: 100
+
+#SENTRY_DSN: https://a028fc1cff7549deaf304ba3dc6c98b2@sentry.io/3456290  # valid sentry dsn
+SENTRY_DSN: 'test-sentry-dsn'
+
+BLUEM_BASE_URL: "https://test.viamijnbank.net/icr"
+BLUEM_REUEST_FUNCTION: "/createTransactionWithToken"
+BLUEM_REQUEST_TYPE: "INX" # IBANCheck createTransaction (INX)
+BLUEM_SENDER_ID: "S1284"
+BLUEM_ID: "BSP1"
+BLUEM_ACCESS_TOKEN: "test-bluem-access-token"
+
+STREAM_API_KEY: 'test-stream-api-key'
+STREAM_API_SECRET: 'test-stream-api-secret'
+SYNC_CHAT: 'False'
+CHAT_DISABLED: 'True'
+
+SEARCH_DISTANCE: 20000  # 20 km radius
+PRICE_HISTOGRAM_NUM_BINS: 30
+
+CRONOFY_CLIENT_ID: 'test-cronofy-client-id'
+CRONOFY_CLIENT_SECRET: 'test-cronofy-client-secret'
+CRONOFY_DATA_CENTER: 'de'
+CALENDAR_STATE_SECRET: 'test-calendar-state-secret'
+CALENDAR_AUTH_REDIRECT_URL: '/bookings/vendor'
+CRONOFY_DISABLED: 'True'
+
+SLACK_NOTIFICATION_ENABLED: 'False'
+
+ZAPIER_EVENT_WEBHOOKS:
+  booking_status_updated: 'https://example.com/webhooks/booking-status-updated'
+  draft_booking_created: 'https://example.com/webhooks/draft-booking-created'
+  organisation_created: 'https://example.com/webhooks/organisation-created'
+  payout_ready: 'https://example.com/webhooks/payout-ready'
+  private_information_shared_in_chat: 'https://example.com/webhooks/private-information-shared-in-chat'
+  space_calendar_synchronized: 'https://example.com/webhooks/space-calendar-synchronized'
+  space_created: 'https://example.com/webhooks/space-created'
+  space_deleted: 'https://example.com/webhooks/space-deleted'
+  space_visit_requested: 'https://example.com/webhooks/space-visit-requested'
+  user_created: 'https://example.com/webhooks/user-created'
+  venue_created: 'https://example.com/webhooks/venue-created'
+  venue_deleted: 'https://example.com/webhooks/venue-deleted'
+MOCK_ZAPIER_RESPONSE: 'True'
+
+USER_EVENT_PERMISSION_START_DATES:
+  ALLOWED_TO_ACTIVATE_SPACES_WITHOUT_SYNC: '2022-09-13 10:00:00'
+  ALLOWED_TO_SET_SPACE_BOOKING_TYPES: '2022-09-13 10:00:00'
+  ALLOWED_TO_CANCEL_PAID_BOOKINGS_AS_VENDOR: '2023-06-28 00:00:00'
+
+STORYBLOK_API_URL: 'https://api.storyblok.com/v2/cdn/stories'
+STORYBLOK_MANAGEMENT_API_URL: 'https://mapi.storyblok.com/v1/'
+STORYBLOK_AUTH_TOKEN: 'test-storyblok-auth-token'
+STORYBLOK_AUTH_TOKEN_DRAFT: 'test-storyblok-auth-token-draft'
+STORYBLOK_SHOW_UNPUBLISHED: 'False'
+STORYBLOK_WEBHOOK_SECRET: 'test-storyblok-webhook-secret'
+
+# DeepL
+DEEPL_AUTH_KEY: 'test-deepl-auth-key'
+DEEPL_DISABLED: 'True'
+
+RESERVATIONS_LIMIT: 1

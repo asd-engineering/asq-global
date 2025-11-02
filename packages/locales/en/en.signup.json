@@ -1,0 +1,13 @@
+{
+  "signup": {
+    "button_label_email_signup": "Sign up with email",
+    "label_continue": "using",
+    "label_header": "Create an account",
+    "label_or": "or",
+    "label_signup": "Already have an account?",
+    "label_signup_link": "Log in",
+    "selected_role": "You are now - HOST, click to change | You are now - GUEST, click to change",
+    "tab_label_tenant": "Book a space",
+    "tab_label_venue": "Lease a space"
+  }
+}

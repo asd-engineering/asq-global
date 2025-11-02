@@ -1,0 +1,78 @@
+{
+  "profile": {
+    "account_modal": {
+      "button_not_booker": "Sign up as a customer",
+      "not_booker_label": "Want to book a space?",
+      "toast_logged_in": "You are logged in as a {role} now."
+    },
+    "account_page": {
+      "account_delete_button": "Delete account",
+      "account_deletion_modal": {
+        "back_button_text": "No, go back",
+        "confirmation_button": "YES, delete my account",
+        "description": "Your account will be totally deleted. However, you can create a new one with the same email address",
+        "heading": "Are you sure?",
+        "success_toast_message": "Account successfully deleted"
+      },
+      "change_email": "Change e-mail address",
+      "change_phone_number": "Change phone number",
+      "current_email": "Current email address",
+      "email_address": "E-mail Address",
+      "email_verification": "Please verify your e-mail address with the link sent to your mailbox",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "new_email": "Updated e-mail address",
+      "new_phone_number": "Updated phone number",
+      "organisation_name": "Organisation name",
+      "phone": "Phone",
+      "phone_code": "4-digit code",
+      "phone_code_placeholder": "Enter 4-digit verification code",
+      "phone_verification": "To log in with your phone number please enter the 4-digit code sent to your phone",
+      "preferred_language": "Preferred language",
+      "resend_code": "Resend code",
+      "resend_link": "Resend link",
+      "update_email": "Update email",
+      "update_phone_number": "Update phone number",
+      "verified": "Verified"
+    },
+    "avatar": {
+      "upload_new_photo": "Upload new photo"
+    },
+    "footer": {
+      "close_label": "Profile details have been updated",
+      "revert_changes": "Revert changes",
+      "save_changes": "Save changes",
+      "save_label": "Profile settings has been updated"
+    },
+    "history_page": {
+      "no_history": "No history"
+    },
+    "history_type": {
+      "all": "All",
+      "pending": "PENDING",
+      "under_review": "UNDER REVIEW"
+    },
+    "payout_page": {
+      "bank_account_name": "Account name",
+      "change_bank_details": "Update",
+      "iban_number": "IBAN number",
+      "iban_verification": "Bank number must be registered to the organization (trade) name",
+      "name_associated": "Ascription of the bank account",
+      "spaces_button": "Go to spaces",
+      "validate": "Validate"
+    },
+    "side_menu": {
+      "account": "Account",
+      "details": "Details",
+      "finance": "Finance",
+      "general": "General",
+      "history": "History",
+      "log_out": "Log out",
+      "notifications": "Notifications",
+      "organisation": "Organization",
+      "payout": "Payout",
+      "social": "Social",
+      "team": "Team"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "spaces": {
+    "button_label_add_venue": "Maak een nieuwe locatie aan",
+    "venue": {
+      "activities": "activiteiten",
+      "button_label_activate_venue": "Activeer locatie",
+      "button_label_add_space": "Ruimte toevoegen",
+      "button_label_edit_space": "Ruimte beheren",
+      "button_label_settings": "Locatie beheren",
+      "details": {
+        "button_description_activate": "Deze ruimte wordt voor iedereen zichtbaar",
+        "button_description_deactivate": "De ruimten worden tijdelijk niet weergegeven",
+        "button_description_remove": "Deze ruimte wordt permanent verwijderd",
+        "button_label_activate": "Activeer",
+        "button_label_deactivate": "Uitschakelen",
+        "button_label_preview": "Voorvertoning",
+        "button_label_remove": "Verwijderen ",
+        "button_label_share": "Deel een publieke link"
+      },
+      "label_no_spaces_description": "Aan een locatie moet je minimaal één ruimte toevoegen om gepubliceerd te worden",
+      "label_no_spaces_title": "Je hebt aan deze locatie nog geen ruimten toegevoegd",
+      "max_guests": "gasten",
+      "price_prefix": "Vanaf",
+      "price_tag_label": "Vanaf {price} / dagdeel (incl. {rate} btw)"
+    }
+  }
+}

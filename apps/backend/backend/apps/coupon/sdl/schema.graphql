@@ -1,0 +1,42 @@
+type Coupon {
+    coupon_id: Int!
+    venue: Venue
+    space: Space
+    coupon_code: String!
+    coupon_description: String
+    starts_from: Int!
+    expires_at: Int
+    discount_percentage: Int!
+    usage_limit: Int!
+    times_applied: Int!
+    times_used: Int!
+    is_active: Boolean!
+    is_multi_use: Boolean!
+    ts_created: Int!
+}
+
+input CouponCreationInput {
+    venue_id: Int
+    space_id: Int
+    coupon_code: String!
+    coupon_description: String
+    starts_from: String!
+    expires_at: String
+    discount_percentage: Int!
+    usage_limit: Int
+    is_active: Boolean!
+    is_multi_use: Boolean!
+}
+input CouponEditingInput {
+    coupon_id: Int!
+    venue_id: Int
+    space_id: Int
+    coupon_code: String
+    coupon_description: String
+    starts_from: String
+    expires_at: String
+    discount_percentage: Int
+    usage_limit: Int
+    is_active: Boolean
+    is_multi_use: Boolean
+}

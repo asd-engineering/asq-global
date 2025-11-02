@@ -1,0 +1,6 @@
+mutation ApplyCoupon($code: String! $space_id: Int!) {
+    apply_coupon (code: $code space_id: $space_id) {
+        coupon_id
+        coupon_code
+    }
+}

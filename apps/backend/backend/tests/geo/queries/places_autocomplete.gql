@@ -1,0 +1,12 @@
+query PlacesAutocomplete($autocomplete_request: String! $google_session_token: String $language: String) {
+    places_autocomplete(
+        autocomplete_request: $autocomplete_request
+        google_session_token: $google_session_token
+        language: $language
+    ) {
+        status
+        predictions {
+            place_id
+        }
+    }
+}

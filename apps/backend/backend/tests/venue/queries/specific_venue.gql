@@ -1,0 +1,22 @@
+query GetSpecificVenue ($venue_id: Int! $show_all_spaces: Boolean) {
+    specific_venue (venue_id: $venue_id) {
+        venue_id
+        venue_name
+        venue_images { entity_id }
+        venue_geo {
+            address
+            city {
+                seo_entity_name
+            }
+            region {
+                seo_entity_name
+            }
+        }
+        venue_spaces(show_all_spaces: $show_all_spaces) { space_id is_favorite }
+        collection {
+            collection_name
+            has_public_page
+        }
+        venue_type
+    }
+}

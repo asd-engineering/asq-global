@@ -1,0 +1,225 @@
+{
+  "home": {
+    "blocks": {
+      "meeting_venues": {
+        "description": "Whether you're looking for a meeting venue in Amsterdam, Rotterdam, Utrecht or any other city in the Netherlands, ASQ Global has it for you. Our meeting locations are available in many cities throughout the Netherlands, giving you the flexibility to meet wherever you want.",
+        "title": "Meeting Venues Throughout The Netherlands"
+      },
+      "online_booking": {
+        "description": "With ASQ Global, booking a meeting space is easy and fast. Use our online search feature to find the perfect meeting location that meets all your needs. The booking process is smooth and efficient, allowing you to focus on what really matters: your meeting.",
+        "title": "Easy Online Meeting Booking"
+      },
+      "professional_meetings": {
+        "description": "At ASQ Global, we believe that a good meeting venue makes all the difference. Our meeting venues are chosen to optimize your meeting experience. Book your meeting space today and experience for yourself the convenience and efficiency of meeting with ASQ Global.",
+        "title": "Professional Meetings with ASQ Global"
+      },
+      "why_asq": {
+        "description": "The meeting venues we offer are carefully selected based on quality and amenities. We understand the importance of meeting in an inspiring environment. Therefore, we ensure that every meeting space we offer is of high standards. ",
+        "title": "Why choose ASQ Global meeting venues?"
+      }
+    },
+    "footer": {
+      "customer_service": "Customer service",
+      "items": {
+        "cost": {
+          "label_subtitle": "remove text",
+          "label_title": "Monuments"
+        },
+        "find": {
+          "label_subtitle": "remove text",
+          "label_title": "Churches"
+        },
+        "great": {
+          "label_subtitle": "remove text",
+          "label_title": "Museums"
+        },
+        "idea": {
+          "label_subtitle": "remove text",
+          "label_title": "Community centers"
+        }
+      },
+      "label_subtitle": "Lots of space and surprisingly affordable",
+      "label_title": "Think social  real estate. Great locations you never knew about",
+      "text": "ASQ Global partners with local and responsible venues and each booking optimizes the use of existing real estate ",
+      "links": {
+        "post": "WE POST",
+        "help": "WE HELP",
+        "discover": "WE DISCOVER"
+      }
+    },
+    "faq": {
+      "question_1": {
+        "answer": "An effective meeting starts with good preparation and a clear agenda. It is important to choose an appropriate meeting location that suits the number of participants and the nature of the meeting. Make sure the meeting room is equipped with all the necessary facilities, such as audiovisual equipment and comfortable chairs. During meetings, it is crucial to manage time well and give everyone a chance to contribute.",
+        "title": "How do you organize a meeting?"
+      },
+      "question_2": {
+        "answer": "During a meeting, several stages are completed, including opening, discussion of agenda items, decision making and closing. Meetings usually take place in a meeting room that is specially designed to promote a productive work environment. The chairperson plays an important role in leading the meeting and ensures that all important points are covered.",
+        "title": "What happens during a meeting?"
+      },
+      "question_3": {
+        "answer": "Meeting is the process by which a group of people come together to discuss specific topics and make decisions. The purpose of meeting is to exchange ideas, solve problems and make strategic plans. A well-chosen meeting location can significantly increase the efficiency and productivity of meeting.",
+        "title": "What does meeting mean?"
+      },
+      "question_4": {
+        "answer": "Meetings are essential for sharing information, planning strategies and making decisions within an organization. Holding meetings allows team members to share their views and reach solutions together. A well-chosen meeting location contributes to a productive meeting in which all participants feel comfortable and can work together effectively.",
+        "title": "Why is meetings important?"
+      }
+    },
+    "flexible_meeting": {
+      "title": "Flexible Meeting Rooms for Every Occasion",
+      "text": "Discover the best meeting venues in the Netherlands with ASQ Global. Our meeting venues are carefully selected to meet all your meeting needs. Whether you are looking for an intimate meeting space or a large meeting location for larger groups, you will always find the perfect place to meet at ASQ Global. Easily book your ideal meeting location and experience the convenience of professional meetings with ASQ Global."
+    },
+    "hero": {
+      "highlighted_locations": "Featured Meeting Venues for Successful Meetings",
+      "highlighted_locations_subtitle": "Discover the top meeting venues in the Netherlands with ASQ Global. Our featured meeting venues provide the perfect environment for a successful meeting, with all the necessary facilities and an inspiring atmosphere. Whether you want to meet in Amsterdam, Rotterdam or Utrecht, our meeting venues are here to meet all your meeting needs. Find a meeting venue that suits your needs and experience the convenience of professional meetings with ASQ Global. Book your ideal meeting space today and make every meeting a success.",
+      "label_search_where": "City or location",
+      "label_title": "Give your meetings some space",
+      "popular_regions": "Popular regions"
+    },
+    "howto": {
+      "label_button": "Click here",
+      "label_subtitle": "We are happy to help you with that",
+      "label_title_1": "Hello dear owners, do you want to rent out your location?",
+      "label_title_2": "Become a host"
+    },
+    "seo_text": {
+      "book_the_ideal_meeting_venue": {
+        "title": "Book the Ideal Meeting Venue with ASQ Global",
+        "text": "Finding and booking the ideal meeting space is easy with ASQ Global. Our user-friendly platform allows you to find the perfect meeting venue quickly and efficiently. With a large number of meeting spaces available, you can easily choose the space that best suits your meeting needs. Experience the convenience of professional meetings by booking your meeting space through ASQ Global today."
+      },
+      "top_meeting_venues": {
+        "title": "Top Meeting Venues for Every Meeting.",
+        "text": "At ASQ Global, you'll find a wide range of top meeting venues perfect for any gathering. Whether you are planning a business meeting, a creative brainstorming session or a fun team building activity, we have the right meeting location for you. Our meeting venues are spread throughout the Netherlands and feature all the modern conveniences you need for successful meetings."
+      }
+    },
+    "testimonials": {
+      "testimonials_title": "What people think about ASQ Global",
+      "toggle_option_names": {
+        "bookers": "Users",
+        "vendors": "Vendors"
+      }
+    },
+    "vendor": {
+      "features": {
+        "booking": {
+          "description": "Send bespoke quotes, allow automated bookings or accept guests on request. Your dashboard, messaging and notifications keep you informed.",
+          "title": "Real-time booking"
+        },
+        "chat": {
+          "description": "Convenient and well liked. Built-in to simplify host-guest communications.",
+          "title": "Chat"
+        },
+        "finance": {
+          "description": "Perhaps the best part. You decide on pricing, we guarantee swift payout and deal with cancellations and invoicing.",
+          "title": "Finance"
+        }
+      },
+      "footer": {
+        "actions": {
+          "free": "It’s 100% free!",
+          "upload": "Become a host"
+        },
+        "title": "Let’s utilize the existing space you have!"
+      },
+      "heading": {
+        "actions": {
+          "register": "Become a host"
+        },
+        "description": "ASQ Global is always looking for new spaces to offer. Do you have a beautiful location that is suitable for for example small or large meetings, workshops, presentations and/or a training? Sign your meetingspace(s) up and bring people together!",
+        "introduction": "ASQ Global is a platform dedicated to letting social real estate. Transparent and easy to use",
+        "title": "Have you got the space?"
+      },
+      "questions": {
+        "actions": {
+          "chat": "Chat with ASQ Global",
+          "contact": "Submit your question here"
+        },
+        "heading": "Popular questions",
+        "list": {
+          "booking_request": {
+            "description": "Of course, it is up to you to either accept bookings “automatically” or “on request”. Opting for bookings “on request” allows you to make a more informed decision.",
+            "title": "Can I consider a booking request before accepting it?"
+          },
+          "calendars": {
+            "description": "We conveniently send your bookings to the electronic  calendar you use in daily life. ",
+            "title": "Will my bookings on ASQ Global show in my other calendars? "
+          },
+          "call": {
+            "description": "Most people prefer chat to phone these days as a starting point for a first line of enquiry. So we built that in for your convenience. You can take it from there.",
+            "title": "Will customers phone me for information?"
+          },
+          "monitoring": {
+            "description": "ASQ Global creates a dashboard for each hosting organization to help manage all aspects of letting. ASQ Global messaging alerts you to important matters such as new bookings.",
+            "title": "How can I monitor my bookings?"
+          },
+          "offers": {
+            "description": "Yes, you can send customers that made enquiries an fitting offer",
+            "title": "Can I send my customers bespoke offers?"
+          },
+          "payout": {
+            "description": "ASQ Global will automatically pay your fee into your bank account 48 hours after the event.",
+            "title": "When do I receive my payout?"
+          }
+        }
+      },
+      "register": {
+        "actions": {
+          "join": "Become a host"
+        },
+        "heading": {
+          "description": " We are here to help",
+          "title": " Ready to welcome guests and make extra income? It’s easy and absolutely free!"
+        },
+        "steps": {
+          "register": {
+            "description": "Rent out your space (s) at no cost: from a room in a building to an entire church and everything in between",
+            "title": "  Register your free account"
+          },
+          "spaces": {
+            "description": "You can chat with interested guests in advance",
+            "title": "Welcome your first guest(s)"
+          },
+          "venue": {
+            "description": "Choose your own opening hours, rates and guest requirements.",
+            "title": "Decide how you want to host"
+          }
+        }
+      },
+      "space": {
+        "actions": {
+          "upload": "Become a host"
+        },
+        "city": {
+          "description": "Let’s make good use of the precious space we have!",
+          "title": "Our cities are a place to live and work."
+        },
+        "help": {
+          "description": "ASQ Global charges guests a service fee",
+          "title": "100% free for landlords"
+        },
+        "introduction": {
+          "description": "What are you? A church, community center, museum, municipal real estate, cultural temple or monument? With ASQ Global you can share these amazing local and authentic spaces so that people can continue to meet in business and private life",
+          "title": "From rectory to sports club..."
+        }
+      }
+    },
+    "what_we_do": {
+      "book_directly": {
+        "description": "Do you find a suitable space? Book it directly! You can also use the direct payment options, put it on the calendar and you'e ready for the day to come.",
+        "title": " You can book directly!"
+      },
+      "connect": {
+        "description": "We provide the spaces. Our automated system sends your booking directly to the vendor.",
+        "title": "We connect bookers and vendors "
+      },
+      "in_charge_of_account": {
+        "description": "The use of ASQ Global is completely free of charge. Your account is always under your own control.",
+        "title": "You are in charge of your own account at all times."
+      },
+      "no_double_booking": {
+        "description": "We added agenda synchronization to all the accounts. You can connect your own agenda to the system and it will show when the rooms are available.",
+        "title": "Never get a double booking"
+      }
+    }
+  }
+}

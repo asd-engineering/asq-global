@@ -1,0 +1,15 @@
+feature_name,feature_type
+wheelchair_accessible,VENUE
+public_transport_nearby,VENUE
+rooms_for_overnight_stay,VENUE
+inspiring_location,VENUE
+waterside,GLOBAL
+garden_terrace_courtyard,GLOBAL
+catering,VENUE
+bar_cafe,VENUE
+host_on_site,VENUE
+privacy,SPACE
+airconditioning,SPACE
+cabled_internet,SPACE
+toilet_for_disabled,SPACE
+restaurant,VENUE

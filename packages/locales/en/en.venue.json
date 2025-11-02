@@ -1,0 +1,36 @@
+{
+  "venue": {
+    "footer": {
+      "close_label": "Venue details are updated",
+      "revert_changes": "Revert changes",
+      "save_changes": "Save changes",
+      "save_label": "Venue settings has been updated"
+    },
+    "side_actions": {
+      "button_description_activate": "This venue will become a public page",
+      "button_description_deactivate": "The venue and all its spaces will not be listed temporarily ",
+      "button_description_remove": "The venue and all its spaces will be permanently deleted",
+      "button_label_activate": "Activate",
+      "button_label_deactivate": "Deactivate",
+      "button_label_preview": "Preview",
+      "button_label_remove": "Remove",
+      "button_label_share": "Share public link",
+      "listing": "Listing",
+      "other_actions": "Other actions"
+    },
+    "social_venue": {
+      "title": "{n} distinguishes itself through their commitment to corporate social responsibility.",
+      "read_more_link": "Read more…"
+    },
+    "success_page": {
+      "button_label": "Add my first space",
+      "label_header": "Great, your venue has been created!",
+      "label_sub_header": "Let's setup the space details."
+    },
+    "venue_page": {
+      "not_active": "Sorry, this location is not active",
+      "title": "{venue_name}: Business Meeting & Event Location in "
+    },
+    "venue_rules_title": "House rules"
+  }
+}

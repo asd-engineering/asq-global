@@ -1,0 +1,40 @@
+{
+  "chat": {
+    "dialogs": {
+      "is_read": "Bericht is nog niet gezien",
+      "remove": {
+        "actions": {
+          "cancel": "Ga terug",
+          "remove": "Verwijder"
+        },
+        "description": "Deze actie kun je niet ongedaan maken",
+        "title": "Weet je het zeker?"
+      },
+      "select": "Kies een gesprek",
+      "support": "ASQ Global support",
+      "title": "Chat"
+    },
+    "empty": {
+      "actions": {
+        "go_to_support": "Chat met ASQ Global"
+      },
+      "description": "We informeren je over belangrijke zaken",
+      "title": "Je hebt (nog) geen berichten"
+    },
+    "input": {
+      "placeholder": "Tik here je boodschap (druk op Shift+Enter om te verzenden)",
+      "remaining_symbols": "Overgebleven symbolen: {count}"
+    },
+    "prepared_messages": {
+      "space_visit_requested": {
+        "text": "Beste {host_first_name}, Ik zou graag even je locatie bezoeken om er zeker van te zijn dat deze geschikt is voor de meeting die ik ga organiseren."
+      }
+    },
+    "thread": {
+      "booking": {
+        "title": "Deze chat hoort bij deze boeking"
+      },
+      "is_typing": "{name} is aan het typen..."
+    }
+  }
+}

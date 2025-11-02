@@ -1,0 +1,33 @@
+{
+  "signup_email": {
+    "button_label_action": "Registreer",
+    "button_label_action_social": "Doorgaan",
+    "checkbox_label_subscribe": "Ja, ik ontvang graag relevante nieuws updates van ASQ Global",
+    "errors": {
+      "email_empty": "Vul je e-mail adres in",
+      "email_incorrect": "E-mail format onjuist ",
+      "first_name_empty": "Vul hier je naam in",
+      "first_name_incorrect": "Naam kan geen nummers of symbolen bevatten",
+      "last_name_empty": "Vul hier je naam in",
+      "last_name_incorrect": "Een naam heeft geen symbolen of nummers",
+      "phone_empty": "Vul hier je telefoonnummer in",
+      "phone_incorrect": "Format telefoonnummer onjuist "
+    },
+    "infoblock_phone_usage": "⚠️ SMS wordt alleen gebruikt voor belangrijke zaken zoals login en annuleringen. ",
+    "input_placeholder_email": "E-mail adres*",
+    "input_placeholder_first_name": "Voornaam *",
+    "input_placeholder_last_name": "Achternaam",
+    "input_placeholder_phone": "Mobiel nummer",
+    "label_and": "en",
+    "label_header": "Registreer met je e-mail",
+    "label_header_social": "Maak je account compleet",
+    "label_header_social_info": "Kijk of deze gegevens juist zijn",
+    "label_info": "Door op \"registreer\" of \"doorgaan\" te klikken accepteer ik de ASQ Global",
+    "label_nondiscrimination_link": "Anti-discriminatie beleid",
+    "label_or": "of",
+    "label_payments_link": "Gebruiksvoorwaarden",
+    "label_privacy_link": "Privacy policy",
+    "label_social": "Meld je aan met",
+    "label_terms_link": "Leverings- en gebruiksvoorwaarden"
+  }
+}

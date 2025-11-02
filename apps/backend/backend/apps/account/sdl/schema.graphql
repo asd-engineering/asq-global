@@ -1,0 +1,46 @@
+enum UserRoleState {
+    VENDOR
+    BOOKER
+}
+enum UserEventPermission {
+    ALLOWED_TO_ACTIVATE_SPACES_WITHOUT_SYNC
+    ALLOWED_TO_SET_SPACE_BOOKING_TYPES
+    ALLOWED_TO_CANCEL_PAID_BOOKINGS_AS_VENDOR
+}
+enum LocaleType {
+    EN
+    NL
+}
+enum AuthFlow {
+    LOGIN
+    SIGNUP
+}
+type SocialNetwork {
+    network: String
+}
+type SocialNetworkAuthUrl {
+    authorization_url: String!
+    auth_flow: AuthFlow!
+}
+type Account {
+    account_id: Int!
+    email: String!
+    first_name: String
+    last_name: String
+    phone: String
+    is_subscribed: Boolean!
+    locale: LocaleType!
+    social_networks: SocialNetwork
+    email_verified: Boolean!
+    phone_verified: Boolean!
+    chat_token: String
+    chat_user_id: String
+    is_pending_update: Boolean!
+    account_state: UserRoleState
+    role_type: String
+    organisation_id: Int
+    organisation_name: String
+    access_token: String
+    refresh_token: String
+    avatar_image: String
+}

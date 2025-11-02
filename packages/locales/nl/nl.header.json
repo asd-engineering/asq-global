@@ -1,0 +1,28 @@
+{
+  "header": {
+    "about_us": "Over ons",
+    "blog": "Blog",
+    "button_label_login": "Login ",
+    "button_label_signup": "Registreer",
+    "contact": "Contact",
+    "faq": "Helpdesk",
+    "input_placeholder_search": "Zoek",
+    "home": "Home",
+    "link_label_account": "Account",
+    "link_label_admin": "Admin",
+    "link_label_bookings": "Boekingen",
+    "link_label_dashboard": "Dashboard ",
+    "link_label_favorites": "Favorieten",
+    "link_label_help": "Help",
+    "link_label_host": "Kosteloos verhuren?",
+    "link_label_language": "Taal",
+    "link_label_messages": "Berichten",
+    "link_label_notifications": "Mededelingen",
+    "link_label_other_cities": "Andere steden",
+    "link_label_services": "Services",
+    "link_label_spaces": "Ruimten",
+    "tab_label_cities": "Steden",
+    "tab_label_more": "Meer",
+    "tab_label_regions": "Provincies"
+  }
+}

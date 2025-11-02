@@ -1,0 +1,16 @@
+{
+  "booking_calendar": {
+    "input_checkbox_booked_label": "\"booked\" only",
+    "label_create_offer": "Create an offer",
+    "label_customers": "Customers",
+    "label_google_sync": "Synchronize your calendar",
+    "label_info_empty_bookings": "You have no current bookings. Why not share a public link of your space on social media?",
+    "label_manage_availability": "Manage availability",
+    "label_spaces_list": "Spaces shown",
+    "label_stats_cancelled_number": "Cancelled",
+    "label_stats_expired_number": "Expired",
+    "label_stats_optional_number": "Optional",
+    "label_stats_paid_number": "Paid",
+    "label_stats_pending_number": "Pending"
+  }
+}

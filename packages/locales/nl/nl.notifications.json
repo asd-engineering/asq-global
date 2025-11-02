@@ -1,0 +1,165 @@
+{
+  "notifications": {
+    "action": {
+      "type": {
+        "afterpay": "met achteraf betalen",
+        "booking_passed": "| hoe was je ontmoeting? je kunt een review achterlaten",
+        "booking_request_created_for_host": "{user} heeft een aanvraag gedaan | Je hebt een aanvraag gedaan",
+        "booking_unpaid": "{user} betaal je reservering | Het is tijd om je reservering af te rekenen",
+        "change_request_created_for_host": "{user} heeft boekingswijzigingen aangevraagd | Je hebt boekingswijzigingen aangevraagd",
+        "discount": "met korting",
+        "first_space_created": "Maak je eerste ruimte aan",
+        "first_venue_created": "Maak je eerste ruimte aan",
+        "organisation_banned": "Je locaties zijn gedeactiveerd vanwege de nulwaardering. Lees onze Helpdesk om te zien hoe je het kunt verbeteren",
+        "payout_details_submitted": "Geef je bankrekening op",
+        "service_fee_unpaid": "Je moet servicekosten betalen voor de bevestigde boeking na betaling",
+        "space_activated": "Activeer je ruimte {space}",
+        "space_agenda_is_not_synchronized": "Synchroniseer uw {space} agenda met externe agenda",
+        "team_membership_invitation": "Uw voor- en achternaam bijwerken",
+        "update_location_details": "Werk je locatiegegevens bij",
+        "update_organisation_details": "Werk je organisatiegegevens bij",
+        "update_profile": "Werk je profielgegevens bij",
+        "update_space_details": "Werk je {space} ruimtegegevens bij"
+      }
+    },
+    "day_overview": {
+      "details": {
+        "actions": {
+          "booking": "Ga naar de boeking"
+        },
+        "services": {
+          "catering": "Catering",
+          "custom": "Dienstverlening op maat",
+          "facility": "Faciliteiten  op aanvraag",
+          "item": "{name} | {name}s · x{count}"
+        },
+        "title": "Details tonen | Details verbergen"
+      },
+      "title": "Dagoverzicht "
+    },
+    "manage_notifications": {
+      "description": "Welkom op de pagina Meldingsinstellingen! Deze ruimte is ontworpen om je volledige controle te geven over hoe je updates en informatie ontvangt met betrekking tot je boekingen en interacties op ons platform. Of u nu een boeker bent die op zoek is naar de perfecte vergaderruimte of een verkoper die uw locatie aanbiedt, op de hoogte blijven is de sleutel tot een naadloze ervaring.",
+      "event_scopes": {
+        "ADMIN": "Beheerdersmeldingen",
+        "AUTHENTICATION": "Authenticatie",
+        "BOOKING": "Boekingen",
+        "LOCATION": "Locaties & ruimtes"
+      },
+      "events_description": {
+        "booking_cancelled_by_customer": "Boeking is geannuleerd",
+        "booking_cancelled_by_customer_with_refund": "Gast heeft de boeking geannuleerd met terugbetaling",
+        "booking_cancelled_by_customer_without_refund": "Gast heeft de boeking zonder terugbetaling geannuleerd",
+        "booking_cancelled_by_host": "Boeking is geannuleerd",
+        "booking_expired": "Boeking is verlopen",
+        "booking_passed": "Boeking is geslaagd",
+        "booking_refunded": "Boeking is succesvol terugbetaald",
+        "booking_reservation_is_expiring": "Boeking reservering gaat binnenkort verlopen",
+        "booking_request_approved": "Boekingsaanvraag is goedgekeurd door de host",
+        "booking_request_cancelled": "Boekingsaanvraag is geannuleerd",
+        "booking_request_created_for_customer": "Boekingsaanvraag is verzonden ter goedkeuring door de host",
+        "booking_request_created_for_host": "Ik heb een nieuwe boekingsaanvraag",
+        "booking_request_declined": "Boekingsaanvraag is afgewezen",
+        "booking_request_expired_for_customer": "Boekingsaanvraag is verlopen",
+        "booking_request_expired_for_host": "Boekingsaanvraag is verlopen",
+        "booking_unpaid": "Ik heb een onbetaalde boeking",
+        "change_request_cancelled_by_customer": "Wijzigingsverzoek is geannuleerd door gast",
+        "change_request_cancelled_by_host": "Wijzigingsverzoek is geannuleerd door host",
+        "change_request_created_for_customer": "Wijzigingsverzoek is verzonden voor goedkeuring door host",
+        "change_request_created_for_host": "Ik heb een nieuw wijzigingsverzoek van een gast",
+        "change_request_declined": "Wijzigingsverzoek is afgewezen",
+        "change_request_expired_for_customer": "Wijzigingsverzoek is verlopen",
+        "change_request_expired_for_host": "Wijzigingsverzoek is verlopen",
+        "day_overview": "Aankomende boekingen",
+        "direct_booking_created": "Nieuwe directe boeking is aangemaakt door gast",
+        "first_organisation_created": "Nieuwe organisatie is aangemaakt",
+        "first_space_created": "Nieuwe ruimte is aangemaakt",
+        "first_venue_created": "Nieuwe locatie is aangemaakt",
+        "login_email_verification": "Bevestiging per e-mail bij inloggen",
+        "login_sms_verification": "Bevestiging telefoonnummer bij aanmelden",
+        "order_paid": "Boeking is succesvol betaald",
+        "organisation_banned": "Organisatie is verbannen",
+        "organisation_rating_critical": "Organisatie beoordeling is kritisch",
+        "payment_invoice": "Betaalfacturen",
+        "payout_credit_note": "Uitbetaling creditnota's",
+        "payout_details_submitted": "Ik moet IBAN-gegevens verstrekken",
+        "post_payment_confirmation_for_host": "Boeking met achteraf betalen is bevestigd",
+        "post_payment_overdue": "Betaling voor boeking is te laat",
+        "post_payment_overdue_coming": "Betaling voor boeking komt binnenkort",
+        "post_payment_request_approved": "Boeking met achteraf betalen is goedgekeurd door host",
+        "proof_of_payment": "Ik wil een betalingsbewijs ontvangen",
+        "refund_invoice": "Ik wil Terugbetaalfacturen ontvangen",
+        "space_activated": "Ruimte is geactiveerd",
+        "space_agenda_is_not_synchronized": "De agenda van ruimte is niet gesynchroniseerd met externe kalenders",
+        "update_location_details": "Ik moet mijn locatiegegevens bijwerken",
+        "update_organisation_details": "Ik moet mijn organisatiegegevens bijwerken",
+        "update_profile": "Ik moet mijn profielgegevens bijwerken",
+        "update_space_details": "Ik moet mijn ruimtegegevens bijwerken"
+      },
+      "footer": "Het is belangrijk om te weten dat sommige meldingen cruciaal zijn voor de functionaliteit van ons platform. Deze systeemkritische meldingen omvatten, maar zijn niet beperkt tot, beveiligingsupdates, wijzigingen in de servicevoorwaarden en betalingsbevestigingen. Daarom kunnen ze niet worden uitgeschakeld zodat je nooit essentiële informatie mist.",
+      "internal_message": "Intern bericht",
+      "manage_notifications": "Voorkeuren voor meldingen beheren",
+      "steps": {
+        "save": "Instellingen opslaan: Vergeet niet je wijzigingen op te slaan voordat je de pagina verlaat. Je instellingen worden direct bijgewerkt, zodat je alleen de meldingen ontvangt die jij wilt",
+        "toggle": "Schakelen tussen meldingen: Naast elk type melding vind je een selectievakje. Gebruik deze om meldingen in of uit te schakelen op basis van uw voorkeur",
+        "view": "Meldingen weergeven: Blader door de lijst om alle beschikbare meldingen te zien, inclusief beschrijvingen van wat ze inhouden"
+      },
+      "subtitle": "Je voorkeuren aanpassen",
+      "title": "Instellingen meldingen"
+    },
+    "notification": {
+      "title": "Boeking",
+      "type": {
+        "booking_cancelled_by_customer": "voor {slot_start} is door de klant geannuleerd",
+        "booking_cancelled_by_customer_with_refund": "voor {slot_start} is door de klant geannuleerd",
+        "booking_cancelled_by_customer_without_refund": "voor {slot_start} is door de klant geannuleerd",
+        "booking_cancelled_by_host": "voor {slot_start} is door de host geannuleerd",
+        "booking_change_expired": "voor {slot_start} is verlopen",
+        "booking_expired": "voor {slot_start} is verlopen",
+        "booking_passed": "voor {slot_start} is geslaagd",
+        "booking_refunded": "voor {slot_start} is terugbetaald",
+        "booking_request_approved": "voor {slot_start} is geaccepteerd",
+        "booking_request_cancelled": "voor {slot_start} is door de klant geannuleerd",
+        "booking_request_declined": "voor {slot_start} niet geaccepteerd",
+        "booking_request_expired_for_customer": "voor {slot_start} is verlopen",
+        "booking_request_expired_for_host": "voor {slot_start} is verlopen",
+        "change_request_cancelled_by_customer": "wijzigingen zijn door de klant geannuleerd",
+        "change_request_cancelled_by_host": "wijzigingen zijn door de host geannuleerd",
+        "change_request_declined": "wijzigingen zijn geweigerd",
+        "change_request_expired_for_customer": "wijzigingen zijn verlopen omdat de host niet op tijd antwoordde",
+        "change_request_expired_for_host": "wijzigingen zijn vervallen omdat je niet op tijd hebt gereageerd",
+        "direct_booking_created": "voor {slot_start} is aangemaakt",
+        "order_paid": "voor {slot_start} is betaald",
+        "organisation_rating_critical": "De beoordeling van uw organisatie is van cruciaal belang. Lees onze Helpdesk om uit te vinden hoe je deze kunt verbeteren.",
+        "title": "Boeking"
+      }
+    },
+    "overview": {
+      "header": {
+        "spaces": "Getoonde ruimten"
+      },
+      "list": {
+        "actions": {
+          "title": "Acties"
+        },
+        "notifications": {
+          "clear": "Alle verwijderen",
+          "title": "Meldingen "
+        }
+      },
+      "not_found": {
+        "customer": {
+          "description": "Als er iets belangrijks is dan laten we je dat weten",
+          "title": "Er zijn geen meldingen"
+        },
+        "vendor": {
+          "description": "Als er iets belangrijks is dan laten we dat meteen weten",
+          "title": "Er zijn geen meldingen voor deze locatie"
+        }
+      },
+      "title": "Meldingen"
+    },
+    "vendor": {
+      "select_venue_title": "Selecteer locatie"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+enum BookingStatus {
+    "Bookings cancelled by vendor or customer"
+    CANCELLED
+    "Booking request/offer was declined by the vendor/customer respectively"
+    DECLINED
+    "Booking is created but not all mandatory fields are provided. Can't be paid"
+    DRAFT
+    "Expired bookings (not being paid within the payment deadline)"
+    EXPIRED
+    "Bookings being paid and the event hasn't started yet"
+    PAID
+    "Bookings being paid and the event has already finished"
+    PASSED
+    "Bookings with the payment currently being in process by the external payment system"
+    PAYMENT_PROCESSING
+    "Bookings pending for payment"
+    PENDING
+}
+enum BookingType {
+    "Booking for space the customer can book without vendor confirmation"
+    DIRECT
+    "Booking created by vendor and been offered to the customer"
+    OFFER
+    "Booking which needs to be validated and approved by the vendor"
+    REQUEST
+}
+type Booking {
+    attendees: Int!
+    booking_hash: String
+    booking_id: Int!
+    booking_meta: BookingMeta
+    booking_status: BookingStatus!
+    booking_type: BookingType!
+    "The booking cancellation reason provided by the vendor"
+    cancellation_reason: String
+    day_number: Int
+    "Is the discount applied"
+    is_discount_applied: Boolean!
+    "Does the booking has afterpay requested"
+    is_afterpay_requested: Boolean!
+    "Is the dispute process opened"
+    is_on_dispute: Boolean!
+    "Whether the customer has already asked for payment time extention"
+    is_reservation_extended: Boolean!
+    "Is the booking visible at the customer dashboard"
+    is_visible: Boolean!
+    is_deleted: Boolean
+    "Event description"
+    meeting_description: String
+    "The name of the event"
+    meeting_name: String
+    "Time in minutes within which the offer is valid"
+    offer_validity_time: Int
+    order: Order!
+    "Time in minutes within which the order can be cancelled"
+    order_cancellation_time: Int
+    reservation_time: Int!
+    "Unix timestamp of the event end"
+    slot_end: Int!
+    "Unix timestamp of the event start"
+    slot_start: Int!
+    start_time: String
+    end_time: String
+    space: Space
+    "Unix timestamp of the event end with the service break included (for vendor dashboard use)"
+    tech_slot_end: Int
+    "Unix timestamp of the event start with the preparation time included (for vendor dashboard use)"
+    tech_slot_start: Int
+    "Unix timestamp of the booking reservation deadline"
+    ts_reservation_end: Int!
+    week_number: Int
+
+    "The original booking if the booking is a change request (replacement) to another booking"
+    origin: Booking
+
+    "The replacement booking if the booking is an origin to another booking"
+    replacement: Booking
+
+    "History of the booking state changes"
+    booking_history: [BookingHistory!]!
+
+    can_be_edited: Boolean
+    ts_created: Int
+}
+type BookingMeta {
+    coupon: Coupon
+    venue_working_time: [WorkingTime!]
+    is_prospect_booking: Boolean
+}
+type BookingSlots {
+    booking_end: String!
+    booking_start: String!
+}
+type RefundDetails {
+    "If the refund is available"
+    is_available: Boolean!
+    "The currency of the payment"
+    refund_currency: String
+    "The refund total amount"
+    refund_total: Float!
+}
+type BookingPreliminaryCalculation {
+    "Space price for the selected time range (service fee included, VAT excluded)"
+    space_price_with_service_fee_vat_excl: Float!
+
+    "Space price for the selected time range"
+    space_price: Float!
+
+    "Configuration price (service fee included, VAT excluded)"
+    configuration_price_with_service_fee_vat_excl: Float!
+
+    "Price of the selected configuration type (can be 0 if the default seating configuration is selected)"
+    configuration_price: Float!
+
+    order_items: [OrderItemPreliminaryCalculation!]
+
+    "Total of the booking setup excluding VAT"
+    total_vat_excl: Float!
+
+    "Total of the 21% VAT (can be 0)"
+    vat_21: Float!
+
+    "Total of the 9% VAT (can be 0)"
+    vat_9: Float!
+
+    "Total of the VAT (sum of the 21% and 9% VATs, can be 0)"
+    total_vat: Float!
+
+    "Total of the booking setup including VAT"
+    total_vat_incl: Float!
+
+    "Total of the discount"
+    discount: Float!
+
+    "If the user has reached the reservations limit"
+    is_reservations_limit_reached: Boolean!
+    reservations_limit: Int!
+}
+input BookingUpdateInput {
+    "The text of the dispute from the customer"
+    dispute_text: String
+    "If the payment time should be increased"
+    extend_reservation: Boolean
+    "If the booking is visible at the dashboard"
+    is_visible: Boolean
+}
+input BookingMeetingUpdateInput {
+    meeting_description: String
+    meeting_name: String!
+    is_afterpay_requested: Boolean!
+    order_meta: OrderMetaInput
+}
+input BookingEditModeInput {
+    booking_id: Int!
+}
+input BookingPreliminaryCalculationInput {
+    "Booking start time and date as a string '2021-09-07 12:00'"
+    booking_start: String!
+
+    "Booking end time and date as a string '2021-09-07 12:00'"
+    booking_end: String!
+
+    order_items: [OrderItemCalculationInput!]!
+
+    "Whether the social discount has been asked by the user"
+    is_discount_requested: Boolean!
+
+    "Whether coupon is applied"
+    coupon_id: Int
+
+    booking_edit_mode: BookingEditModeInput
+}
+input BookingOverviewFiltersInput {
+    date_start: String
+    date_end: String
+}

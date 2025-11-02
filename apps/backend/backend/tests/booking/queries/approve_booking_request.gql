@@ -1,0 +1,5 @@
+mutation ApproveBookingRequest($booking_id: Int!) {
+    booking_approve(booking_id: $booking_id) {
+        booking_id
+    }
+}

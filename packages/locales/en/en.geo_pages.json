@@ -1,0 +1,76 @@
+{
+  "geo_pages": {
+    "breadcrumbs": {
+      "city": "city",
+      "home": "Home",
+      "locations": "Locations",
+      "region": "Region",
+      "regions": "regions",
+      "space": "Space",
+      "venue": "Venue"
+    },
+    "city_page": {
+      "find_more_button": "Explore more locations in {region}",
+      "venues_available": "Available venues in {n}"
+    },
+    "footer": {
+      "close_label": "City details have been updated",
+      "revert_changes": "Revert changes",
+      "save_changes": "Save changes",
+      "save_label": "City details have been updated"
+    },
+    "locations_page": {
+      "faq": [
+        {
+          "answer": "We offer a wide range of meeting spaces, from small intimate rooms for confidential meetings to large rooms for conferences and presentations or rooms for dinners, events or company drinks.",
+          "question": "What types of meeting rooms do you offer?"
+        },
+        {
+          "answer": "Yes, all our meeting venues are equipped with modern facilities such as audiovisual equipment, wifi, and comfortable furniture to make your meeting as effective as possible.",
+          "question": "Are the meeting venues equipped with modern facilities?"
+        },
+        {
+          "answer": "Yes, at many of our venues you can book catering services. Please contact the respective meeting venue for more information about the options.",
+          "question": "Can I book catering services for my meeting?"
+        },
+        {
+          "answer": "You can easily book a meeting room through our website. Select the desired location, date and time and follow the steps to confirm your reservation.",
+          "question": "How can I book a meeting room?"
+        },
+        {
+          "answer": "Yes, we understand that plans can change. That's why we offer flexible options to fit your booking to your needs. Please contact us for more information on our cancellation and change policy.",
+          "question": "Do you offer flexible booking options?"
+        },
+        {
+          "answer": "Most of our meeting locations offer parking options. Please check the specific venue page for more information on parking options and rates.",
+          "question": "Are there parking options at the meeting locations?"
+        }
+      ]
+    },
+    "region_page": {
+      "accordion_description": "At ASQ Global, we offer a wide range of meeting venues throughout the Netherlands. Our spaces are modern, well-equipped and perfect for any business meeting",
+      "accordion_header": "Meeting Venues for Every Business Meeting",
+      "title": "Rent your perfect meeting space in {region_name} today"
+    },
+    "seo_text": [
+      {
+        "title": "Meeting Venues for Inspiring Meetings",
+        "description": "Are you looking for an inspiring meeting location for your next meeting? At ASQ Global, you'll find a variety of meeting spaces in different cities throughout the Netherlands. Whether you need an intimate space for a small group or a large room for a conference, we have the perfect location for you. Our meeting venues are equipped with modern facilities and technologies to help your meeting run smoothly and successfully. Book your ideal meeting space with ASQ Global today and experience the convenience and professionalism we offer."
+      },
+      {
+        "title": "Meeting venues in the Netherlands",
+        "description": "At ASQ Global, we have an extensive selection of <a class=\"link\" href=\"https://asq.global/en\">meeting venues</a> throughout the Netherlands. Whether you're looking for a meeting location in the countryside, an inspiring meeting location with the option of an overnight stay, or a special meeting location in the middle of the Netherlands, we have it all. Our meeting locations range from small-scale meeting venues to large meeting rooms and everything in between."
+      },
+      {
+        "title": "Meeting Room Rental",
+        "description": "Looking to rent a meeting room for your next meeting? At ASQ Global, you can easily reserve meeting rooms that are fully equipped with modern facilities. From small meeting rooms to large convention halls, we have the perfect space for your event. Rent a meeting room in one of our beautiful meeting venues and enjoy a professional and efficient environment."
+      },
+      {
+        "title": "Inspiring and Special Meeting Venues",
+        "description": "Need inspiration for your next meeting? Our inspiring meeting venues are designed to stimulate creativity and productivity. From hip meeting venues in the heart of the city to original meeting locations in nature, we have a space perfect for your needs. Explore our exceptional meeting venues and experience how the right environment can make all the difference."
+      }
+    ],
+    "spaces_available": "Spaces: {n}",
+    "region_space_counter": "{n} spaces"
+  }
+}

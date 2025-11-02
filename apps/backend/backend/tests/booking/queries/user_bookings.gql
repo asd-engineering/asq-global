@@ -1,0 +1,11 @@
+query {
+    get_bookings {
+        booking_id
+        space {
+            space_name
+        }
+        slot_start
+        slot_end
+        ts_reservation_end
+    }
+}

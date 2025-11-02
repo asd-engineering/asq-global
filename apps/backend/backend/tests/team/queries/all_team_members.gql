@@ -1,0 +1,8 @@
+query {
+    all_team_members{
+            email
+            first_name
+            last_name
+            role_type
+    }
+}

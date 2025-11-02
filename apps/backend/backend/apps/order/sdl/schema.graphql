@@ -1,0 +1,90 @@
+enum OrderStatusType {
+    CANCELLED
+    DECLINED
+    DRAFT
+    EXPIRED
+    PAID
+    PASSED @deprecated(reason: "Passed order stays in PAID status")
+    PAYMENT_PROCESSING
+    PENDING
+    REFUNDED
+}
+enum OrderStateType {
+    CLOSED_BY_CUSTOMER
+    CLOSED_BY_HOST
+    CUSTOMER_APPROVAL
+    EXPIRED
+    HOST_APPROVAL
+    PAID
+    PAYMENT_FAILED
+    PAYMENT_PENDING
+    PAYMENT_PROCESSING
+    PAYOUT_COMPLETED
+    PAYOUT_FAILED
+    PAYOUT_PENDING
+}
+type OrderMetaType {
+    organisation_name: String
+    billing_address: String
+    kvk_number: String
+    afterpay_description: String
+}
+type Order {
+    order_id: Int!
+
+    "Details of the location vendor"
+    vendor: Account!
+
+    "Details of the booker"
+    booker: Account!
+
+    "Details of the payer, if exists"
+    payer: Account
+
+    order_status: OrderStatusType!
+    "Order total excluding VAT and service fee (for vendor)"
+    order_subtotal: Float!
+    "Service fee value"
+    service_fee: Float!
+    service_fee_vat: Float!
+    service_fee_total: Float!
+    "Total order VAT value"
+    vat_total: Float!
+    "Order total excluding VAT (for customer)"
+    order_total_vat_excl: Float!
+    "Order total including VAT and service fee (for customer)"
+    order_total: Float!
+    "Payout total (how much the vendor will receive)"
+    payout_total: Float
+    "The amount paid by the customer (set only for paid bookings)"
+    total_paid: Float!
+    "The amount which the customer is refunded with"
+    refunded_total: Float!
+    "The total amount of the discount applied"
+    discount_total: Float!
+    vat: Int!
+    order_state: OrderStateType!
+    "Unix timestamp during which the host can approve/change/decline the booking"
+    ts_host_approval_dl: Int
+    "Unix timestamp during which the customer can approve/change/decline the booking"
+    ts_customer_approval_dl: Int
+    "Unix timestamp during which the customer can cancel the booking/order"
+    ts_order_cancellation_dl: Int
+    "The time in hours within which the dispute can be opened"
+    order_dispute_th: Int!
+    "Unix timestamp of the dispute opening deadline"
+    ts_order_dispute_dl: Int
+    "Unix timestamp during which the offer is valid (equals the ts_reservation_end timestamp)"
+    ts_offer_validity_dl: Int
+    "Unix timestamp during which the order payment is valid"
+    ts_payment_expiration_dl: Int
+    payment_link: String
+    order_meta: OrderMetaType
+    order_items: [OrderItem!]
+}
+input OrderMetaInput {
+    organisation_name: String!
+    billing_address: String
+    kvk_number: String
+    afterpay_description: String
+}

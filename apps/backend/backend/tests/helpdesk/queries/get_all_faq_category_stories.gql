@@ -1,0 +1,12 @@
+query ($category_slug: String! $pagination: Pagination!) {
+    get_all_faq_category_stories(category_slug: $category_slug, pagination: $pagination) {
+        stories {
+            name
+            truncated_content
+            slug_nl
+            slug_en
+        }
+        per_page
+        total
+    }
+}

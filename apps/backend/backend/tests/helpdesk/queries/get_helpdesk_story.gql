@@ -1,0 +1,5 @@
+query ($story_slug: String! $preview: Boolean!) {
+    get_helpdesk_story(story_slug: $story_slug preview: $preview) {
+        story
+    }
+}

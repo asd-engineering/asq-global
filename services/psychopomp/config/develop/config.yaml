@@ -1,0 +1,21 @@
+HOST_ADDRESS: '0.0.0.0'
+HOST_PORT: 8080
+NATS_HOST: '0.0.0.0'
+NATS_PORT: 4222
+LOG_LEVEL: 'DEBUG'
+STREAM_CHAT_API_KEY: 'jahar5heznss'  # dev app
+STREAM_CHAT_API_SECRET: '7dsm5bpqredgg7472cdunbb3mu44ecndwjs85ehb272y8984hhv9gpmejp3qzwes'  # dev app
+
+# Redis
+REDIS:
+  host: '0.0.0.0'
+  port: 6379
+  db: 1
+EMAIL_AUTH_TOKEN_LIFETIME: 432000  # 5 days
+SCORED_CHAT_EVENTS_KEY: 'scored_chat_webhook_events'
+POLLING_DELAY: 180  # 180 seconds / 3 minutes
+#POLLING_DELAY: 5  # 180 seconds / 3 minutes
+
+# Zapier
+ZAPIER_WEBHOOK_URL: 'https://hooks.zapier.com/hooks/catch/12317556/bq3rsma/'
+MOCK_ZAPIER_ANALYTICS: 'True'

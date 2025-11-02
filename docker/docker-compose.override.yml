@@ -1,0 +1,55 @@
+# Local Development Overrides
+# This file is automatically loaded by docker compose and provides local development configurations
+# Create a docker-compose.override.local.yml for personal overrides (gitignored)
+
+services:
+  # Backend with local build and source code mounting for hot-reload
+  backend:
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+    image: asq-backend:local
+    volumes:
+      - ../apps/backend/backend:/backend/backend
+      - ../infra/database:/backend/backend/db
+      - ../apps/backend/config:/backend/config
+      - ../apps/backend/Makefile:/backend/Makefile
+      - ../infra/database/scripts:/backend/scripts
+    environment:
+      ENV_CONFIG: local
+      TEST_MODE: 'True'
+      DEBUG: 'True'
+
+  # Frontend with local build
+  frontend:
+    build:
+      context: ..
+      dockerfile: apps/frontend/Dockerfile
+    image: asq-frontend:local
+    volumes:
+      - ../docs/asq-api-docs:/docs/asq-api-docs
+      - ../apps/frontend/dist:/app/dist
+    # Uncomment volumes below for additional hot-reload during development
+    # volumes:
+    #   - ../apps/frontend/src:/app/src
+    # environment:
+    #   NODE_ENV: development
+
+  # Psychopomp with local source code mounting
+  # Uncomment to enable local psychopomp development
+  # psychopomp:
+  #   build:
+  #     context: ../services/psychopomp
+  #     dockerfile: Dockerfile
+  #   volumes:
+  #     - ../services/psychopomp/app:/psychopomp/app
+  #     - ../services/psychopomp/config:/psychopomp/config
+
+  # Message Engine with local source code mounting
+  # Uncomment to enable local message_engine development
+  # message_engine:
+  #   build:
+  #     context: ../services/message-engine
+  #     dockerfile: Dockerfile
+  #   volumes:
+  #     - ../services/message-engine/srv:/srv

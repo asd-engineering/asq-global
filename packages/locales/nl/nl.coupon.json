@@ -1,0 +1,92 @@
+{
+  "coupon": {
+    "add_new_coupon_button": "Nieuwe coupon toevoegen",
+    "already_activated": "U heeft een {n}% kortingscode geactiveerd",
+    "applied": "Kortingscode toegepast",
+    "apply": "Kortingscode toepassen",
+    "button_delete": "Verwijder",
+    "coupon_block_title": "Heb je een kortingscode?",
+    "coupon_input_placeholder": "Kortingscode",
+    "coupon_table_names": {
+      "for_all_spaces": "Coupons voor alle ruimtes",
+      "for_space": "Coupons voor {name}"
+    },
+    "create_coupon_modal": {
+      "activate_immediately_checkbox": {
+        "helper_text": "Standaard wordt de nieuwe code automatisch ingeschakeld. Deselecteer deze optie als je een coupon wilt aanmaken, maar deze later handmatig wilt activeren",
+        "title": "Direct activeren?"
+      },
+      "button_add": "Toevoegen",
+      "button_cancel": "Annuleren",
+      "coupon_code_description": {
+        "helper_text": "Geef een beschrijving voor een coupon. Deze wordt niet gezien door de gasten en helpt je alleen om een zinvolle beschrijving voor de code op te geven, bijvoorbeeld voor welk type gasten de code moet worden gebruikt. Max. 500 tekens",
+        "placeholder": "Kerstkorting",
+        "title": "Coupon code beschrijving"
+      },
+      "coupon_code_input": {
+        "helper_text": "Geef een code op voor de kortingsbon. Let op: de codes zijn hoofdlettergevoelig. De code 'Goed ontmoeten' en 'GOED ONTMOETEN' zijn verschillende codes. Maximaal 50 tekens",
+        "placeholder": "Goed ontmoeten!",
+        "title": "Coupon code"
+      },
+      "discount_rate_input": {
+        "helper_text": "Geef een kortingspercentage voor de coupon. Het minimum is 1%, het maximum is 100%. Houd er rekening mee dat coupons met 100% korting alle boekingen voor de gasten gratis maken, je verdient er niets mee",
+        "title": "Kortingspercentage"
+      },
+      "for_all_spaces_label": "Voor alle ruimten",
+      "modal_title": "Nieuwe coupon toevoegen",
+      "reusable_coupon_checkbox": {
+        "helper_text": "Indien geselecteerd, kan dezelfde gast deze code opnieuw gebruiken voor toekomstige boekingen. Standaard is dit niet geselecteerd, wat betekent dat elke gast de code maar 1 keer kan gebruiken",
+        "title": "Kan hij opnieuw worden gebruikt?"
+      },
+      "select_the_space_dropdown": {
+        "helper_text": "Selecteer voor welke ruimte je de coupon wilt gebruiken. Je kunt ook 'Voor alle ruimtes' selecteren, wat betekent dat de couponcode kan worden toegepast op alle ruimtes in deze locatie",
+        "title": "Selecteer de ruimte(n)"
+      },
+      "usage_limit_input": {
+        "helper_text": "Stel in hoeveel keer de code in het algemeen kan worden gebruikt. Als je bijvoorbeeld 1 instelt, betekent dit dat de code slechts één keer kan worden gebruikt door een van de gasten met wie je de code hebt gedeeld, en dat de code daarna niet meer geldig is. Als je 10 instelt, kan de code 10 keer worden gebruikt door verschillende gasten. Standaard is 1",
+        "title": "Gebruikslimiet"
+      },
+      "valid_from_selector": {
+        "helper_text": "Selecteer de datum en tijd vanaf wanneer de kortingscode kan worden gebruikt door de gasten. Je kunt elke datum in de toekomst instellen als je een uitgestelde coupon wilt maken",
+        "title": "Geldig vanaf"
+      },
+      "valid_to_selector": {
+        "helper_text": "Selecteer de datum en tijd tot wanneer de kortingscode kan worden gebruikt door de gasten. De kortingscode wordt na deze tijd automatisch gedeactiveerd en niemand kan hem daarna nog gebruiken. Je kunt dit leeg laten, zodat de kortingscode geldig blijft totdat je deze handmatig deactiveert",
+        "title": "Geldig tot"
+      }
+    },
+    "deactivate": "Uitschakelen",
+    "deactivated": "Kortingscoupon uitgeschakeld",
+    "delete_coupon_modal": {
+      "button_cancel": "Annuleren",
+      "description": "Deze coupon wordt gedeactiveerd",
+      "title": "Coupon verwijderen?"
+    },
+    "edit_coupon_modal": {
+      "button_edit": "Bewerken",
+      "modal_title": "Details coupon bewerken"
+    },
+    "manage_discount_coupons_button": "Kortingscodes beheren",
+    "select_date": "Selecteer datum",
+    "select_time": "Selecteer tijd",
+    "table_column_names": {
+      "action": "Actie",
+      "active": "Actief?",
+      "coupon_code": "Kortingcode",
+      "created_at": "Aangemaakt op",
+      "description": "Beschrijving",
+      "discount": "Korting",
+      "times_applied": "Keer toegepast",
+      "times_used": "Keer gebruikt",
+      "usage_limit": "Gebruikslimiet",
+      "valid_from": "Geldig vanaf",
+      "valid_until": "Geldig tot"
+    },
+    "toast_messages": {
+      "coupon_created": "De nieuwe coupon is aangemaakt",
+      "coupon_deactivated": "Coupon gedeactiveerd",
+      "coupon_edited": "De coupon is aangepast"
+    },
+    "question_mark": "Super, je hebt een kortingscode ontdekt of ontvangen waarmee je nog voordeliger een of meerdere ruimten op ASQ Global kunt boeken. Kortingscodes zijn voor eenmalig gebruik en meestal beperkt beschikbaar qua geldigheidsduur of aantal dus zoek vandaag al een mooie ruimte voor je ontmoeting uit!"
+  }
+}

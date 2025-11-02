@@ -1,0 +1,164 @@
+query getEntities($entity_type: LocationType!, $pagination: Pagination, $location: LocationInput) {
+    get_all_locations(entity_type: $entity_type, pagination: $pagination, location: $location) {
+        result {
+            seo_entity_id
+            seo_entity_name
+            seo_entity_type
+            seo_entity_slug
+            counter
+            venues {
+                result {
+                    venue_images {
+                        order
+                        image_url
+                    }
+                }
+            }
+        }
+        page
+        size
+        total_pages
+    }
+}
+
+query getRegion($slug: String!, $pagination: Pagination){
+    get_specific_location(slug: $slug, pagination: $pagination) {
+        seo_entity_id
+        seo_entity_name
+        seo_entity_slug
+        longitude
+        latitude
+    }
+}
+
+query getRegionCities($slug: String!, $pagination: Pagination){
+    get_specific_location(slug: $slug, pagination: $pagination) {
+        cities {
+            result {
+                seo_entity_id
+                seo_entity_name
+                seo_entity_type
+                seo_entity_slug
+                counter
+                venues {
+                    result {
+                        venue_id
+                        venue_name
+                        venue_geo {
+                            latitude
+                            longitude
+                        }
+                        venue_images {
+                            order
+                            image_url
+                        }
+                    }
+                }
+            }
+            page
+            size
+            total_pages
+        }
+    }
+}
+
+query getCity($slug: String!, $pagination: Pagination){
+    get_specific_location(slug: $slug, pagination: $pagination) {
+        seo_entity_id
+        seo_entity_name
+        seo_entity_slug
+        seo_region_name
+        longitude
+        latitude
+        video_url
+        seo {
+            h1
+            h2
+            description
+            language
+            meta_title
+            meta_description
+        }
+        faqs {
+            question
+            answer
+            language
+        }
+        seo_extra {
+            title
+            description
+            language
+        }
+    }
+}
+
+query getCityVenues($slug: String!, $pagination: Pagination $tag: String){
+    get_specific_location(slug: $slug, pagination: $pagination) {
+        venues(tag: $tag) {
+            result {
+                venue_id
+                venue_name
+                venue_url
+                organisation_rating {
+                    score
+                }
+                venue_geo {
+                    latitude
+                    longitude
+                }
+                venue_images {
+                    order
+                    image_url
+                }
+                venue_spaces {
+                    space_id
+                    space_name
+                    internal_name
+                    is_afterpay_allowed
+                    space_images {
+                        image_url
+                    }
+                    space_url
+                    space_features {
+                        feature_id
+                    }
+                    space_categories {
+                        category_id
+                    }
+                    space_booking_type
+                    half_day_price
+                    space_size
+                    min_guests
+                    max_guests
+                    is_highlighted
+                    is_new
+                    is_favorite
+                }
+                collection {
+                    logo {
+                        image_url
+                    }
+                    slug
+                    has_public_page
+                }
+                min_price
+            }
+            page
+            size
+            total_pages
+        }
+    }
+}
+
+query getMainMenuData {
+    get_main_menu_data {
+        cities {
+            title
+            to
+        }
+        regions {
+            title
+            to
+        }
+    }
+}

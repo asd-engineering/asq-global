@@ -1,0 +1,70 @@
+enum VenueType {
+    BUSINESS
+    SOCIAL
+}
+type WorkingTime {
+    "Number of the week day (1 for Monday)"
+    week_day: Int!
+    "Venue opening time in minutes from 00:00"
+    open_time: Int!
+    "Venue closing time in minutes from 00:00"
+    close_time: Int!
+}
+type Venue {
+    venue_id: Int!
+    venue_name: String!
+    venue_description: String
+    venue_rules: String
+
+    "Venue geographical information"
+    venue_geo: Geo!
+
+    #TODO: N+1 issue member
+    collection: Collection
+
+    "Are the customers allowed to have their own catering service"
+    allow_customer_catering: Boolean
+
+    "Venue manager name"
+    contact_name: String!
+
+    "Venue manager phone"
+    contact_phone: String
+
+    "Venue manager email address"
+    contact_email: String!
+
+    "Is the venue being listed in search results and dashboards"
+    is_active: Boolean!
+    venue_slug: String!
+
+    "Venue detail page direct link"
+    venue_url: String!
+    venue_images: [Image]!
+    venue_type: VenueType!
+
+    "Week days and time the venue is opened to host meetings"
+    working_time: [WorkingTime]!
+    venue_services: [VenueService]!
+
+    "Resolve all venue spaces. Pass `show_all_spaces=true` to show all spaces otherwise only active"
+    venue_spaces(show_all_spaces: Boolean): [Space]!
+
+    "Number of active spaces"
+    spaces_count: Int!
+
+    venue_features: [VenueFeature]!
+
+    venue_tags: [VenueTag]!
+
+    "The avatar image of the host. It is a venue manager (if exists) or the vendor him/herself"
+    host_avatar_link: String
+
+    "Minimal half-day price of the child spaces (service fee included)"
+    min_price: Float
+
+    venue_meta_title: String
+    venue_meta_description: String
+
+    organisation_rating: OrganisationReliabilityRating!
+}

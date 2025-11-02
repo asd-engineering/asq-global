@@ -1,0 +1,33 @@
+type VenueService {
+    venue_id: Int
+    venue_service_id: Int!
+    system_service_id: Int!
+    system_service_name: String!
+    system_service_type: SystemServiceType!
+    price: Float
+    price_net: Float
+    vat_rate: Int
+    description: String
+    is_inventory_enabled: Boolean
+
+    "Items which can be provided on demand if host allowed"
+    is_on_demand: Boolean
+
+    is_enabled: Boolean
+
+    "The max number of items that a customer can order"
+    max_inventory: Int
+
+    is_inventory_allowed: Boolean
+    is_mandatory: Boolean!
+    is_vendor_manageable: Boolean
+    is_venue: Boolean!
+    is_always_on_demand: Boolean
+    order_type: SpaceOrderItemType!
+    venue_service_order_type: SpaceOrderItemType!
+    allow_on_demand: Boolean
+    is_space: Boolean!
+
+    "If the number of service items can be set"
+    expect_quantity: Boolean
+}

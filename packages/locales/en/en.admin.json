@@ -1,0 +1,77 @@
+{
+  "admin": {
+    "action": "Action",
+    "booker": {
+      "tab_name": "Bookers"
+    },
+    "city": {
+      "active_spaces": "Active spaces",
+      "city_name": "City Name",
+      "region_name": "Region Name",
+      "tab_name": "Cities"
+    },
+    "feedback": {
+      "company_name": "Organisation",
+      "company_position": "Job title",
+      "delete_feedback": "Delete",
+      "feedback": "Feedback",
+      "modal": {
+        "add_button_text": "Add",
+        "company_name": "Organisation (optional)",
+        "edit_button_text": "Edit",
+        "job_title": "Job title (optional)",
+        "title_add": "Add new feedback",
+        "title_edit": "Edit feedback",
+        "upload_user_avatar": "Upload user avatar",
+        "user_name": "User Name"
+      },
+      "order": "Position",
+      "tab_name": "Feedback",
+      "update_feedback": "Update",
+      "user_avatar": "Image",
+      "user_name": "Name",
+      "user_role": "Role"
+    },
+    "highlighted": {
+      "add_new_button_text": "Add new top",
+      "description": "Drag & drop space cards to change their order",
+      "footer": {
+        "close_label": "Space cards have been updated",
+        "revert_changes": "Revert changes",
+        "save_changes": "Save changes",
+        "save_label": "Space cards have been updated"
+      },
+      "modal": {
+        "select_space": "Select space",
+        "title": "Select space which you would like to add as a highlighted"
+      },
+      "tab_name": "Highlighted locations"
+    },
+    "payouts": {
+      "booking_id": "Booking ID",
+      "iban_name": "IBAN name",
+      "iban_number": "IBAN number",
+      "invoice_date": "Invoice date",
+      "invoice_number": "Invoice number",
+      "payout_amount": "Payout amount",
+      "payout_date": "Payout date",
+      "payout_id": "Payout ID",
+      "payout_status": "Payout status",
+      "space_name": "Space name",
+      "tab_name": "Payouts",
+      "total_paid": "Total paid",
+      "venue_name": "Venue name"
+    },
+    "records_shown": "Records shown: {n}",
+    "space": {
+      "check_vendor": "Go To Vendor",
+      "organisation_name": "Company Name",
+      "space_name": "Space Name",
+      "tab_name": "Spaces",
+      "venue_name": "Venue Name"
+    },
+    "vendor": {
+      "tab_name": "Vendors"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+.DS_Store
+node_modules/
+dist/
+src/generated-types/
+npm-debug.log
+yarn-error.log
+.idea
+*.iml
+*.vtpw.ts
+report
+.prettierrc.json
+legacy_schema.graphql
+legacy_schema.gql
+.graphqlconfig
+
+# Environment files
+.env*
+!.env.example.local
+!.env.example.server
+
+# Log files
+*log.txt*
+message_engine/
+
+# Archives
+*.tar.gz
+
+# IDE
+# launch.json # commited for debugging logic
+# settings.json # for Vetur experimental logic
+message_engine/logs/*
+
+# Local
+local
+_cli_config.js
+*.log
+# Sentry Auth Token
+.env.sentry-build-plugin
+
+# ignore gitpmoji directory
+gitpmoji
+
+# ignore gitpmoji directory
+.gitpmoji.env
+gpt.sh
+prepare-commit-msg.sh

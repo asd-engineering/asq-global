@@ -1,0 +1,38 @@
+ASQ Global - Open Source Release v1.0
+=====================================
+
+Copyright (c) 2025 K.R. Wuite
+Released under the MIT License
+
+This software is provided as open-source software under the MIT License.
+See the LICENSE file for the full license text.
+
+## Third-Party Components
+
+This project includes dependencies from various open-source projects.
+Each dependency is licensed under its respective license terms.
+Dependency licenses are documented in:
+- apps/backend/Pipfile.lock (Python dependencies)
+- apps/frontend/package.json (Node.js dependencies)
+
+## Brand Notice
+
+"ASQ Global" is a trade name used by ASD Engineering. The name is not
+licensed under the MIT License. Users must use their own branding for
+deployments unless they obtain written permission.
+
+## Maintenance & Support
+
+No service level agreement (SLA) or ongoing maintenance commitment is
+provided. Bug reports are welcome via GitHub Issues and may be reviewed
+at ASD Engineering's discretion.
+
+Exception: Demonstrable defects introduced by the migration process
+leading to v1.0 may—at ASD Engineering's sole discretion—receive
+corrective updates.
+
+For paid professional services (consulting, custom development, support),
+contact: info@asd.engineer
+
+Repository maintained by ASD Engineering
+Copyright holder: K.R. Wuite

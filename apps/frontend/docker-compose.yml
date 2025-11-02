@@ -1,0 +1,182 @@
+version: '3.6'
+services:
+  postgres_backend:
+    container_name: postgres_local
+    image: ghcr.io/asd-engineering/asq-postgresql-backend:11.7-alpine-python-23
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: legion
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres
+    # volumes:
+    #   - postgres-db-volume:/data/postgres
+    ports:
+      - '127.0.0.1:5432:5432'
+    restart: unless-stopped
+
+  redis_backend:
+    container_name: redis_backend
+    restart: unless-stopped
+    image: 'redis:5.0.4-alpine3.9'
+    ports:
+      - '127.0.0.1:6379:6379'
+    volumes:
+      - redis-db-volume:/data/redis
+
+  nats:
+    container_name: nats_local
+    restart: unless-stopped
+    image: ghcr.io/asd-engineering/asq-nats:2.9.7-alpine
+    ports:
+      - "127.0.0.1:4222:4222"
+
+  backend:
+    depends_on:
+      - postgres_backend
+      - redis_backend
+      - message_engine
+    image: ghcr.io/asd-engineering/asq-backend:783032f306921ea687fc3128c1647a478e59022b
+    expose:
+      - 8000
+    ports:
+      - '127.0.0.1:8000:8000'
+    restart: always
+    volumes:
+      - ../docs/wm-api-docs/swagger.yaml:/backend/wm-api-docs/swagger.yaml
+    environment:
+      TEST_MODE: 'True'
+      DEBUG: 'True'
+      RESEND_AUTH_TOKEN_DELAY: 1
+      AUTH_TOKEN_LIFETIME: 90000
+      ACCESS_TOKEN_LIFETIME: 30000
+      POSTGRES_USER: legion
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
+      POSTGRES_HOST: postgres_backend
+      POSTGRES_PORT: 5432
+      POSTGRES_SSL_MODE: disable
+      REDIS_HOST: redis_backend
+      BACKEND_PORT: 8000
+      BACKEND_HOST: web
+      MOCKED_KVK_SUGGEST: 'True'  # change to `False` if you need real KVK data (paid pricing plan)
+      KVK_PROFILE_RESOURCE_NAME: 'testprofile'  # change to 'profile' if you need real KVK data (paid pricing plan)
+      KVK_SEARCH_RESOURCE_NAME: 'testsearch' # change to 'search' if you need real KVK data (paid pricing plan)
+      KVK_API_USER_KEY: 'l7xx04b2c18dd35244a9a8857398d867c75c'
+      SITE_URL: 'http://localhost:3000'
+      BACKEND_URL: 'https://$USER.1ts.me'
+      ENV_CONFIG: test
+      MOCK_GOOGLE_MAPS_CLIENT_FIND_PLACE_RESPONSE: 'False'
+      MOCK_GOOGLE_MAPS_CLIENT_PLACE_RESPONSE: 'False'
+      MOCK_GOOGLE_MAPS_CLIENT_AUTOCOMPLETE_RESPONSE: 'False'
+      DATABASE_URL: postgres://legion:password@postgres_backend:5432/postgres?sslmode=disable #dbmate
+      NATS_HOST: 'nats_local'  # docker name
+      NATS_PORT: 4222
+      CHAT_DISABLED: 'False'  # change to `True` if you need chat been enabled
+      STREAM_API_KEY: 'jahar5heznss'
+      STREAM_API_SECRET: '7dsm5bpqredgg7472cdunbb3mu44ecndwjs85ehb272y8984hhv9gpmejp3qzwes'
+    # Need double $$ for vars because docker-compose tries to dereference variables before running command
+    command: >
+      sh -c "dbmate wait
+      && (cd backend && dbmate up)
+      && cd backend/db/scripts
+      && psql $$DATABASE_URL -f db/sql/psql_system_tables.sql
+      && cd ../..
+      && psql $$DATABASE_URL -f db/scripts/db/sql/psql_ext_venue_mock.sql > /dev/null
+      && psql $$DATABASE_URL -f db/scripts/db/sql/psql_ext_geo_mock.sql > /dev/null
+      && psql $$DATABASE_URL -x -P pager=off -f db/scripts/db/sql/psql_data_generator.sql
+      && cd .. && sh start.sh"
+    container_name: backend
+
+  message_engine:
+    image: ghcr.io/asd-engineering/asq-message-engine:da24c7f54b18a40997c4d552d036ee925ebc9dab
+    container_name: message_engine
+    depends_on:
+      - nats
+    restart: always
+    environment:
+      # WORK_ENV: DEVELOP
+      WORK_ENV: PERFORMANCE_TESTS
+      NATS_HOST: nats_local  # docker name
+      NATS_PORT: 4222
+      POSTMARK_API_URL: https://api.postmarkapp.com/
+      POSTMARK_API_KEY: bc7d94ef-d353-4577-b362-946e2d4e802d  # Sandbox server key
+      DEFAULT_FROM_EMAIL: no-reply@asq.global
+      SPRYNGSMS_API_URL: https://rest.spryngsms.com/v1
+      SPRYNGSMS_API_KEY: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjcxMmQyZTdhMGFkODc4NTkxZmVhNWE1NWM0YmU4OWEzZTA3N2VlZDNlNDdhZGEyN2VmNjRjMmVjNjhhM2MxMWE5ZTEwNTFkNGU3MDg0M2FkIn0.eyJhdWQiOiIzIiwianRpIjoiNzEyZDJlN2EwYWQ4Nzg1OTFmZWE1YTU1YzRiZTg5YTNlMDc3ZWVkM2U0N2FkYTI3ZWY2NGMyZWM2OGEzYzExYTllMTA1MWQ0ZTcwODQzYWQiLCJpYXQiOjE1NTg2MTczMzQsIm5iZiI6MTU1ODYxNzMzNCwiZXhwIjoxNTkwMjM5NzM0LCJzdWIiOiI1NTc4NiIsInNjb3BlcyI6W119.HutJLHDxJ5U3jZHs7efeVgQtdXMZvF7ZYdF1eGLycpMToZhgmwDoAO6mVb-MOMOLOYw2YmypiFQDyLjI5LniaobNE96i5ueYW-OxOzmSdKH82oGf-zHAHOVQzjFjnrs8HaR9uecoUFceYIEdOphz99IUGBtub0Lv_Lz2rYCgFCb_FvgjV_sZfYMzyJsYFZWGAylsOlRxdPB5nVZnHzGidAvq9i6fCfRFraahsGMRKqbwlnB_TtkCRRoCkSSVaB2wK4Ww_YWyHn7HeWEmuBL89Vbp-yk7BqRUJS7uq4oZ_zyBxBx0AtmzP0w5CX36X8KoezpiU9k3R2gtvTGO-nW1DNmISOtMcxdd64D_6jqD2dTmZbsCYh9ABWiSdBah-wCVPMg2CWd9NDexkWF7ShKs9A33Mmb8bKdEtmKIpFZMbSAGf0-kTmNVhDdj9E1m8O9xZplmopbo2qictTk5oCVyxFq5GTH_SDdFeR6grLlA3Y7lzmeQzaqVWVHNN-FBLh_3ndMmcbGhla7NAye1NecHmatiSk24-m-vKvudhyXXr2iAGIV5OOSQ54PuMT_t2gqETmc0BUArJWJjiTRtr1ACDh6BPTOp2p-DvPO9mwbWR5CHlMhi-zba4KewsGJ-2g1paGBE19CsWszf-7HybkUNkkx-1U2IPx7MWqhfdDjdVug
+      SMS_SENDER: ASQ Global
+      LOG_LEVEL: DEBUG
+      SITE_URL: http://localhost:3000
+      INCLUDE_BCC: 'False'
+
+#  frontend:
+#    container_name: frontend
+#    image: ghcr.io/asd-engineering/asq-frontend:latest
+#    ports:
+#      - "127.0.0.1:3000:3000"
+#    restart: always
+#    environment:
+#      SERVER_PORT: 3000
+#      SITE_URL: http://localhost:3000
+#      NODE_ENV: development  # mind nearby places map is disabled in development mode, works only in production
+#      ENABLE_SITEMAP: enabled
+#      PUBLIC_API_URL: 'http://localhost:8000/api/'
+#      SERVER_API_URL: 'http://localhost:8000/api/'
+#      PUBLIC_WS_URL: 'ws://localhost:8000/ws/'
+#      PUBLIC_GRAPHQL_WS_URL: 'ws://localhost:8000/graphql_ws/'
+#      GRAPHQL_URL: 'http://localhost:8000/graphql'
+#      GRAPHQL_URL_PROXY: 'http://localhost:3000/graphql'
+#      GRAPHQL_OPENAPI_TO_SERVER: http://backend:8000
+#      STREAM_CHAT_TOKEN: syyjff9zfx66
+#      DEFAULT_LOCALE: en
+#      TIMEZONE: Europe/Amsterdam
+#      STORYBLOK_PUBLIC_KEY: GxqRfTICvHh1KnjmWD8kuwtt
+#      STORYBLOK_DRAFT_KEY: GxqRfTICvHh1KnjmWD8kuwtt
+#      PUBLIC_GOOGLE_PLACES_API_KEY: 'AIzaSyBc8L6rH3WTYE9RrXd0uwUSB_tTYY_liFU'
+#      DISABLE_PRO_ICONS: 'false'  # change to 'true' to disable icons
+#      ENABLE_GTM: 0 # GTM is disabled
+#      ENABLE_MANDATORY_SERVICES: 1 # Mandatory services feature is enabled
+#      ENABLE_SENTRY_LOGS: 0 # Sentry logs are disabled
+
+  mailcatcher:
+    image: ghcr.io/asd-engineering/asq-mailcatcher:latest
+    container_name: mailcatcher
+    ports:
+      - "127.0.0.1:1080:1080"
+      - "127.0.0.1:1025:1025"
+
+  # https://github.com/tvanro/prerender-alpine
+#  prerender:
+#    container_name: prerender
+#    network_mode: 'host'
+#    environment:
+#      PORT: 5005
+#      MEMORY_CACHE: 1
+#      # CACHE_MAXSIZE: 10
+#      # CACHE_TTL: 6000
+#    image: 'tvanro/prerender-alpine:6.4.0'
+#    profiles:
+#      - donotstart
+
+#  psychopomp:
+#    image: ghcr.io/asd-engineering/asq-psychopomp:master-latest
+#    container_name: psychopomp
+#    depends_on:
+#      - redis_backend
+#      - message_engine
+#    ports:
+#      - "127.0.0.1:8080:8080"
+#    restart: always
+#    environment:
+#      ENV: DEVELOP
+#      REDIS_HOST: redis_backend
+#      NATS_HOST: nats_local  # docker name
+#      NATS_PORT: 4222
+#      POLLING_DELAY: 5  # seconds
+#      ZAPIER_WEBHOOK_URL: 'https://hooks.zapier.com/hooks/catch/12317556/bq3rsma/'
+#      MOCK_ZAPIER_ANALYTICS: 'False'
+
+volumes:
+  postgres-db-volume:
+    external: false
+  redis-db-volume:
+    external: false

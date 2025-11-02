@@ -1,0 +1,478 @@
+{
+  "email_engine": {
+    "booking_cancelled_by_customer_without_refund": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Het is spijtig maar boeking {booking_id} voor <b>{booking_date} ({booking_start}-{booking_end})</b> is door je gast geannuleerd.<br/>De annulering was te laat waardoor je voor deze boeking gewoon volledig betaald krijgt. Het tijdslot is weer beschikbaar voor nieuwe boekingen.",
+      "title": "Boeking geannuleerd - gast betaalt"
+    },
+    "booking_cancelled_by_customer_with_refund": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Helaas moeten wij je mededelen dat de booker de reservering voor <b>{booking_date} ({booking_start}-{booking_end})</b>.<br/>Deze boeking zal dus komen te vervallen. De booker heeft de volgende reden opgeven voor de annulering: <i>\"{cancellation_reason}\"</i>. De terugbetaling aan de huurder van deze reservering zal binnen 48 uur plaatsvinden daar hoef je verder niets voor te doen. Bedankt voor het kiezen voor ASQ Global! Tot de volgende vergadering!",
+      "title": "Gast annuleert kosteloos"
+    },
+    "booking_cancelled_by_host": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Helaas moeten wij je mededelen dat de verhuurder de reservering voor <b>{booking_date} ({booking_start}-{booking_end})</b> heeft geannuleerd.<br/>De terugbetaling van deze reservering zal binnen 48 uur op je rekening staan. De verhuurder heeft de volgende reden opgeven voor de annulering: <i>\"{cancellation_reason}\"</i>. Het is erg jammer dat deze bijeenkomst niet doorgaat maar wellicht kunnen wij je voorzien met een andere locatie. Wil je contact met een medewerker om samen geschikte vervanging te vinden? Mail dan naar help@asq.global.",
+      "title": "Boeking geannuleerd"
+    },
+    "booking_expired": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Je was een boeking aan het doen voor {venue_name} op <b>{booking_start} - {booking_end}</b>.<br/>Omdat je te lang gewacht hebt met betalen is de ruimte weer beschikbaar gekomen voor alle ASQ Global gebruikers.<br/><br/>Je kunt weer doorgaan met boeken door op de knop hieronder te drukken, dan leiden we je weer naar de boekingspagina.<br/><br/>Dank dat je ASQ Global gebruikt!",
+      "title": "Boeking is verlopen"
+    },
+    "booking_reservation_is_expiring": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Betaal nu",
+      "text": "Je reservering van de ruimte {space_name} bij {venue_name} op <b>{booking_date}</b> vervalt op <b>{reservation_deadline}</b>.<br/>U kunt nog steeds een betaling doen door de onderstaande link te volgen.",
+      "title": "Reservering loopt uit"
+    },
+    "booking_request_approved": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Fijn, je boeking aanvraag voor {space_name} in {venue_name} op <b>{booking_date} ({booking_start}-{booking_end})</b> is door de host geaccepteerd.<br/>Klik alsjeblieft op de button (of ga naar je account) om de boeking af te rekenen. Je boeking is pas definitief na ontvangst van je betaling. Als je binnen de geldende termijn moet annuleren storten we je betaling meteen terug. We wensen je een inspirerende ontmoeting toe. Hartelijk dank voor je boeking via ASQ Global!",
+      "title": "Boeking aanvraag geaccepteerd"
+    },
+    "booking_request_cancelled": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Je boeking voor {space_name} in {venue_name} voor <b>{booking_date} ({booking_start}-{booking_end})</b> weer ingetrokken.<br/>Het tijdslot is weer beschikbaar voor nieuwe boekings aanvragen. Je hoeft niets te doen.",
+      "title": "Boeking aanvraag geannuleerd"
+    },
+    "booking_request_created_for_customer": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Je boeking verzoek is aan de host verstuurd. Volgens haar/zijn instellingen krijg je binnen <b>{host_approval_th}</b> uur een reactie. Mocht dat onverhoopt niet zo zijn dan verloopt je verzoek. Dank dat je ASQ Global gebruikt en hopelijk snel tot ziens!",
+      "title": "Je boeking verzoek"
+    },
+    "booking_request_created_for_host": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je aanvraag",
+      "text": "Je hebt een boeking aanvraag ontvangen voor {space_name} in {venue_name} van <b>{booking_start} - {booking_end}</b>.<br/>Beantwoord je aanvraag binnen {host_approval_th} uur. De aanvraag verloopt vanzelf op {ts_host_approval_dl}.",
+      "title": "Nieuwe boeking aanvraag"
+    },
+    "booking_request_declined": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Helaas heeft de verhuurder je boekingsaanvraag voor <b>{booking_start} - {booking_end}</b> op locatie {venue_name} niet geaccepteerd. De reden voor de annulering is: <i>\"{cancellation_reason}\"</i>. Wellicht kunnen wij je helpen aan een andere locatie, klik <a class=\"link\" target=\"_blank\" href=\"{site_url}\">hier</a> om direct naar de homepage te gaan om een nieuwe locatie te vinden. Wil je contact met een medewerker om samen een geschikte locatie te vinden? Mail dan naar help@asq.global.",
+      "title": "Boeking verzoek niet geaccepteerd"
+    },
+    "booking_request_expired_for_customer": {
+      "addressee": "Beste {name},",
+      "button_text": "Boekingsgegevens bekijken",
+      "text": "Omdat de host niet heeft gereageerd op je boekingverzoek {booking_id} op locatie {venue_name} is je verzoek verlopen. Zoek alsjeblieft een andere geschikte ruimte voor je ontmoeting op ASQ Global.",
+      "title": "Boekingverzoek verlopen"
+    },
+    "booking_request_expired_for_host": {
+      "addressee": "Beste {name},",
+      "button_text": "Boekingsgegevens bekijken",
+      "text": "Je hebt niet gereageerd op het boekingverzoek {booking_id} voor {space_name} op de locatie {venue_name} en het verzoek is nu verlopen. Misschien kun je de boeking alsnog binnen krijgen door contact op te nemen met de gast via chat in je dashboard.",
+      "title": "Boekingverzoek van je gast is verlopen"
+    },
+    "change_request_cancelled_by_customer": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Je boekingswijzigingen voor {venue_name} zijn geannuleerd door de host. De reden van annulering is: <i>\"{cancellation_reason}\"</i>. De oorspronkelijke boeking is nog steeds geldig.",
+      "title": "Wijzigingsverzoek geannuleerd"
+    },
+    "change_request_cancelled_by_host": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "De boekingswijzigingen voor {venue_name} zijn geannuleerd door de gast. De reden van annulering is: <i>\"{cancellation_reason}\"</i>. De oorspronkelijke boeking is nog steeds geldig.",
+      "title": "Wijzigingsverzoek geannuleerd"
+    },
+    "change_request_created_for_customer": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Je boekingswijzigingsverzoek is verzonden naar de host. Volgens haar/zijn instellingen krijg je binnen <b>{host_approval_th}</b> uur een reactie. Als de host niet reageert, vervalt je aanvraag en worden alle wijzigingen aan de boeking verwijderd. Dank dat je ASQ Global gebruikt en hopelijk snel tot ziens!",
+      "title": "Aanvraag tot boekingswijziging"
+    },
+    "change_request_created_for_host": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar de boekingswijzigingsaanvraag",
+      "text": "Je hebt een verzoek ontvangen om boeking te wijzigen voor {space_name} in {venue_name} van <b>{booking_start} - {booking_end}</b>.<br/>Beantwoord je aanvraag binnen {host_approval_th} uur. De aanvraag verloopt vanzelf op {ts_host_approval_dl}.",
+      "title": "Aanvraag tot boekingswijziging"
+    },
+    "change_request_declined": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Helaas heeft de verhuurder je boekingswijzigingen op locatie {venue_name} niet geaccepteerd. De reden voor de annulering is: <i>\"{cancellation_reason}\"</i>. Je oorspronkelijke boekingsinstellingen zijn nog steeds geldig.",
+      "title": "Boekingswijzigingen geweigerd"
+    },
+    "change_request_expired_for_customer": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Helaas heeft de host niet op tijd gereageerd op je wijzigingsverzoek op locatie {venue_name} en is deze verlopen. Je oorspronkelijke boeking is nog steeds geldig.",
+      "title": "Boekingswijzigingen verlopen"
+    },
+    "change_request_expired_for_host": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Helaas heb je niet op tijd gereageerd op het wijzigingsverzoek op locatie {venue_name} en is deze verlopen. De oorspronkelijke boeking is nog steeds geldig.",
+      "title": "Boekingswijzigingen verlopen"
+    },
+    "direct_booking_created": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Geweldig, je hebt een nieuwe boeking voor {venue_name} / {space_name} op <b>{booking_start} - {booking_end}</b>.<br/>Volgens de door jou gekozen annuleringsvoorwaarden mag de gast tot {ts_order_cancellation_dl} kosteloos annuleren. ",
+      "title": "Nieuwe boeking"
+    },
+    "email_slogan": {
+      "text": "GOED ONTMOETEN"
+    },
+    "first_organisation_created": {
+      "addressee": "Beste {name},",
+      "block_1": "Welkom bij ASQ Global!",
+      "block_2": "Geweldig dat je zojuist hebt aangemeld met jouw organisatie op ons platform.",
+      "block_3": "ASQ Global is oorspronkelijk ontwikkeld om ontmoetingen te faciliteren in gebouwen die “een beetje van ons allemaal zijn”. Zo dragen we indirect bij aan het in stand houden van deze unieke locaties. ASQ Global is gebouwd om optimale benutting van jullie locaties eenvoudig te maken en houdt rekening met speciale wensen zoals bijvoorbeeld de mogelijkheid om kortingen te verlenen aan bepaalde gebruikersgroepen.",
+      "block_4": "Jij bent momenteel beheerder of eigenaar van een organisatie die zich bezighoudt met de verhuur van ruimten voor (zakelijke) ontmoetingen. Bezit jij een mooie locatie waar je graag mooie ruimte(s) verhuurd? Dan ben jij op het juiste platform! Op ons platform vind je onder andere:",
+      "block_5": "Bij ASQ Global kun je alles geheel zelf regelen, als je je account volledig hebt gemaakt, kun je deze ook direct zelf activeren. Nieuwe aanmeldingen worden altijd door ons gecontroleerd, we zullen ook spoedig even contact met je op nemen om kennis te maken.",
+      "block_6": "Heb je nog ergens een twijfel over? Of wil je graag meer informatie? Dat kan natuurlijk altijd, je kan ons mailen op <a href=\"mailto:help@asq.global\" style=\"\">help@asq.global</a>.",
+      "block_7": "Hartelijke Groeten,",
+      "block_8": "Ps: Hier vind je een praktische <a href=\"https://asq.global/helpdesk/verhuurders/hoe-optimaliseer-ik-mijn-profiel\" style=\"text-decoration: underline;\" target=\"_blank\">Helpdesk</a> bij het invullen en verhuren.",
+      "button_text": "Ontdek ASQ Global",
+      "organisation_categories": [
+        "(Sociaal) Maatschappelijk vastgoed - alle gebouwen in overheidsbezit. Voorbeelden: buurthuizen, sportclubs, scholen, ziekenhuizen, etc.",
+        "Kerken",
+        "Monumenten",
+        "Goede doelen met een ANBI status",
+        "Musea",
+        "Culturele centra",
+        "Bedrijfspanden",
+        "Startups",
+        "Evenementenlocaties",
+        "En nog vééél meer!"
+      ],
+      "title": "Voordat je aan de slag gaat nog even dit"
+    },
+    "login_email_verification": {
+      "addressee": "Beste {name},",
+      "button_text": "Login",
+      "text": "Klik aub op deze link om in te loggen op je ASQ Global account. Voor maximale veiligheid en comfort gebruikt ASQ Global een inlog methode zonder passwords. Fijn dat je ASQ Global gebruikt!",
+      "title": "Login via mail zonder wachtwoord"
+    },
+    "new_message_booking_chat_guest": {
+      "addressee": "Beste {name},",
+      "block_0": "Referentie ID",
+      "block_1": "je hebt een bericht van {sender_name} op {venue_name}, via ASQ Global",
+      "block_2": "en {unread_messages} oudere berichten",
+      "block_3": "is ook te bereiken op {sender_phone}",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: Reservering bij {venue_name} op {booking_date}"
+    },
+    "new_message_booking_chat_host": {
+      "addressee": "Beste {name},",
+      "block_0": "Referentie ID",
+      "block_1": "je hebt een bericht van {sender_name} over je locatie {venue_name}, via ASQ Global",
+      "block_2": "en {unread_messages} oudere berichten",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: Reservering bij {venue_name} op {booking_date}"
+    },
+    "new_message_space_chat_guest": {
+      "addressee": "Beste {name},",
+      "block_1": "je hebt een bericht va {sender_name} op {space_name}, via ASQ Global",
+      "block_2": "en {unread_messages} oudere berichten",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: Uw vraag over {space_name}"
+    },
+    "new_message_space_chat_host": {
+      "addressee": "Beste {name},",
+      "block_1": "je hebt een bericht van {sender_name} over je ruimten {space_name}, via ASQ Global",
+      "block_2": "en {unread_messages} oudere berichten",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: Een gast vraagt naar {space_name}"
+    },
+    "new_message_support_chat_admin": {
+      "addressee": "Beste {name},",
+      "block_1": "Beste collega, een gebruiker heeft ons via chat het volgende bericht gestuurd:",
+      "block_2": "en {unread_messages} oudere berichten",
+      "block_3": "Laten we proberen hier snel op te reageren.",
+      "block_4": "Log even in op ASQ Global of klik op de button hieronder.",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: ASQ Global Support, gebruiker {sender_name} heeft een bericht verstuurd!"
+    },
+    "new_message_support_chat_user": {
+      "addressee": "Beste {name},",
+      "block_1": "bedankt voor je vraag of opmerking",
+      "block_2": "{sender_name} heeft je het volgende bericht gestuurd:",
+      "block_3": "en {unread_messages} oudere berichten",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: ASQ Global heeft je een bericht gestuurd"
+    },
+    "new_message_venue_chat_guest": {
+      "addressee": "Beste {name},",
+      "block_1": "je hebt een bericht van {sender_name} op {venue_name}, via ASQ Global",
+      "block_2": "en {unread_messages} oudere berichten",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: Uw vraag over de locatie {venue_name}"
+    },
+    "new_message_venue_chat_host": {
+      "addressee": "Beste {name},",
+      "block_1": "je hebt een bericht van {sender_name} over je locatie {venue_name}, via ASQ Global",
+      "block_2": "en {unread_messages} oudere berichten",
+      "action_button_text": "CONTROLEER JE BERICHTEN",
+      "title": "Re: Een gast vraagt naar je locatie {venue_name}"
+    },
+    "order_paid": {
+      "add_to_calendar_text": "Voeg dit evenement toe aan uw agenda",
+      "addressee": "Beste {name},",
+      "booking_details_text": "Boekinggegevens",
+      "booking_ref_text": "Boekingref:",
+      "cancellation_text": "Je kunt kosteloos annuleren tot",
+      "catering_text": "Catering",
+      "contact_text": "Contact",
+      "coupon_text": "Je kortingscode:",
+      "date_text": "Datum",
+      "facility_services_text": "Faciliteit/Diensten",
+      "feedback_text": "We zouden graag willen weten hoe je het boeken via ASQ Global hebt ervaren. Zou je <a style=\"text-decoration: underline; color: #0068A5;\" href=\"https://g.page/r/CcCYqDMe-nOwEAI/review\" target=\"_blank\" rel=\"noopener\">hier</a> een review kunnen achterlaten?",
+      "guests_text": "Gasten",
+      "location_text": "Locatie",
+      "quantity_text": "Aantal",
+      "seats_text": "gast(en)",
+      "title": "Je boeking is bevestigd",
+      "update_booking_text_guest": "Wil je je boeking wijzigen? Leer <a style=\"text-decoration: underline; color: #0068A5;\" href=\"https://asq.global/helpdesk/huurders/het-wijzigen-van-een-boeking-huurder\" target=\"_blank\">hoe</a>",
+      "update_booking_text_host": "Wil je je boeking wijzigen? Leer <a style=\"text-decoration: underline; color: #0068A5;\" href=\"https://asq.global/helpdesk/verhuurders/het-wijzigen-van-een-boeking-verhuurder\" target=\"_blank\">hoe</a>"
+    },
+    "organisation_banned": {
+      "addressee": "Beste {name},",
+      "button_text": "Neem contact op met de ondersteuning",
+      "block_1": "Wij hopen dat dit bericht je goed bereikt. Wij willen je op de hoogte stellen van een belangrijk kwestie met betrekking tot het plaatsen van jouw organisatie <b>{organisation_name}</b> op ons platform. Het spijt ons je te moeten meedelen dat we als gevolg van een afname in je betrouwbaarheidsbeoordeling genoodzaakt zijn om al je locaties op ons boekingsplatform te blokkeren en deactiveren.",
+      "block_2": "Ons platform is sterk afhankelijk van het handhaven van een hoog niveau van vertrouwen en betrouwbaarheid voor zowel onze klanten als onze verkopers. Helaas is de betrouwbaarheidsbeoordeling van jouw organisatie gedaald naar een 0 en hebben we daarom besloten deze stap te nemen om de algehele kwaliteit en geloofwaardigheid van onze service te waarborgen.",
+      "block_3": "Houd er rekening mee dat al je locaties verwijderd zijn uit onze websitevermeldingen en dat klanten jouw ruimtes niet langer kunnen boeken of bekijken. We begrijpen dat deze situatie teleurstellend kan zijn en bieden onze oprechte excuses aan voor het eventuele ongemak.",
+      "block_4": "Als je van mening bent dat er sprake is van een fout of misverstand dat hiertoe geleid heeft raden we je aan contact op te nemen met ons ondersteuningsteam. Door op de onderstaande knop te klikken, word je doorgestuurd naar onze ondersteuningschat, waar je een verzoek kunt indienen voor herbeoordeling en de situatie verder kunt bespreken.",
+      "block_5": "Wij waarderen de bijdragen van onze verkopers en streven ernaar een positieve en bloeiende gemeenschap op ons platform te bevorderen. Daarom willen we je de mogelijkheid geven om weer toegang te krijgen door eventuele problemen op te lossen. Ons ondersteuningsteam staat klaar om je hierbij te helpen en je te begeleiden bij het verbeteren van de betrouwbaarheidsbeoordeling van jouw organisatie.",
+      "block_6": "Wij betreuren dat wij deze actie moeten ondernemen maar hopen jouw organisatie snel weer op ons platform te zien. Wij geloven dat je met toewijding en inzet jouw betrouwbaarheidsbeoordeling kunt herstellen en uitzonderlijke diensten kunt blijven aanbieden aan onze klanten.",
+      "block_7": "Dank voor je begrip en medewerking.",
+      "block_8": "Met vriendelijke groet,",
+      "block_9": "ASQ Global B.V. Ondersteuningsteam",
+      "title": "Belangrijke Mededeling: Deactivering van de Locaties van je Organisatie"
+    },
+    "organisation_rating_critical": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je organisatiepagina",
+      "block_1": "Wij hopen dat dit bericht je goed bereikt. Wij willen je vandaag op de hoogte brengen van de kritische beoordelingsstatus van jouw organisatie <b>{organisation_name}</b> op ons boekingsplatform. Als gewaardeerde verhuurder willen wij ervoor zorgen dat je op de hoogte bent van de situatie en je nogmaals op de hoogte stellen van onze richtlijnen zodat deze verbeterd kunnen worden voordat dit leidt tot een blokkade van al jouw locaties op ons platform.",
+      "block_2": "Op basis van recente interacties met klanten heeft jouw organisatie een kritiek beoordeling bereikt van 2 op 5. Deze kritieke beoordeling is het gevolg van meerdere geweigerde boekingsverzoeken, wat een aanzienlijke invloed heeft gehad op jouw algehele beoordeling. Wij geloven in het bevorderen van een positieve en wederzijds voordelige omgeving voor al onze leveranciers en klanten, en daarom raden wij je aan om onmiddellijk actie te ondernemen om jouw beoordeling te verbeteren.",
+      "block_3": "Om jouw beoordeling te verbeteren, raden wij je aan om de volgende strategieën toe te passen:",
+      "block_4": "<b>Synchroniseer je agenda</b>: Houd de kalenders van je ruimte gesynchroniseerd met ons platform om de kans op boekingen buiten je werkschema en dus de kans op annulering van de aanvraag te verkleinen.",
+      "block_5": "<b>Weiger of annuleer zo min mogelijk boekingsverzoeken</b>: Wij begrijpen dat er legitieme redenen kunnen zijn om een boekingsverzoek te weigeren of te annuleren. Wij moedigen je echter aan om elk verzoek zorgvuldig te evalueren en alternatieve oplossingen te overwegen wanneer mogelijk. Het verminderen van het aantal geweigerde of geannuleerde boekingen heeft een positieve invloed op jouw beoordeling.",
+      "block_6": "<b>Accepteer en keur nieuwe boekingsverzoeken goed</b>: Het tonen van bereidheid om klantverzoeken te accommoderen is essentieel om jouw beoordeling te verbeteren. Probeer nieuwe boekingsverzoeken zo snel mogelijk te accepteren en goed te keuren. Deze responsiviteit zal de algehele klantbeleving verbeteren en bijdragen aan een betere beoordeling.",
+      "block_7": "<b>Organiseer en voer succesvolle bijeenkomsten / evenementen uit</b>: Het effectief organiseren en uitvoeren van bijeenkomsten / evenementen is cruciaal voor zowel klanttevredenheid als jouw beoordeling. Let op de details, biedt uitstekende service tijdens de evenementen en zorg ervoor dat alles soepel verloopt. Een succesvol evenement kan jouw organisatiereputatie en beoordeling aanzienlijk verbeteren.",
+      "block_8": "Houd er rekening mee dat de volgende acties hebben bijgedragen aan de daling van jouw beoordeling:",
+      "block_9": "<b>Annulering van boekingen op elk moment vóór aanvang van het evenement</b>: Elke annulering van een boeking heeft een negatieve invloed op jouw beoordeling. Wij begrijpen dat er onvoorziene omstandigheden kunnen zijn, maar probeer annulering van boekingen te vermijden, tenzij absoluut noodzakelijk.",
+      "block_10": "<b>Geweigerde boekingsverzoeken</b>: Elke geweigerde boekingsaanvraag leidt tot een verlaging van jouw beoordeling. Overweeg alternatieve opties of communiceer met klanten om gezamenlijk aanvaardbare oplossingen te vinden wanneer dit mogelijk is.",
+      "block_11": "<b>Negeren van boekingsverzoeken</b>: Het negeren van boekingsverzoeken heeft een nadelig effect op jouw beoordeling. Wij moedigen je sterk aan om tijdig te reageren op alle boekingsverzoeken, zelfs als je ze niet kunt accepteren. Duidelijke en tijdige communicatie kan bijdragen aan het behoud van een positieve ervaring voor de huurder.",
+      "block_12": "Wij geloven dat je door de aanbevolen strategieën toe te passen en de negatieve acties die hierboven zijn beschreven te vermijden, jouw beoordeling kunt verbeteren. Houd er rekening mee dat het niet verbeteren van je beoordeling kan leiden tot een verbod op al jouw locaties in ons systeem.",
+      "block_13": "Indien je vragen, opmerkingen of verdere assistentie nodig hebt, aarzel dan niet om contact op te nemen met ons ondersteuningsteam. Wij staan klaar om je te helpen bij het navigeren door deze situatie en te streven naar een positief resultaat.",
+      "title": "Dringend: Belangrijke Mededeling over de Beoordeling van je Organisatie - Actie Vereist!"
+    },
+    "payment_invoice": {
+      "addressee": "Beste {name},",
+      "booking_ref_text": "Boeking ref:",
+      "configuration_text": "opstelling",
+      "coupon_text": "Je kortingscode:",
+      "discount_text": "Korting",
+      "from_text": "Namens: ",
+      "invoice_date_text": "Factuurdatum:",
+      "invoice_number_text": "Factuurnummer:",
+      "item_text": "Artikel",
+      "kvk_text": "kvk nummer",
+      "location_text": "Locatie",
+      "price_excl_vat_text": "Prijs excl. btw",
+      "qty_text": "aant.",
+      "seats_text": "gast(en)",
+      "service_fee_text": "Service Fee",
+      "space_text": "Ruimte",
+      "subtotal_text": "Subtotaal",
+      "time_text": "Tijd",
+      "title": "Factuur",
+      "total_paid_text": "Totaal voldaan",
+      "total_text": "Totaal",
+      "to_text": "Aan",
+      "vat_text": "Btw"
+    },
+    "payout_credit_note": {
+      "addressee": "Beste {name},",
+      "booking_ref_text": "Boekingref:",
+      "booking_settlement_number_text": "Boeking uitbetaal no. ",
+      "funds_transferred_text": "Naar je overgeboekt",
+      "from_text": "Namens:",
+      "item_text": "Artikel",
+      "price_excl_vat_text": "Prijs excl. btw",
+      "settlement_date_text": "Uitbetaaldatum",
+      "subtotal_text": "Subtotaal",
+      "title": "De nota van je afrekening ",
+      "totext": "Aan:",
+      "total_text": "Totaal",
+      "vat_text": "BTW"
+    },
+    "payout_details_submitted": {
+      "addressee": "Beste {name},",
+      "button_text": "Ga naar je account",
+      "text": "Uw uitbetaling voor de geboekte ruimte <b>{space_name}</b> is gereed, maar we zijn een probleem tegengekomen met het opgegeven IBAN voor uw organisatie <b>{organisation_name}</b>. Wij verzoeken u het juiste IBAN-nummer zo spoedig mogelijk bij te werken of op te geven om een probleemloze en tijdige uitbetaling te garanderen. Ga naar uw accountgegevens door op de onderstaande knop te klikken. Hartelijk dank voor uw snelle aandacht.",
+      "title": "Dringend: Update vereist voor uitbetalingsproces"
+    },
+    "post_payment_confirmation_for_host": {
+      "booking_ref_text": "Boekingref:",
+      "configuration_text": "opstelling",
+      "contact_text": "Contact",
+      "date_text": "Datum",
+      "discount_text": "Korting",
+      "item_text": "Artikel",
+      "kvk_text": "kvk nummer",
+      "location_text": "Locatie",
+      "price_excl_vat_text": "Prijs excl. btw",
+      "qty_text": "aant.",
+      "seats_text": "gast(en)",
+      "service_fee_text": "Service Fee",
+      "subtotal_text": "Subtotaal",
+      "title": "Je boeking is bevestigd",
+      "total_paid_text": "Totaal voldaan",
+      "total_text": "Totaal",
+      "vat_text": "Btw"
+    },
+    "post_payment_overdue": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Betaal nu",
+      "text": "Je betalingstermijn voor de doorgegeven boeking bij {venue_name} is verstreken. Om het blokkeren van het account te voorkomen, dient u een betaling uit te voeren via onderstaande knop.",
+      "title": "Betalingstermijn verstreken"
+    },
+    "post_payment_overdue_coming": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Betaal nu",
+      "text": "Je betalingstermijn voor de doorgegeven boeking bij {venue_name} gaat vervallen op <b>{payment_deadline}</b>. Om het blokkeren van het account te voorkomen, dient u een betaling uit te voeren via onderstaande knop.",
+      "title": "Betalingstermijn loopt af"
+    },
+    "post_payment_request_approved": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Fijn, je boeking aanvraag voor {space_name} in {venue_name} op <b>{booking_date} ({booking_start}-{booking_end})</b> is door de host geaccepteerd. We wensen je een inspirerende ontmoeting toe. Hartelijk dank voor je boeking via ASQ Global!",
+      "title": "Boeking aanvraag geaccepteerd"
+    },
+    "proof_of_payment": {
+      "addressee": "Beste {name},",
+      "booking_ref_text": "Boeking ref:",
+      "configuration_text": "opstelling",
+      "coupon_text": "Je kortingscode:",
+      "discount_text": "Korting",
+      "final_invoice_text": "U ontvangt de definitieve factuur binnen <strong>24 uur</strong> na de bijeenkomst.",
+      "from_text": "Namens: ",
+      "invoice_date_text": "Betalingsbewijsdatum:",
+      "invoice_number_text": "Betalingsbewijsnummer:",
+      "item_text": "Artikel",
+      "kvk_text": "kvk nummer",
+      "location_text": "Locatie",
+      "price_excl_vat_text": "Prijs excl. btw",
+      "qty_text": "aant.",
+      "seats_text": "gast(en)",
+      "service_fee_text": "Service Fee",
+      "space_text": "Ruimte",
+      "subtotal_text": "Subtotaal",
+      "time_text": "Tijd",
+      "title": "Betalingsbewijs",
+      "total_paid_text": "Totaal voldaan",
+      "total_text": "Totaal",
+      "to_text": "Aan",
+      "vat_text": "Btw"
+    },
+    "prospect_request_approved_for_guest": {
+      "addressee": "Beste {name},",
+      "button_text": "Klik hier om naar boekingsgevens te gaan",
+      "block_1": "<b>{venue_name}</b> heeft je boekingsaanvraag voor <b>{booking_date}</b> geaccepteerd! Op de pagina van de boekingsgegevens kun je de gegevens van de locatie zien. Zij zullen ook contact met je opnemen wat betreft de details van deze boeking. We wensen je een inspirerende ontmoeting toe en bedanken voor het gebruiken van ASQ Global!",
+      "block_2": "Heb je nog vragen?",
+      "block_3": "Neem gerust contact met ons op. Wij helpen je graag. Stuur een mail naar <b>help@asq.global</b>.",
+      "title": "Boeking aanvraag geaccepteerd"
+    },
+    "prospect_request_approved_for_host": {
+      "addressee": "Beste,",
+      "button_text": "Klik hier om het account te claimen",
+      "block_1": "Gefeliciteerd! Je hebt de boeking succesvol geaccepteerd. Wat leuk dat we deze boeking voor jullie hebben kunnen regelen! We willen jou graag van nog meer boekingen willen voorzien, wil jij dat ook? Claim dan nu jouw account en vul de informatie aan, dan kan je gelijk beginnen met verhuren!",
+      "block_2": "Als je je account gaat claimen zullen wij je vragen om de gegevens van je locatie in te vullen. Zorg ervoor dat je de volgende dingen bij de hand hebt:",
+      "block_3": "- <b>Organisatiegegevens</b>: naam, KvK-nummer, BTW-nummer.",
+      "block_4": "- <b>Accountgegevens</b>: naam contactpersoon, email, telefoonnummer.",
+      "block_5": "- <b>Locatiegegevens</b>: naam locatie, omschrijving, foto's, openingstijden, catering en faciliteiten.",
+      "block_6": "- <b>Ruimte(s)-gegevens</b>: naam ruimte, boekingsinstellingen, foto's, ruimte indeling, prijzen, faciliteiten en kenmerken.",
+      "block_7": "Wat kan ik daarna verwachten?",
+      "block_8": "Als je je account succesvol hebt geclaimd en volledig heb ingevuld kun je zelf beginnen met het verhuren via ASQ Global, activeer je account en je bent zichtbaar op de website. Wij brengen je via ons platform in contact met geschikte huurders voor jouw locatie. Het gebruik van ASQ Global is en blijft kosteloos.",
+      "block_9": "Heb je nog vragen?",
+      "block_10": "Neem gerust contact met ons op. Wij helpen je graag. Stuur een mail naar <b>help@asq.global</b>.",
+      "title": "Booking request approved"
+    },
+    "prospect_request_created_for_customer": {
+      "addressee": "Beste {name},<br/><br/>",
+      "button_text": "Ga naar je boekingsgegevens",
+      "text": "Je boeking verzoek is aan de host verstuurd. Volgens haar/zijn instellingen krijg je binnen <b>{host_approval_th}</b> uur een reactie. Mocht dat onverhoopt niet zo zijn dan verloopt je verzoek. Dank dat je ASQ Global gebruikt en hopelijk snel tot ziens!",
+      "title": "Je boeking verzoek"
+    },
+    "prospect_request_created_for_host": {
+      "addressee": "Beste,",
+      "block_1": "Geweldig nieuws! Je ontvangt deze mail omdat je via ons platform ASQ Global een boekingsaanvraag hebt gekregen bij jouw locatie! Klik op de link hieronder om direct naar de gegevens te gaan. Let op: je hebt slechts 48 uur om deze te accepteren of weigeren. Hierna zal de aanvraag vervallen. Wacht dus niet te lang!",
+      "block_2": "ASQ Global? Wat is dat?",
+      "block_3": "Wij zijn ASQ Global, de ideale matchmaker tussen huurders en verhuurders van bijzondere ruimtes.",
+      "block_4": "- Kosteloos verhuren",
+      "block_5": "- Direct boeken",
+      "block_6": "- Geautomatiseerd platform",
+      "block_7": "- Account in eigen beheer",
+      "block_8": "- Directe betaling, achteraf betalen of beide",
+      "block_9": "Wil je meer weten? <a href=\"https://asq.global/about-us\" target=\"_blank\" style=\"text-decoration: underline; color: #009ef3;\" rel=\"noopener\">Klik hier!</a>",
+      "block_10": "Pas ik bij ASQ Global?",
+      "block_11": "Elke unieke vergaderlocatie past bij ASQ Global. ASQ Global biedt een platform voor veel verschillende maar unieke locaties, zoals bijvoorbeeld een kerk of in het bos. ASQ Global ondersteunt sociaal-maatschappelijke organisaties door hun ruimtes zichtbaar en boekbaar te maken. Oorspronkelijk ontworpen om maatschappelijk vastgoed te verhuren, is ASQ Global nu uitgebreid naar andere partijen. Wil je een kijkje nemen tussen onze locaties? <a href=\"https://asq.global/locations\" target=\"_blank\" style=\"text-decoration: underline; color: #009ef3;\" rel=\"noopener\">Klik hier!</a>",
+      "button_text": "Klik hier om naar boekingsgevens te gaan",
+      "title": "Boekingsaanvraag ontvangen voor {venue_name} - Claim uw profiel en geniet kosteloos van onze diensten"
+    },
+    "prospect_request_unsubscribed_for_host": {
+      "addressee": "Beste,",
+      "block_1": "Je hebt aangegeven dat je geen boekingsaanvragen meer wilt ontvangen van ASQ Global. We zullen je gegevens direct uit ons systeem verwijderen.",
+      "block_2": "Willen jullie in te toekomst toch wel de mogelijkheden bekijken? Dan kun je via onze website gemakkelijk een nieuw account aanmaken! We wensen jullie veel succes in de toekomst.",
+      "block_3": "Heb je nog andere vragen?",
+      "block_4": "Neem gerust contact met ons op. Wij helpen je graag. Stuur een mail naar <b>help@asq.global</b>.",
+      "title": "Sorry dat je weggaat!"
+    },
+    "refund_invoice": {
+      "addressee": "Beste {name},",
+      "booking_ref_text": "Boeking ref.",
+      "coupon_text": "Je kortingscode:",
+      "credit_note_number_text": "Creditnota no.",
+      "due_to_cancellation_text": "Vanwege je annulering ontvang je een terugbetaling met referentie",
+      "from_text": "Namens: ",
+      "item_text": "Artikel",
+      "location_text": "Locatie",
+      "price_excl_vat_text": "Prijs excl. btw",
+      "refund_date_text": "Terugbetaaldatum",
+      "seats_text": "gast(en)",
+      "service_fee_text": "Service fee",
+      "space_text": "Ruimte",
+      "subtotal_text": "Subtotaal",
+      "time_text": "Tijd",
+      "title": "Creditnota",
+      "total_refund_text": "Je terugbetaling",
+      "total_text": "Totaal",
+      "to_text": "Aan",
+      "vat_text": "BTW"
+    },
+    "signup_email_verification": {
+      "addressee": "Beste {name},",
+      "button_text": "Verifieer",
+      "text": "Help ons uw e-mailadres te verifiëren door op de onderstaande knop te klikken. Het is belangrijk om het juiste e-mailadres te hebben, aangezien we dit gebruiken om u in te loggen en u op de hoogte te houden van boekingen en andere communicatie die rechtstreeks verband houdt met uw rol als gastheer of klant.",
+      "title": "ASQ Global e-mail verificatie"
+    },
+    "team_membership_invitation": {
+      "addressee": "Beste {name},",
+      "button_text": "Accept invitation",
+      "text": "You were invited by {vendor_name} as a team member of the {organisation_name} organisation. To accept the invitation please click the button down below.",
+      "title": "ASQ Global team membership invitation"
+    },
+    "unsubscribe": "Afmelden",
+    "welcome_email": {
+      "addressee": "Beste {name},",
+      "block_1": "Welkom bij ASQ Global, het platform met ruimte voor iedere ontmoeting. Of je nou een leuke ruimte zoekt voor een vergadering/bijeenkomst of je een locatie beheert en deze graag zou willen verhuren; Wij zijn enthousiast om je te ontvangen!",
+      "block_2": "Je hebt nu een ASQ Global account. Nadat je bent ingelogd op de door jou gewenste manier, regel je vanaf nu alles simpel zelf. Of je een nieuwe boeking wil maken, deze wil aanpassen of als verhuurder nieuwe foto’s of bijvoorbeeld de prijs wil wijzigen, het kan allemaal. Je hebt geen wachtwoord nodig om in je ASQ Global account in te loggen.",
+      "block_3": "Heb je een vraag? Je kunt altijd terecht bij onze klantenservice via een e-mail naar help@asq.global.",
+      "block_4": "Heb je onze <a href=\"https://asq.global/helpdesk\" target=\"_blank\" style=\"text-decoration: underline;\">Helpdesk</a> al gevonden? Deze kan je vragen ook beantwoorden.",
+      "block_5": "Ontdek ASQ Global",
+      "title": "ASQ Global welkom"
+    }
+  }
+}

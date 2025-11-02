@@ -1,0 +1,19 @@
+{
+  "status_pages": {
+    "coming_soon": {
+      "button_label_primary": "Ga terug",
+      "label_header": "De gevraagde pagina is onder constructie",
+      "label_info": "We werken er hard aan om u binnenkort de beste ervaring te bezorgen"
+    },
+    "not_found": {
+      "button_label_primary": "Terug naar \"Home\"",
+      "label_header": "Pagina kon niet worden gevonden",
+      "label_info": "Dit kan een oude of ongebruikte link zijn"
+    },
+    "server_error": {
+      "button_label_primary": "Ga terug naar \"home\"",
+      "label_header": "Oeps! Er is iets misgegaan",
+      "label_info": "Onbekende server fout"
+    }
+  }
+}

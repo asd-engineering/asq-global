@@ -1,0 +1,18 @@
+enum ChatType {
+    BOOKING
+    SPACE
+    SUPPORT
+    VENUE
+}
+enum ChatMessageType {
+    SPACE_VISIT_REQUESTED
+}
+type Chat {
+    chat_id: Int!
+    chat_type: ChatType!
+    channel_id: String!
+    organisation_id: Int!
+    customer_id: Int!
+    entity_id: Int!
+    is_deleted: Boolean!
+}

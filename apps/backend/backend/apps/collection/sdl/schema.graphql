@@ -1,0 +1,36 @@
+type Collection {
+    collection_id: Int!
+    collection_name: String!
+
+    logo: Image
+    slug: String!
+
+    "Get all collection active venues"
+    venues: [Venue!]!
+
+    has_public_page: Boolean!
+    promo_text: String
+    about_us: String
+    website: String
+
+    "Array of the collection social media"
+    social_media: [CollectionSocialMedia!]!
+}
+
+input CollectionInput {
+    collection_id: Int!
+    "Text for the About Us block"
+    about_us: String
+    "Uploaded collection logo image ID"
+    image_id: Int
+    "Promotional text for the collection page"
+    promo_text: String
+    "Links to the collection social media pages"
+    social_media: [SocialMediaInput!]
+    "Organisation website link"
+    website: String
+    "Whether organisation collection active or not"
+    has_public_page: Boolean!
+    "Collection name"
+    name: String
+}

@@ -1,0 +1,46 @@
+{
+  "inventory_management": {
+    "maximum_inventory_limit": "Available: {x}",
+    "modal": {
+      "apply_button_label": "Apply",
+      "available_button_label": "Disable for future bookings",
+      "disabled_button_label": "Enable for future bookings",
+      "errors": {
+        "space_not_selected": "Please select at least one space"
+      },
+      "make_required_button_label": "Make required for bookings",
+      "make_not_required_button_label": "Make not required for bookings",
+      "no_spaces": "You have not created any spaces at this venue",
+      "order_type": {
+        "arrangement": {
+          "description": "An 'arrangement' is a reasonable or common amount or selection of food or drinks for a single person. Details of the arrangement can be provided in the description field.",
+          "price_label": "per arrangement"
+        },
+        "per_hour": {
+          "description": "When an hourly price/rate is selected your guest is charged the hourly rate x the booking duration.",
+          "price_label": "per hour"
+        },
+        "per_item": {
+          "description": "When a lump sum is charged for the use or consumption of a certain product or service for the duration or during a booking, e.g. a locker or parking space.",
+          "price_label": "per item"
+        },
+        "per_item_or_per_hour": {
+          "description": "When an hourly price/rate is selected your guest is charged the hourly rate x the booking duration. A price per unit/each means a fixed price for use for the duration of the booking."
+        },
+        "per_person": {
+          "description": "When a product or service is portioned or designed for consumption or use by a single guest/person",
+          "price_label": "per person"
+        },
+        "static": {
+          "description": "This is a certain facility that may be used by guest(s) on a free of charge or paid basis.",
+          "price_label": "fixed price"
+        }
+      },
+      "selector_label": "Select spaces",
+      "popover_required_service_description": "Is this service required for all bookings? When enabled customers can request a booking only if the service is added to their booking summary.",
+      "space_level_service": "This is a space level service. Please select for which spaces you want this service to be available for bookings",
+      "title_label": "Manage inventory",
+      "venue_level_service": "This is a venue level service. Once enabled, it will be added to all spaces in this location"
+    }
+  }
+}

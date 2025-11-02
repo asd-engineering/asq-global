@@ -1,0 +1,6 @@
+type BookingHistory {
+    booking_status: BookingStatus!
+    order_status: OrderStatusType!
+    order_state: OrderStateType!
+    ts_created: Int!
+}

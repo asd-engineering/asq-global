@@ -1,0 +1,10 @@
+type PaymentLink {
+    "Payment link to proceed with Mollie payment"
+    payment_link: String!
+}
+input PaymentInput {
+    "Booking ID against which the payment is being made"
+    booking_id: Int!
+    "URL where the user must be redirected after successful external payment process"
+    redirect_url: String
+}

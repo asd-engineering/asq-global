@@ -1,0 +1,734 @@
+{
+  "data": {
+    "mutationViewerApiKey": {
+      "searchVenues": {
+        "hits": [
+          {
+            "startingPrice": 153,
+            "venueId": 98,
+            "venueName": "ADD Business Point Rotterdam",
+            "latitude": 52.3647,
+            "venueUrl": "/uVElTbns/add-business-point-rotterdam",
+            "longitude": 4.89695,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [2, 5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 261,
+                "spaceId": 187,
+                "favorite": false,
+                "spaceName": "ADD Business Point Rotterdam #9803",
+                "spaceUrl": "/uVElTbns/add-business-point-rotterdam/103",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 153,
+                "spaceId": 186,
+                "favorite": false,
+                "spaceName": "ADD Business Point Rotterdam #9802",
+                "spaceUrl": "/uVElTbns/add-business-point-rotterdam/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [2, 5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 451,
+                "spaceId": 185,
+                "favorite": false,
+                "spaceName": "ADD Business Point Rotterdam #9801",
+                "spaceUrl": "/uVElTbns/add-business-point-rotterdam/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 455,
+            "venueId": 25,
+            "venueName": "Dorpskerk Wassenaar",
+            "latitude": 52.3765,
+            "venueUrl": "/IfiWlFh1/dorpskerk-wassenaar",
+            "longitude": 4.89366,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [5, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 455,
+                "spaceId": 50,
+                "favorite": false,
+                "spaceName": "Dorpskerk Wassenaar #2501",
+                "spaceUrl": "/IfiWlFh1/dorpskerk-wassenaar/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 88,
+            "venueId": 107,
+            "venueName": "Golden Tulip Tjaarda Oranjewoud",
+            "latitude": 52.3597,
+            "venueUrl": "/3rp55M6f/golden-tulip-tjaarda-oranjewoud",
+            "longitude": 4.89179,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 274,
+                "spaceId": 214,
+                "favorite": false,
+                "spaceName": "Golden Tulip Tjaarda Oranjewoud #10703",
+                "spaceUrl": "/3rp55M6f/golden-tulip-tjaarda-oranjewoud/103",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [2, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 365,
+                "spaceId": 213,
+                "favorite": false,
+                "spaceName": "Golden Tulip Tjaarda Oranjewoud #10702",
+                "spaceUrl": "/3rp55M6f/golden-tulip-tjaarda-oranjewoud/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 88,
+                "spaceId": 212,
+                "favorite": false,
+                "spaceName": "Golden Tulip Tjaarda Oranjewoud #10701",
+                "spaceUrl": "/3rp55M6f/golden-tulip-tjaarda-oranjewoud/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 189,
+            "venueId": 82,
+            "venueName": "Inntel Hotels Amsterdam Zaandam",
+            "latitude": 52.3567,
+            "venueUrl": "/wNIvQaAP/inntel-hotels-amsterdam-zaandam",
+            "longitude": 4.95187,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [2, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 189,
+                "spaceId": 152,
+                "favorite": false,
+                "spaceName": "Inntel Hotels Amsterdam Zaandam #8201",
+                "spaceUrl": "/wNIvQaAP/inntel-hotels-amsterdam-zaandam/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 314,
+            "venueId": 72,
+            "venueName": "Oud-Katholieke Kerk Culemborg",
+            "latitude": 52.3885,
+            "venueUrl": "/Qlg6YJ6t/oud-katholieke-kerk-culemborg",
+            "longitude": 4.88861,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 315,
+                "spaceId": 137,
+                "favorite": false,
+                "spaceName": "Oud-Katholieke Kerk Culemborg #7202",
+                "spaceUrl": "/Qlg6YJ6t/oud-katholieke-kerk-culemborg/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [3, 1],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 314,
+                "spaceId": 136,
+                "favorite": false,
+                "spaceName": "Oud-Katholieke Kerk Culemborg #7201",
+                "spaceUrl": "/Qlg6YJ6t/oud-katholieke-kerk-culemborg/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 115,
+            "venueId": 44,
+            "venueName": "Hotel De Bilderberg",
+            "latitude": 52.3871,
+            "venueUrl": "/Q1qFIvXb/hotel-de-bilderberg",
+            "longitude": 4.87002,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [4, 2],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 115,
+                "spaceId": 84,
+                "favorite": false,
+                "spaceName": "Hotel De Bilderberg #4403",
+                "spaceUrl": "/Q1qFIvXb/hotel-de-bilderberg/103",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [2, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 233,
+                "spaceId": 83,
+                "favorite": false,
+                "spaceName": "Hotel De Bilderberg #4402",
+                "spaceUrl": "/Q1qFIvXb/hotel-de-bilderberg/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 494,
+                "spaceId": 82,
+                "favorite": false,
+                "spaceName": "Hotel De Bilderberg #4401",
+                "spaceUrl": "/Q1qFIvXb/hotel-de-bilderberg/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 390,
+            "venueId": 10,
+            "venueName": "Skish, indoor ski & squash",
+            "latitude": 52.3927,
+            "venueUrl": "/EYUkTXwM/skish-indoor-ski--squash",
+            "longitude": 4.86893,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [5, 2, 1],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 390,
+                "spaceId": 21,
+                "favorite": false,
+                "spaceName": "Skish, indoor ski & squash #1001",
+                "spaceUrl": "/EYUkTXwM/skish-indoor-ski--squash/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 116,
+            "venueId": 142,
+            "venueName": "Fletcher Hotel-Restaurant Elzenduin",
+            "latitude": 52.3545,
+            "venueUrl": "/iGuulFzq/fletcher-hotel-restaurant-elzenduin",
+            "longitude": 4.84136,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 116,
+                "spaceId": 290,
+                "favorite": false,
+                "spaceName": "Fletcher Hotel-Restaurant Elzenduin #14202",
+                "spaceUrl": "/iGuulFzq/fletcher-hotel-restaurant-elzenduin/102",
+                "__typename": "SpacesListItem"
+              },
+              {
+                "activities": [3, 4],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 249,
+                "spaceId": 289,
+                "favorite": false,
+                "spaceName": "Fletcher Hotel-Restaurant Elzenduin #14201",
+                "spaceUrl": "/iGuulFzq/fletcher-hotel-restaurant-elzenduin/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 223,
+            "venueId": 70,
+            "venueName": "St. Laurentiuskerk Alkmaar",
+            "latitude": 52.3445,
+            "venueUrl": "/gmwlJJZl/st-laurentiuskerk-alkmaar",
+            "longitude": 4.84765,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [4, 1],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg"
+                ],
+                "bookingType": "DIRECT",
+                "halfDayPrice": 223,
+                "spaceId": 133,
+                "favorite": false,
+                "spaceName": "St. Laurentiuskerk Alkmaar #7001",
+                "spaceUrl": "/gmwlJJZl/st-laurentiuskerk-alkmaar/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 235,
+            "venueId": 134,
+            "venueName": "Hampshire Hotel - Emmen",
+            "latitude": 52.3445,
+            "venueUrl": "/qNGouA44/hampshire-hotel--emmen",
+            "longitude": 4.84765,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [3],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/3_GUqkZzESzR.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 235,
+                "spaceId": 278,
+                "favorite": false,
+                "spaceName": "Hampshire Hotel - Emmen #13401",
+                "spaceUrl": "/qNGouA44/hampshire-hotel--emmen/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 242,
+            "venueId": 141,
+            "venueName": "Stichting SacramentskerkBreda",
+            "latitude": 52.3144,
+            "venueUrl": "/Apjbt6iS/stichting-sacramentskerkbreda",
+            "longitude": 4.93777,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [4, 1],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/8_XM_RBN8qT.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/2_NcvaDvBct.png",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 242,
+                "spaceId": 288,
+                "favorite": false,
+                "spaceName": "Stichting SacramentskerkBreda #14101",
+                "spaceUrl": "/Apjbt6iS/stichting-sacramentskerkbreda/101",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          },
+          {
+            "startingPrice": 395,
+            "venueId": 100,
+            "venueName": "Fletcher Hotel De Grote Zwaan",
+            "latitude": 52.3656,
+            "venueUrl": "/A9CySc8v/fletcher-hotel-de-grote-zwaan",
+            "longitude": 4.80525,
+            "images": [
+              "https://ik.imagekit.io/asq/examples/venue/5_zo6f3pod6.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/4_jszKIV5tP9.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/2_oeu5dMy8n.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/1_3STb78KM0.jpg",
+              "https://ik.imagekit.io/asq/examples/venue/3__910II_QG.jpg"
+            ],
+            "spaces": [
+              {
+                "activities": [3, 5],
+                "images": [
+                  "https://ik.imagekit.io/asq/examples/space/7_iG9adrgvj.jfif",
+                  "https://ik.imagekit.io/asq/examples/space/4_9JVMbgO97.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/5_rQdglcwV63.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/1_ZFZEkUNLN.jpg",
+                  "https://ik.imagekit.io/asq/examples/space/6_vUDj8Nsdb.jpg"
+                ],
+                "bookingType": "MANUAL",
+                "halfDayPrice": 461,
+                "spaceId": 195,
+                "favorite": false,
+                "spaceName": "Fletcher Hotel De Grote Zwaan #10003",
+                "spaceUrl": "/A9CySc8v/fletcher-hotel-de-grote-zwaan/103",
+                "__typename": "SpacesListItem"
+              }
+            ],
+            "__typename": "VenueFindResponseHitsListItem"
+          }
+        ],
+        "priceHistogram": {
+          "bins": [
+            { "count": 3, "from": 88, "to": 96, "__typename": "BinsListItem" },
+            {
+              "count": 1,
+              "from": 115,
+              "to": 115,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 116,
+              "to": 116,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 131,
+              "to": 139,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 148,
+              "to": 153,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 178,
+              "to": 178,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 189,
+              "to": 189,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 223,
+              "to": 223,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 233,
+              "to": 235,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 4,
+              "from": 242,
+              "to": 251,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 261,
+              "to": 261,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 274,
+              "to": 278,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 293,
+              "to": 293,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 314,
+              "to": 315,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 355,
+              "to": 365,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 390,
+              "to": 390,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 2,
+              "from": 395,
+              "to": 406,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 434,
+              "to": 434,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 442,
+              "to": 442,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 3,
+              "from": 451,
+              "to": 461,
+              "__typename": "BinsListItem"
+            },
+            {
+              "count": 1,
+              "from": 486,
+              "to": 486,
+              "__typename": "BinsListItem"
+            },
+            { "count": 2, "from": 494, "to": 503, "__typename": "BinsListItem" }
+          ],
+          "maxPrice": 503,
+          "minPrice": 88,
+          "totalSpaces": 37,
+          "__typename": "VenueFindResponsePriceHistogram"
+        },
+        "availableFilters": {
+          "attendeesFrom": 10,
+          "attendeesTo": 34,
+          "categories": [1, 2, 3, 4, 5],
+          "configurations": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+          "facilities": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "features": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          "isDirectBooking": true,
+          "priceFrom": 88,
+          "priceTo": 503,
+          "__typename": "VenueFindResponseAvailableFilters"
+        },
+        "__typename": "VenueFindResponse"
+      },
+      "__typename": "MutationViewerApiKey"
+    }
+  }
+}

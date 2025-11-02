@@ -1,0 +1,115 @@
+@use 'src/shared/scss/base/var';
+@use 'src/shared/scss/base/mixins';
+
+.email-verified,
+.phone-verified,
+.another-browser {
+  width: 338px;
+  text-align: center;
+
+  @media #{var.$small} {
+    width: 100%;
+  }
+
+  img {
+    width: 100%;
+  }
+}
+
+.another-browser--info {
+  margin-top: 10px;
+}
+
+.email-verified,
+.phone-verified {
+  .email,
+  .phone {
+    display: inline-block;
+    color: var.$blue-1;
+    margin-top: 28px;
+    margin-bottom: 24px;
+    @include mixins.font-16px-22lh-Medium;
+  }
+}
+
+.verification-wrapper {
+  padding: 0 56px 30px;
+
+  @media #{var.$small} {
+    padding: 0 24px 30px;
+  }
+}
+
+.verification {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 271px;
+
+  .ui-button {
+    position: relative;
+    @include mixins.font-16px-22lh-Regular;
+
+    &:not(:last-of-type) {
+      margin-bottom: 12px;
+    }
+  }
+
+  @media #{var.$small} {
+    width: 100%;
+  }
+
+  hr {
+    width: 100%;
+  }
+
+  &--phone-or-email {
+    display: inline-block;
+    color: var.$blue-1;
+    margin-top: 28px;
+    margin-bottom: 24px;
+    @include mixins.font-16px-22lh-Medium;
+  }
+
+  &--code-form {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 24px;
+
+    .form-input {
+      width: 167px !important;
+    }
+
+    .ui-button {
+      width: 93px;
+      margin-left: 12px;
+    }
+  }
+
+  &--question {
+    margin-top: 24px;
+    margin-bottom: 20px;
+    @include mixins.font-18px-24lh-Regular;
+  }
+
+  &--title {
+    margin-bottom: 20px;
+    @include mixins.font-18px-24lh-Regular;
+  }
+
+  &--info {
+    margin-top: 16px;
+    text-align: center;
+    color: var.$dark-2;
+    @include mixins.font-16px-22lh-Regular;
+  }
+
+  &--change-form {
+    margin-top: 32px;
+    margin-bottom: 24px;
+
+    .ui-button {
+      margin-top: 12px;
+    }
+  }
+}

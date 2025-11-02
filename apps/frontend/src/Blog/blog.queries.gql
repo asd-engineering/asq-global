@@ -1,0 +1,15 @@
+query getAllBlogArticles($pagination: Pagination!) {
+    get_all_blog_articles(pagination: $pagination) {
+        stories {
+            story
+        }
+        total
+        per_page
+    }
+}
+
+query getBlogArticle($articleSlug: String! $preview: Boolean!) {
+    get_blog_article(article_slug: $articleSlug preview: $preview) {
+        story
+    }
+}

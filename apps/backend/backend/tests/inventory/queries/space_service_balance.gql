@@ -1,0 +1,23 @@
+query SpaceServiceBalance (
+    $space_id: Int!,
+    $booking_start: String!,
+    $booking_end: String!,
+    $pagination: Pagination
+    $booking_edit_mode: BookingEditModeInput
+) {
+    space_service_balance (
+        space_id: $space_id,
+        booking_start: $booking_start,
+        booking_end: $booking_end,
+        pagination: $pagination,
+        booking_edit_mode: $booking_edit_mode
+    ) {
+        venue_service {
+            venue_service_id
+            system_service_id
+            is_mandatory
+            max_inventory
+        }
+        remaining_inventory
+    }
+}

@@ -1,0 +1,15 @@
+type AccountEvent {
+    account_id: Int!
+    event_id: Int!
+    event_name: String!
+    email: Boolean!
+    sms: Boolean!
+    is_vendor: Boolean!
+    is_booker: Boolean!
+    is_enabled: Boolean!
+}
+
+input UpdatedUserNotificationInput {
+    event_id: Int!
+    is_enabled: Boolean!
+}

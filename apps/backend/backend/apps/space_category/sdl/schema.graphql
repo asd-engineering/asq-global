@@ -1,0 +1,13 @@
+type SpaceCategory {
+    space_id: Int!
+    category_id: Int!
+    "If the space has mandatory categories"
+    has_mandatory: Boolean!
+    category_name: String!
+    category_description: String
+    label_id: Int!
+}
+input SpaceCategoryCreateInput {
+    category_id: Int!
+    has_mandatory: Boolean!
+}

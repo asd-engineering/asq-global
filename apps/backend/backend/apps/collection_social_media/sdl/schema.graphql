@@ -1,0 +1,6 @@
+type CollectionSocialMedia {
+    social_media_id: Int!
+    social_media_name: String!
+    label_id: Int!
+    social_media_link: String!
+}

@@ -1,0 +1,234 @@
+{
+  "space": {
+    "activation_button": "Deactiveren | Activeren",
+    "booking_rules": {
+      "button_label_primary": "Doorgaan",
+      "combined_payment": "Beide opties toegestaan",
+      "combined_payment_description": "Gebruiker kan kiezen tussen direct en achteraf betalen",
+      "direct_payment_only": "Direct betalen via ASQ Global",
+      "input_label_available_time": "Deze ruimte kun je boeken zolang de resterende tijd tot aanvang niet korter is dan ",
+      "input_label_booking_types": "Klanten kunnen zo bij je boeken:",
+      "input_label_cancellation_time": "Annuleren met 100% terugbetaling zolang de tijd tot begin van je boeking niet korter is dan",
+      "input_label_host_approval": "Selecteer de hoeveelheid tijd die nodig is om een boekingsaanvraag te accepteren of te weigeren.",
+      "input_label_post_payment_host_approval": "Selecteer de hoeveelheid tijd die nodig is om de boekingsaanvraag te accepteren of te weigeren als de gebruiker achteraf betalen heeft geselecteerd.",
+      "input_placeholder_available_time": "uur",
+      "input_placeholder_cancellation_time": "uur",
+      "input_placeholder_decision_time": "uur om te beslissen",
+      "label_header": "Over deze ruimte",
+      "post_payment_label": "Selecteer hier welke manieren van betaling zijn toegestaan voor deze ruimte (Lees <a class=\"link\" target=\"_blank\" href=\"https://asq.global/helpdesk/verhuurders/kan-ik-huurders-op-rekening-laten-boeken-bij-we-meet\">hier</a> de voorwaarden)",
+      "post_payment_only": "Achteraf betalen door middel van factuur",
+      "post_payment_method_text": "Wilt u dat gebruikers zelf de betalingsmethode kunnen selecteren?",
+      "radio_description_direct_bookings": "Je accepteert boekingen automatisch, wij raden aan dat je je agenda hiervoor synchroniseert",
+      "radio_description_manual_bookings": "Je moet iedere boekings aanvraag accepteren of afwijzen",
+      "radio_label_direct_bookings": "Directe boekingen",
+      "radio_label_manual_bookings": "Uitsluitend boekingen op aanvraag"
+    },
+    "calendar": {
+      "badge_popup": {
+        "booking_status": "Status, {status}",
+        "date": "Datum, {date}",
+        "from": "Vanaf, {time}",
+        "to": "Tot, {time}"
+      },
+      "slot_unavailable": "Niet beschikbaar"
+    },
+    "card": {
+      "afterpay_badge_title": "Betaling achteraf mogelijk",
+      "direct_booking_badge_title": "Direct boeken",
+      "highlighted_location_badge_title": "Toplocatie",
+      "new_space_badge_title": "Nieuw",
+      "toilet_for_disabled_title": "Heeft invalidentoilet"
+    },
+    "configurations": {
+      "button_label_primary": "Doorgaan",
+      "errors": {
+        "size_empty": "Vul aub de vloeroppervlakte in",
+        "size_too_long": "Deze ruimte is te groot"
+      },
+      "input_label_space_configurations": "Deze ruimte is geschikt voor de volgende opstellingen:",
+      "input_label_space_size": "Het oppervlak van deze ruimte is",
+      "input_placeholder_space_size": "Vloeroppervlakte in m2 invoeren ",
+      "label_header": "Over deze ruimte",
+      "title": "Mogelijke indelingen"
+    },
+    "details": {
+      "button_label_primary": "Volgende",
+      "button_label_primary_not_ready": "Vul alle velden in om door te gaan",
+      "details_block_title": "Vergaderlocatie {space_name} in {city_name}",
+      "errors": {
+        "activities_empty": "Selecteer tenminste één activiteit",
+        "attendees_invalid": "Vul aub het maximum aantal gasten voor deze opstelling in.",
+        "configurations_empty": "Selecteer aub minimaal één opstelling",
+        "description_empty": "Omschrijf hier de ruimte",
+        "description_too_long": "Ruimte omschrijving is te lang",
+        "images_empty": "Upload ten minste drie foto's",
+        "name_empty": "Vul de naam van de ruimte in",
+        "name_too_long": "Ruimtenaam heeft teveel karakters"
+      },
+      "input_description_space_name": "Een klant ziet deze naam: {space_name}",
+      "input_label_space_about": "Gebruik een zo duidelijk en gedetailleerd mogelijk tekst die de ruimte omschrijft in detail. Bijvoorbeeld wat zijn de hoogtepunten of zijn speciale kenmerken die de ruimte heeft. Probeer keywords te gebruiken zoals ruime vergaderruimte of vergaderruimte met beamer (max. 1.000 tekens). Bekijk <a class=\"link\" target=\"_blank\" href=\"https://asq.global/helpdesk/verhuurders/hoe-omschrijf-ik-mijn-vergaderlocatie-het-beste\">hier</a> onze gids voor meer informatie over het schrijven van een goede beschrijving.",
+      "input_label_space_activities": "Deze ruimte is geschikt voor de volgende activiteiten",
+      "input_label_space_address": "Extra toegangsinstructies ",
+      "input_label_space_bookings_number": "Beperk het aantal boekingen per dag tot",
+      "input_label_space_name": "Geef deze ruimte een naam (max. 100 tekens)",
+      "input_placeholder_space_about": "bijv. \"Minimalistisch design. Goed voor informele ontmoetingen\"",
+      "input_placeholder_space_address": "bijv. Op de hoek naast Albert Heijn",
+      "input_placeholder_space_name": "bijv. \"grote ruimte\"",
+      "label_header": "Over deze ruimte",
+      "label_photo_selector": "Upload ten minste 3 authentieke foto's van hoge kwaliteit",
+      "label_photo_selector_info": "📷 Maximaal 10 landschapsfoto's. De grootte van je afbeelding is minimaal 641x427 pixels en de bestandsgrootte mag niet groter zijn dan 20Mb. Je moet minstens 3 foto's uploaden.",
+      "post_payment_info": "Achteraf factureren is mogelijk bij deze ruimte",
+      "value_bookings_number_unlimited": "Onbeperkt",
+      "visit_more": "Bezoek meer in {city_name}"
+    },
+    "facilities": {
+      "audio_conferencing": "Audiovergaderingen",
+      "beamer": "Beamer (inclusief  scherm)",
+      "button_label_primary": "Doorgaan",
+      "checkbox_label_mandatory_confirm": "Ja, ik beschik over de benodigde faciliteiten",
+      "default_facilities_limit_management": "Het aantal beschikbare lockers kun je instellen op de host pagina onder het tabje \"Services\"",
+      "drinks": "Drankjes",
+      "errors": {
+        "mandatory_confirm_empty": "Bevestig dat je de gevraagde faciliteiten kunt bieden",
+        "wifi_empty": "Vul aub de wifi code in"
+      },
+      "flatscreen TV": "Flatscreen TV",
+      "flipover": "Flipover",
+      "hybrid_meeting": "Hybride meeting faciliteiten",
+      "input_placeholder_on_demand_facility_append": "+ {percent}% = €{price} getoonde prijs",
+      "input_placeholder_on_demand_facility_description": "Omschrijving toevoegen",
+      "input_placeholder_wifi_name": "Wi-Fi naam",
+      "input_placeholder_wifi_password": "WiFi wachtwoord",
+      "label_activities_reminder": "Bevestig dat je over de juiste faciliteiten voor dit type ontmoeting beschikt: ",
+      "label_header": "Over deze ruimte",
+      "label_info_wifi": "Deel nu alvast de wifi gegevens, want dat is makkelijk voor jou en de gast.  Deze informatie wordt pas gedeeld met de gast na een boeking. ",
+      "label_facilities_header": "Selecteer hieronder de faciliteiten.\nFaciliteiten gemarkeerd als standaard kunnen door klanten worden gebruikt zonder extra kosten en zijn altijd beschikbaar tijdens de vergadering.\nFaciliteiten op aanvraag worden vooraf door klanten aangevraagd en kunnen extra kosten met zich meebrengen.",
+      "light_installation": "Lichtinstallatie",
+      "locker": "Kluisjes",
+      "lunch": "Lunch, p.p. ",
+      "lunch_gluten_free": "Lunch, glutenvrij, p.p.",
+      "lunch_halal": "Lunch, halal, p.p.",
+      "lunch_vegan": "Lunch, veganistisch, p.p.",
+      "lunch_vegetarian": "Lunch, vegetarisch, p.p. ",
+      "music_instruments": "Muziekinstrumenten",
+      "parking": "Parkeren",
+      "printer": "Printer",
+      "scanner": "Scanner",
+      "self_service_beverages": "Zelfbediening koffie, thee, water",
+      "smart_board": "Smart board",
+      "snacks": "Hapjes",
+      "sound_system_excl_mic": "Geluidsinstallatie, excl. microfoon ",
+      "sound_system_incl_mic": "Geluidsinstallatie, incl. microfoon",
+      "stage_parts": "Podium opbouwdelen",
+      "white_board": "Whiteboard"
+    },
+    "features": {
+      "checkbox_label_airconditioning": "Airconditioning",
+      "checkbox_label_cabled_internet": "Bekabeld internet",
+      "checkbox_label_garden_terrace_courtyard": "Tuin, terras of binnentuin",
+      "checkbox_label_privacy": "Privacy",
+      "checkbox_label_toilet_for_disabled": "Invalidentoilet",
+      "checkbox_label_waterside": "Aan het water",
+      "label_header": "Over deze ruimte",
+      "page_description": "Kenmerken van de locatie waar de ruimte is"
+    },
+    "footer": {
+      "close_label": "De instellingen voor je ruimte zijn aangepast",
+      "revert_changes": "Wijziging ongedaan maken",
+      "save_changes": "Bewaar wijzigingen",
+      "save_label": "Ruimte instellingen zijn bijgewerkt"
+    },
+    "low_rating_modal": {
+      "button_text": "Ik begrijp het",
+      "content": "De betrouwbaarheidsbeoordeling van deze ruimte is laag, wat meestal betekent dat de host mogelijk niet reageert op aanvragen of ze afwijst. Houd hier rekening mee.",
+      "title": "Let op"
+    },
+    "pricing": {
+      "button_label_primary": "Ga door",
+      "button_label_primary_not_ready": "Vul alle velden in om door te gaan",
+      "button_label_reset": "Prijs opnieuw instellen",
+      "errors": {
+        "custom_price_empty": "Vul een prijs in",
+        "day_price_empty": "Vul hier aub je prijs voor een dag in",
+        "day_price_validation": "Het tarief voor een hele dag kan niet lager zijn dan dat voor een dagdeel",
+        "discount_description_empty": "Voor welke ontmoetingen geef je korting?",
+        "discount_percentage_empty": "Een kortingspercentage is hoger dan 0",
+        "full_day_price_empty": "Vul hier aub je prijs voor een dag + avond in",
+        "full_day_price_validation": "Het tarief voor dag + avond kan niet lager zijn dan het tarief voor de dag",
+        "half_day_price_empty": "Vul hier aub je prijs voor een halve dag in",
+        "service_brake_max_limit": "Schoonmaak pauze 0, 30 minuten of een veelvoud daarvan: 0, 30, 60, 90, 120",
+        "short_day_price_validation": "Het tarief voor prijs kan niet hoger zijn dan dat voor een dagdeel"
+      },
+      "input_append_discount": "Pas toe op ruimte en betaalde zaalindeling",
+      "input_label_cleaning_interval": "Na iedere boeking reserveer is zoveel tijd voor schoonmaak",
+      "input_label_day_evening_price": "Dag- + avondtarief (12 uur) is",
+      "input_label_day_price": "Het dagtarief (8uur) is",
+      "input_label_half_day_price": "Tarief halve dag (4 uur) is",
+      "input_label_shorter_bookings": "Je minimumprijs voor korte(re) boekingen is",
+      "input_placeholder_cleaning_interval": "min",
+      "input_placeholder_day_evening_price": "+ {percent}% = €{price} getoonde prijs",
+      "input_placeholder_day_price": "+ {percent}% = €{price} getoonde prijs",
+      "input_placeholder_discount_description": "Omschrijving",
+      "input_placeholder_half_day_price": "+ {percent}% = €{price} getoonde prijs",
+      "input_prepend_unit_discount": "% korting",
+      "input_price_popover_info": "We raden aan om het dagtarief lager in te stellen dan halve dag * 2. Anders heeft het voor gebruikers geen voordelen om 8 uur te boeken. Ze kunnen 2 boekingen maken van elk 4 uur en dat is goedkoper",
+      "label_chart": "Jouw prijsopbouw",
+      "label_header": "Over deze ruimte",
+      "label_info": "⚠️ Ook als je nu een beperkt aantal uren beschikbaar hebt voor boekingen graag de prijzen voor hele dag en dag + avond invullen. Deze prijzen worden toegepast als je meer uren voor verhuur beschikbaar maakt in je dashboard  ",
+      "label_info_cleaning_interval": "Deze periode kan niet geboekt worden",
+      "label_info_discount": "⚠️ Let op, klanten die korting aanvragen kunnen dit alleen via een boeking op aanvraag. De korting geldt alleen voor de ruimte en evt. betaalde ruimte indelingen, niet voor bijv. catering",
+      "price_validation_button": "Ga door",
+      "price_validation_description": "Let op👆, je prijs voor een dag is meer dan twee maal de prijs voor een halve dag. Klopt dit? Je kunt dit later altijd nog aanpassen",
+      "price_validation_title": "Pas op. Prijsopgave afwijking.",
+      "radio_label_custom_price": "Bepaal je prijs",
+      "radio_label_discount": "Ik geef een korting aan deze groepen, organisaties of activiteiten: ",
+      "radio_label_half_day_rate": "Tarief halve dag €{price}",
+      "radio_label_no": "Nee",
+      "radio_label_yes": "Ja",
+      "radio_placeholder_half_day_rate": "+ {percent}% = €{price} getoonde prijs"
+    },
+    "side_actions": {
+      "button_description_activate": "Deze ruimte wordt gepubliceerd",
+      "button_description_deactivate": "De ruimten zijn tijdelijk niet zichtbaar",
+      "button_description_remove": "De ruimte wordt permanent verwijderd",
+      "button_label_activate": "Activeer",
+      "button_label_deactivate": "Uitschakelen",
+      "button_label_preview": "Voorvertoning",
+      "button_label_remove": "Verwijderen ",
+      "button_label_share": "Deel openbare link",
+      "listing": "Advertentie",
+      "other_actions": "Andere acties",
+      "share_booking_button_text": "Deel boeking"
+    },
+    "side_menu": {
+      "label_booking_rules_link": "Boeking instellingen",
+      "label_configurations_link": "Ruimte indeling",
+      "label_details_link": "Ruimtegegevens ",
+      "label_facilities_link": "Faciliteiten en dienstverlening",
+      "label_features_link": "Kenmerken",
+      "label_info": "Let op👆, je kunt de instellingen voor je ruimten later aanpassen",
+      "label_pricing_link": "Prijzen"
+    },
+    "space_page": {
+      "not_active": "Sorry, deze ruimte is niet actief",
+      "title_space": "Op zoek naar een geweldige vergaderruimte? Wat dacht je van de vergaderruimte {space_name} bij ",
+      "title_city": " voor je volgende vergadering in {city_name}"
+    },
+    "status": {
+      "approved": "Goedgekeurd"
+    },
+    "success_page": {
+      "button_label": "Je rekeningnummer  toevoegen",
+      "label_add_details": "kunt het ook later doen",
+      "label_details_text": "Voor uitbetaling vul je hier je betaalgegevens in",
+      "label_do_later": "Goed om het nu alvast te doen maar het kan",
+      "label_header": "Je bent klaar 🎉",
+      "label_header_2": "Je ruimte is aangemaakt",
+      "label_sub_header": "Hartelijk dank, we gaan je aanmelding zo snel mogelijk bekijken!",
+      "link_label": "ook later."
+    },
+    "visit_request": {
+      "button_label": "Bezoek aanvragen"
+    }
+  }
+}

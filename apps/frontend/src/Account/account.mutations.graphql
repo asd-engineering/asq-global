@@ -1,0 +1,32 @@
+mutation inviteMembers($emails: [String]) {
+  send_teammate_invitations(emails: $emails) {
+      account_id
+      email
+      first_name
+      last_name
+    }
+  }
+
+
+mutation removeTeamMember($email: String!) {
+  delete_team_member(email: $email) {
+     account_id
+      email
+      first_name
+      last_name
+  }
+}
+
+mutation updateOrganisation($input: OrganisationPublicInput!, $token: String!) {
+  mutationViewerApiKey(apiKey: $token) {
+    patchApiOrganisationPublic(organisationPublicInput: $input) {
+      organisationId
+    }
+  }
+}
+
+mutation updateUserNotificationsPreferences($input: [UpdatedUserNotificationInput!]!) {
+    update_user_notification_preferences(input: $input) {
+      event_id
+    }
+}

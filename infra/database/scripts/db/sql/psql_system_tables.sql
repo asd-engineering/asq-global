@@ -1,0 +1,32 @@
+truncate table category cascade;
+select setval('category_category_id_seq', 1, false);
+truncate table category_label cascade;
+truncate table "configuration" cascade;
+truncate table configuration_label cascade;
+truncate table feature cascade;
+truncate table feature_label cascade;
+select setval('feature_feature_id_seq', 1, false);
+truncate table "role" cascade;
+truncate table label cascade;
+truncate table system_service cascade;
+truncate table system_service_label cascade;
+select setval('system_service_system_service_id_seq', 1, false);
+truncate table "event" cascade;
+select setval('event_event_id_seq', 1, false);
+truncate table social_media cascade;
+select setval('social_media_social_media_id_seq', 1, false);
+
+-- Populate db/data
+\copy "role"(role_id,role_name,role_type) FROM 'db/data/role.csv' DELIMITER ',' CSV HEADER;
+\copy label(label_id, label_name, domain, scheme, host) FROM 'db/data/label.csv' DELIMITER ',' CSV HEADER;
+\copy feature(feature_name, feature_type) FROM 'db/data/feature.csv' DELIMITER ',' CSV HEADER;
+\copy feature_label(feature_id, label_id) FROM 'db/data/feature_label.csv' DELIMITER ',' CSV HEADER;
+\copy category(category_name) FROM 'db/data/category.csv' DELIMITER ',' CSV HEADER;
+\copy category_label(category_id, label_id) FROM 'db/data/category_label.csv' DELIMITER ',' CSV HEADER;
+\copy "configuration"(configuration_id, configuration_type) FROM 'db/data/configuration.csv' DELIMITER ',' CSV HEADER;
+\copy configuration_label(configuration_id, label_id) FROM 'db/data/configuration_label.csv' DELIMITER ',' CSV HEADER;
+\copy system_service(system_service_name, system_service_type, allow_on_demand, is_always_on_demand, is_inventory_allowed, expect_quantity, order_type, is_space, is_venue) FROM 'db/data/system_service.csv' DELIMITER ',' CSV HEADER;
+\copy system_service_label(system_service_id, label_id) FROM 'db/data/system_service_label.csv' DELIMITER ',' CSV HEADER;
+\copy "event"(event_name, event_type ,email, sms, internal, is_vendor, is_booker, is_editable, event_scope) FROM 'db/data/event.csv' DELIMITER ',' CSV HEADER;
+\copy social_media(social_media_name) FROM 'db/data/social_media.csv' DELIMITER ',' CSV HEADER ;
+\copy social_media_label(social_media_id,label_id) FROM 'db/data/social_media_label.csv' DELIMITER ',' CSV HEADER ;

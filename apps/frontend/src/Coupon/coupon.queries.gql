@@ -1,0 +1,22 @@
+query getAllVenueCoupons($venueId: Int!) {
+    get_all_venue_coupons(venue_id: $venueId) {
+        space {
+            space_name
+            space_id
+            internal_name
+        }
+        coupon_id
+        coupon_code
+        coupon_description
+        starts_from
+        expires_at
+        discount_percentage
+        usage_limit
+        times_applied
+        times_used
+        is_active
+        is_multi_use
+        ts_created
+    }
+}
+

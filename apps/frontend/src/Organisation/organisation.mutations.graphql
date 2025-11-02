@@ -1,0 +1,11 @@
+mutation updateCollection($input: CollectionInput!) {
+  update_collection(input: $input) {
+    collection_id
+  }
+}
+
+mutation createCollection($input: CollectionInput!) {
+  create_collection(input: $input) {
+    collection_id
+  }
+}

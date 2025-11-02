@@ -1,0 +1,391 @@
+{
+  "booking": {
+    "availability": {
+      "form": {
+        "slot_closing_reason_placeholder": "Typ hier uw reden voor het sluiten van de slots (optioneel)"
+      },
+      "full_day_mode": "Volledige dagmodus",
+      "legend": {
+        "month": {
+          "month-closed": "Dag gesloten",
+          "opened": "Geopende dag",
+          "partially": "Sommige ruimten gesloten",
+          "past": "Verleden",
+          "selected": "Gekozen dag",
+          "today": "Vandaag",
+          "week-closed": "Tijdslot gesloten"
+        },
+        "week": {
+          "opened": "Tijdslot geopend",
+          "past": "Verleden tijd",
+          "selected": "Gekozen tijd",
+          "week-closed": "Tijdslot gesloten"
+        }
+      },
+      "save": {
+        "actions": {
+          "close": "Sluit",
+          "open": "Geopend",
+          "spaces": "{icon} Let op, dit is van toepassing op {spaces} geselecteerde ruimten"
+        },
+        "confirmation": {
+          "actions": {
+            "approve": "Ja, prima",
+            "back": "Ga terug"
+          },
+          "hasBookings": "Je gaat deze datums ({date}) sluiten voor de geselecteerde ruimte(n). Er kunnen geen nieuwe boekingen gemaakt worden. Bestaande boekingen gaan gewoon door, tenzij je deze individueel annuleert! ",
+          "heading": "Weet je het zeker?",
+          "text": "Op de dagen die je geselecteerd hebt zijn je ruimte(n) beschikbaar voor nieuwe boekingen. De voorwaarden die je hebt ingesteld zijn van toepassing. ",
+          "text-close": "Je gaat data sluiten ({date}) voor deze ruimten"
+        },
+        "empty": "Selecteer aub tenminste een ruimte",
+        "notifications": {
+          "closed": "Deze ruimte is nu gesloten | Je hebt {count} ruimten gesloten",
+          "error": "Sorry, er ging iets mis. Probeer je het later nog een keer?",
+          "opened": "Deze ruimte is nu geopend | Je hebt {count} ruimten gesloten"
+        },
+        "no_date": "Selecteer aub een datum venster"
+      },
+      "views": {
+        "month": {
+          "label": "Month"
+        },
+        "weak": {
+          "label": "Weak"
+        },
+        "week": {
+          "label": "Week"
+        }
+      }
+    },
+    "confirmation_modal": {
+      "back_button_text": "NEE, ga terug om de reservering aan te passen",
+      "main_text": "Heb je alle catering en overige diensten besteld die je team nodig heeft voor de ontmoeting?",
+      "proceed_button_text": "JA, boeking aanvragen",
+      "prospect_space_confirmation_text": "Deze ruimte heeft ongeveer 48 uur nodig om op de reserveringsaanvraag te reageren. Ook kunnen de prijzen die u ziet verouderd zijn. Zodra de aanvraag door de verhuurder is geaccepteerd, neemt deze contact met u op om de boeking af te ronden. Toch doorgaan?"
+    },
+    "details": {
+      "cancel": {
+        "actions": {
+          "cancel_booking": "Annuleer deze boeking",
+          "cancel_changes": "Boekingswijzigingen annuleren",
+          "cancel_entire_booking": "Gehele boeking annuleren (inclusief origineel)",
+          "discard_changes": "Wijzigingen weggooien"
+        },
+        "confirmation": {
+          "cancel": "Boeking annuleren",
+          "choose_prospect_cancellation_method": "Selecteer een van de volgende opties om de boeking te weigeren:",
+          "decline_and_keep_receiving": "Afwijzen en verzoeken blijven ontvangen",
+          "decline_and_opt_out": "Afwijzen en afzien van toekomstige verzoeken",
+          "description_no_refund": "Je krijgt geen geld terug als je deze boeking annuleert",
+          "description_refunded": "Je krijgt {price} terug. ",
+          "terms": {
+            "actions": "Gebruiksvoorwaarden",
+            "description": "Door op \"annuleer\" te klikken ga je akkoord met"
+          }
+        },
+        "discard_changes": {
+          "title": "Je boekingswijzigingen worden verwijderd",
+          "description": "De oorspronkelijke boeking blijft actief"
+        },
+        "reason": {
+          "description": "We vertellen de klant waarom je de boeking geannuleerd hebt",
+          "field": {
+            "decline_placeholder": "Waarom wil je annuleren?",
+            "placeholder": "Waarom wil je annuleren?"
+          },
+          "label": "Reden voor annulering reservering",
+          "title": "Waarom wil je annuleren?"
+        },
+        "redirect_to_chat": {
+          "actions": {
+            "cancel": "Annuleren",
+            "proceed": "Ga verder"
+          },
+          "description": "Het spijt ons, maar ons beleid staat niet toe om betaalde boekingen direct te annuleren zonder bevestiging van de administratie. We zijn er echter om je verder te helpen. Klik op de knop hieronder en ga naar de supportchat om de annulering aan te vragen.",
+          "title": "Annulering van de betaalde boeking is niet toegestaan"
+        },
+        "refund": {
+          "cancel": "Boeking annuleren",
+          "description_no_refund": "Bij annuleren van deze boeking  krijg je geen geld terug",
+          "description_refunded": "Je krijgt  {price} terugbetaald. De kosten van het betalingsverkeer niet",
+          "terms": {
+            "actions": "Leverings- en gebruiksvoorwaarden",
+            "description": "Door \"annuleren\" te kiezen ga je akkoord met de"
+          },
+          "title": "Weet je het zeker?"
+        }
+      },
+      "edit": {
+        "edit_booking": "Boeking bewerken",
+        "edit_in_progress": "Bewerken in Uitvoering"
+      },
+      "expired": {
+        "direct": {
+          "actions": {
+            "resend_request": "Opnieuw boeken"
+          },
+          "header": {
+            "description": "Deze reservering is verlopen. Klik om het oorspronkelijke timeslot opnieuw te reserveren",
+            "title": "Opnieuw boeken"
+          }
+        },
+        "not_available": "Sorry, maar dit tijdslot is niet langer beschikbaar. Ga naar de ruimtepagina en selecteer een andere datum of tijd",
+        "request": {
+          "actions": {
+            "resend_request": "Boeking aanvraag opnieuw versturen"
+          },
+          "header": {
+            "description": "Deze boeking aanvraag is verlopen. Verstuur deze aanvraag opnieuw",
+            "title": "Verstuur aanvraag opnieuw"
+          }
+        }
+      },
+      "host": {
+        "contact": "Contact",
+        "title": "Je host is {user} | Geboekt door {user}"
+      },
+      "labels": {
+        "id": "ID",
+        "is_afterpay_requested": "Op rekening",
+        "status": {
+          "direct": "Direct",
+          "request": "Op aanvraag"
+        }
+      },
+      "pay": {
+        "button": "Betaal",
+        "description": "Betaal zelf of laat iemand anders dat doen",
+        "error": "Er ging iets mis met je betaling; probeer het aub nog een keer..",
+        "expired": {
+          "description": "Deze boeking op aanvraag is verlopen maar de tijd is nog beschikbaar. Nogmaals aanvragen?",
+          "title": "Betaal deze boeking"
+        },
+        "need_time": "Ik heb meer tijd nodig",
+        "share_to_pay": {
+          "button": "Deel betaallink",
+          "error": "Waarschijnlijk heb je de betaallink niet goed gekopieerd en geplakt. Probeer het opnieuw of meld via finance@asq.global ",
+          "success": "Kopiëren van de betaallink succesvol"
+        },
+        "title": "Boeking betalen"
+      },
+      "timeline": {
+        "actions": {
+          "booking_request_guest_view": "{time} over om te boeken",
+          "booking_request_vendor_view": "{time} over om te beslissen",
+          "decision_customer": "{time} over om te boeken",
+          "decision_host": "{time} over om te boeken",
+          "pay": "{time} over om te betalen",
+          "reserved": "Deze tijd houden we {time} voor je vast"
+        },
+        "booking_request_guest_view": "Je host heeft {time} de tijd om op je verzoek te reageren",
+        "booking_request_vendor_view": "Je hebt {time} de tijd om op het verzoek te reageren",
+        "cancel": "Je kunt deze boeking annuleren",
+        "customer_cancel_without_refund": "Je kunt deze boeking annuleren",
+        "customer_cancel_with_refund": "Je hebt nog {time} de tijd om te annuleren met een volledige terugbetaling ",
+        "decision_customer": "Je hebt nog {time} om te beslissen | De klant heeft nog {time} om te beslissen",
+        "decision_host": "Je host heeft nog {time} om op je aanvraag te reageren",
+        "dispute": "Je hebt {time} de tijd om een klacht in te dienen | Klant heeft {time} de tijd om een klacht in te dienen ",
+        "edit_booking": "Je hebt nog {time} om wijzigingen te maken aan je booking",
+        "make_changes": "Je hebt nog {time} over om te wijzigen",
+        "overdue_payment": "Je had de betaling {time} geleden moeten doen. Betaal de service fee om te voorkomen dat uw account geblokkeerd wordt",
+        "passed": "Deze boeking is voltooid. Bedankt voor het gebruik van ASQ Global!",
+        "pay": "Je hebt nog {time} om te betalen",
+        "post_payment_for_booker": "Je boeking is bevestigd. Je zal na de bijeenkomst een factuur ontvangen van de verhuurder",
+        "post_payment_for_vendor": "Deze boeking is bevestigd. Vanaf nu is ASQ Global niet meer aansprakelijk voor mogelijke wanbetalingen van de gast/klant/huurder",
+        "reserved": "Deze tijd houden we {time} voor je vast",
+        "review": "Je hebt {time} de tijd voor een review | Klant heeft {time} de tijd voor een review",
+        "timeline_header": "Boekingstijdlijn ",
+        "vendor_cancel": "Je kunt deze boeking annuleren",
+        "vendor_cancel_with_refund": "Je kunt deze boeking annuleren. Je gast krijgt het betaalde bedrag terug",
+        "vendor_cancel_with_afterpay_refund": "Je kunt deze boeking annuleren. Je krijgt het betaalde bedrag terug",
+        "vendor_post_payment_invoicing": "Je wordt door ASQ Global B.V. gefactureerd nadat de boeking heeft plaatsgevonden"
+      }
+    },
+    "direct": {
+      "request": {
+        "summary": {
+          "actions": {
+            "booking_details": "Ga verder naar boekingsgegevens",
+            "continue": "Ga verder naar betalen",
+            "request_time": "Ik heb meer tijd nodig",
+            "share": "Deel betaal-link"
+          },
+          "description": "We sturen je door naar de website van onze partner {link}",
+          "mollie": "Mollie",
+          "paid": "De betaling voor deze boeking is gelukt. Je kunt naar de boekingspagina gaan om de gegevens te bekijken",
+          "share-btn": "Kopieer link",
+          "share-text": "Plak deze betaallink in bijv. een e-mail en stuur deze naar een collega die je boeking kan afrekenen met een (bedrijfs-) betaal/credit card. Mollie is de betaalprovider van ASQ Global.",
+          "submit_free": "Klik op doorgaan om uw reservering in te dienen",
+          "submit_free_button": "Boeking indienen",
+          "title": "Tijd om deze boeking te betalen: {time}",
+          "unlimited_time": "onbeperkt de tijd"
+        }
+      }
+    },
+    "editable": {
+      "buttons": {
+        "original": "Originele",
+        "updates": "Updates"
+      },
+      "request": {
+        "summary": {
+          "description": "Je host moet de wijzigingen binnen {time} goedkeuren. Zo niet, dan worden ze automatisch verwijderd.",
+          "title": "Uw wijzigingsverzoek is verzonden naar de host"
+        }
+      }
+    },
+    "header": {
+      "details": "Boekingsdetails",
+      "direct": "Betaling",
+      "meeting": "Ontmoeting",
+      "select": "Selecteer ruimte"
+    },
+    "history": {
+      "no_history": "De boekingsgeschiedenis is niet beschikbaar",
+      "status": {
+        "awaits_confirmation": "Reservering aangemaakt en wacht op bevestiging van host sinds {time} | Reservering aangemaakt en wacht op je bevestiging sinds {time}",
+        "awaits_payout": "Wacht op uitbetaling aan de verhuurder sinds {time}",
+        "awaits_vendor_payment": "Boeking is voltooid op {time} | Boeking wacht op je betaling sinds {time}",
+        "cancelled_by_host": "Boeking is geannuleerd door host op {time} | Boeking is geannuleerd door jou op {time}",
+        "cancelled_by_host_with_full_refund": "Boeking is geannuleerd door host met volledige terugbetaling op {time} | Boeking is geannuleerd door u met volledige terugbetaling op {time}",
+        "cancelled_by_guest": "Reservering is geannuleerd door u op {time} | Reservering is geannuleerd door gast op {time}",
+        "cancelled_by_guest_with_full_refund": "Boeking is geannuleerd door u met volledige terugbetaling op {time} | Boeking is geannuleerd door gast met volledige terugbetaling op {time}",
+        "cancelled_by_guest_without_refund": "Boeking is geannuleerd door u zonder terugbetaling op {time} | Boeking is geannuleerd door gast zonder terugbetaling op {time}",
+        "declined_by_host": "Boekingsaanvraag is afgewezen door host op {time} | Boekingsaanvraag is door u afgewezen op {time}",
+        "expired": "Reservering verlopen op {time}",
+        "paid": "Reservering is succesvol betaald op {time}",
+        "paid_by_vendor": "Servicekosten zijn succesvol betaald op {time}",
+        "passed_and_waits_for_payout": "Boeking is voltooid op {time}",
+        "payment_failed": "Betaling mislukt op {time}",
+        "payment_failed_vendors": "Betaling mislukt op {time}",
+        "payment_pending": "Reservering aangemaakt en wacht op je betaling sinds {time} | Reservering aangemaakt en wacht op betaling van gast sinds {time}",
+        "payout_completed": "Uitbetaling voltooid op {time}",
+        "post_payment_confirmed": "Reservering met op rekening betalen bevestigd door de host op {time} | Reservering met op rekening betalen bevestigd door je op {time}"
+      },
+      "title": "Je boekingsgeschiedenis"
+    },
+    "manual": {
+      "request": {
+        "form": {
+          "actions": {
+            "submit": {
+              "invalid": "Vul de verplichte velden in",
+              "valid": "Ga door"
+            }
+          },
+          "heading": "Vertel wat voor ontmoeting je gaat hebben",
+          "meeting": {
+            "description": {
+              "discount_label": "Vertel de host waarom je voor de korting in aanmerking komt",
+              "discount_placeholder": "bijv. de kerk",
+              "label": "Wat voor meeting organiseer je? ",
+              "placeholder": "bijv. een zakelijke vergadering"
+            },
+            "name": {
+              "label": "Type/naam ontmoeting",
+              "placeholder": "bijv. \"brainstorm sessie\""
+            },
+            "title": "Omschrijf je ontmoeting"
+          },
+          "payment_options": {
+            "direct_payment": "Directe betaling (iDeal)",
+            "label": "Betalingsoptie kiezen",
+            "post_payment": "Op rekening"
+          },
+          "user": {
+            "organization": {
+              "address": {
+                "label": "Factuuradres (max. 100 tekens, optioneel) ",
+                "placeholder": "Bijv. Nieuwe Herengracht 18, 1018 DP Amsterdam, Nederland"
+              },
+              "kvk": {
+                "description": "Opmerkingen (max. 1000 tekens, optioneel)",
+                "label": "KvK nummer (8 cijfers, optioneel)",
+                "placeholder": "Bijv. 12345678"
+              },
+              "label": "Organisatie details",
+              "name": {
+                "label": "Naam organisatie (max. 50 tekens, optioneel)"
+              },
+              "popover_text": "Je kunt meer details over je bedrijf opgeven voor de betalingsfactuur. Als je dit blok overslaat, gebruiken we je accountnaam als referentie",
+              "title": "Factuurgegevens"
+            },
+            "terms": {
+              "label": "Ik heb de voorwaarden gelezen en ga ermee akkoord",
+              "link": "Gebruiksvoorwaarden",
+              "location_rules": " locatieregels"
+            },
+            "title": "Je gegevens"
+          }
+        },
+        "summary": {
+          "actions": {
+            "accept_button": "Accepteer",
+            "claim_button": "Claim",
+            "decision_block_header": "Neem aub een beslissing",
+            "decision_block_otherwise": "Anders wordt het verzoek automatisch afgewezen.",
+            "decline_button": "Afwijzen",
+            "details": "Bekijk boeking gegevens",
+            "not_yet_ready_button": "Ik ben nog niet klaar, afwijzen"
+          },
+          "description": "Je host reageert binnen {time}.  Anders vervalt je aanvraag",
+          "title": "Je aanvraag is verstuurd aan de host",
+          "update": "Wil je je boeking wijzigen? Leer <a class=\"link\" target=\"_blank\" href=\"https://asq.global/helpdesk/huurders/het-wijzigen-van-een-boeking-huurder\">hoe</a>"
+        }
+      }
+    },
+    "payment_screen": {
+      "booker_details": "Informatie over de booker",
+      "booking_details": "Reserveringsgegevens",
+      "payer_details": {
+        "email_address_label": "E-mailadres",
+        "full_name_label": "Volledige naam",
+        "full_name_placeholder": "bijv. John Doe",
+        "organisation_address_label": "Factuuradres",
+        "organisation_address_placeholder": "Prinsengracht 488, 1017 KH Amsterdam, Nederlands",
+        "organisation_name_label": "Naam organisatie",
+        "payer_information": "Informatie over de betaler",
+        "phone_number_label": "Telefoonnummer"
+      },
+      "title_fail": "Er ging iets mis, probeer het alsjeblieft nog een keer",
+      "title_success": "Dank, je collega heeft de boekingsbevestiging ontvangen. \nDe factuur is verzonden aan {payer_email}.\nJe kunt met het e-mailadres dat je opgegeven hebt zelf inloggen op asq.global om deze boeking te managen. \nHeb je nog financiële vragen?  "
+    },
+    "post_payment": {
+      "comment": "Opmerkingen"
+    },
+    "reservation_extended": "Reserveringstijd is met succes verlengd",
+    "status": {
+      "cancelled": {
+        "description": "Uw reservering is geannuleerd. Gebruik de zoekfunctie om een andere geweldige ruimte voor uw vergadering te vinden op ASQ Global.",
+        "title": "Boeking aanvraag geannuleerd"
+      },
+      "declined": {
+        "description": "Uw reservering is geweigerd. Gebruik de zoekfunctie om een andere geweldige ruimte voor uw vergadering te vinden op ASQ Global.",
+        "title": "Reserveringsaanvraag geweigerd"
+      },
+      "expired": {
+        "description": "Aangezien de host niet heeft gereageerd op je boekingsaanvraag, is je aanvraag verlopen. Gebruik de zoekfunctie om een andere geweldige ruimte voor uw vergadering te vinden op ASQ Global.",
+        "title": "Reserveringsaanvraag verlopen"
+      },
+      "passed": {
+        "description": "Hartelijk dank voor je boeking via ASQ Global!",
+        "title": "Deze boeking is voltooid."
+      }
+    },
+    "user_bookings": {
+      "booking_types": {
+        "archived": "Historie",
+        "requests": "Aanvragen",
+        "reservations": "Reserveringen",
+        "upcoming": "Aankomend"
+      },
+      "from_date": "Boekingen van",
+      "invalid_date_format": "Voer een geldige datum in in de notatie DD-MM-JJJJ",
+      "invalid_date_range": "De 'Van'-datum moet eerder zijn dan of gelijk zijn aan de 'Tot'-datum",
+      "tip_text": "Je heebt geen boekingen in de geselecteerde periode",
+      "title": "Boekingen",
+      "to_date": "Boekingen tot"
+    }
+  }
+}

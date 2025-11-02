@@ -1,0 +1,16 @@
+mutation ($space_id: Int! $state_token: String!) {
+    create_space_calendar (
+        space_id: $space_id
+        state_token: $state_token
+    ) {
+        account_id
+        space_id
+        calendar_deleted
+        is_synchronized
+        provider_name
+        profile_id
+        calendar_id
+        calendar_name
+        is_new
+    }
+}

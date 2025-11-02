@@ -1,0 +1,50 @@
+{
+  "helpdesk": {
+    "categories": {
+      "algemeen": {
+        "description": "Algemene informatie voor iedereen",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-general_PSj7HrOzi.png?tr=w-380",
+        "stories_header": "Artikelen over: Algemeen"
+      },
+      "algemene-voorwarden": {
+        "description": "Algemene voorwaarden van ASQ Global",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-general-conditions_XD8PsW1oC.png?tr=w-380",
+        "stories_header": "Artikelen over: Algemene voorwaarden"
+      },
+      "huurders": {
+        "description": "Veel gestelde vragen huurders",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-tenants_8MIHBbMP7Z.png?tr=w-380",
+        "stories_header": "Artikelen over: Huurders"
+      },
+      "over-we-meet": {
+        "description": "Informatie over ASQ Global",
+        "image": "https://media.asq.global/gallery/assets/home/logo_no_bg_QhDEwEbv.png?tr=w-380",
+        "stories_header": "Artikelen over: Over ASQ Global"
+      },
+      "verhuurders": {
+        "description": "Veel gestelde vragen verhuurders",
+        "image": "https://media.asq.global/gallery/assets/helpdesk/knowledge-base-category-landlords__q9yPMsz0.png?tr=w-380",
+        "stories_header": "Artikelen over: Verhuurders"
+      }
+    },
+    "description": "Verken veelgestelde vragen, gidsen en zelfstudies om optimaal gebruik te maken van onze services",
+    "footer": {
+      "chat": "Chat met ons",
+      "email": "Stuur ons een e-mail",
+      "title": "Niet gevonden wat je zocht?"
+    },
+    "meta": {
+      "description": "Vind antwoorden op veelgestelde vragen en krijg ondersteuning in onze uitgebreide Helpdesk.",
+      "title": "Helpdesk | ASQ Global"
+    },
+    "no_stories": {
+      "description": "Sorry, maar we konden geen artikelen in deze categorie vinden. We werken onze Helpdesk voortdurend bij, dus kom later nog eens terug.",
+      "title": "Geen artikelen gevonden"
+    },
+    "search_no_results_text": "Geen artikelen gevonden",
+    "search_placeholder": "Zoek in onze Helpdesk",
+    "stories_header": "Artikelen over: {category}",
+    "subtitle": "Vind antwoorden op veelgestelde vragen en vind zo de benodigde ondersteuning in ons uitgebreide helpdesk.",
+    "title": "Hoe kunnen we je helpen?"
+  }
+}

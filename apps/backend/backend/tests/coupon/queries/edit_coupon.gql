@@ -1,0 +1,11 @@
+mutation EditCoupon($input: CouponEditingInput!) {
+    edit_coupon(input: $input) {
+        coupon_id
+        is_active
+        discount_percentage
+        coupon_code
+        space {
+            space_id
+        }
+    }
+}

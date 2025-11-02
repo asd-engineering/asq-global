@@ -1,0 +1,12 @@
+mutation (
+    $bank_ascription: String!
+    $iban: String!
+) {
+    specific_organisation_bank_info (
+        bank_ascription: $bank_ascription
+        iban: $iban
+    ) {
+        organisation_bank_id
+        bank_ascription
+    }
+}

@@ -1,0 +1,109 @@
+version: '3.6'
+
+services:
+  postgres:
+    container_name: postgres_local
+    image: ghcr.io/asd-engineering/asq-postgresql-backend:11.7-alpine-python-23
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: legion
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres
+    volumes:
+      - /tmp/data/postgres:/datamake /postgres
+      - $PWD/config/postgres/postgresql.conf:/postgresql-extend.conf
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+
+  #Redis listens locally; redis-cli ping responds with PONG
+  redis:
+    container_name: redis_local
+    restart: unless-stopped
+    image: "redis:5.0.4-alpine3.9"
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - /tmp/data/redis:/data/redis
+
+  nats:
+    container_name: nats_local
+    restart: unless-stopped
+    image: ghcr.io/asd-engineering/asq-nats:2.9.7-alpine
+    ports:
+      - "127.0.0.1:4222:4222"
+
+#  web_frontend:
+#    image: ghcr.io/asd-engineering/asq-frontend:bb032e7054bcaa3255fac6a432322edf7058be3a
+#    ports:
+#      - "127.0.0.1:3000:3000"
+#    restart: always
+#    environment:
+#      SERVER_PORT: 3000
+#      SITE_URL: http://localhost:3000
+#      NODE_ENV: production
+#      ENABLE_SITEMAP: enabled
+#      PUBLIC_API_URL: http://localhost:8000/api/
+#      SERVER_API_URL: http://backend:8000/api/  # docker dns here
+#      PUBLIC_WS_URL: ws://localhost:8000/ws/
+#      PUBLIC_GRAPHQL_WS_URL: ws://localhost:8000/graphql_ws/
+#      GRAPHQL_URL: http://localhost:8000/graphql
+#      GRAPHQL_URL_PROXY: http://localhost:3000/graphql
+#      GRAPHQL_OPENAPI_TO_SERVER: http://backend:8000
+#      STREAM_CHAT_TOKEN: syyjff9zfx66
+#      DEFAULT_LOCALE: nl
+#      TIMEZONE: Europe/Amsterdam
+#      STORYBLOK_PUBLIC_KEY: GxqRfTICvHh1KnjmWD8kuwtt
+#      STORYBLOK_DRAFT_KEY: t8S4Basbvk6yEuCcQLL75Att
+#      PUBLIC_GOOGLE_PLACES_API_KEY: 'AIzaSyBc8L6rH3WTYE9RrXd0uwUSB_tTYY_liFU'
+#      NEARBY_PLACES_MAP_DISABLED: 1  # map is disabled
+#      DISABLE_PRO_ICONS: 'false'  # change to 'true' to disable icons
+#      ENABLE_MANDATORY_SERVICES: 1  # enabled
+#      ENABLED_SENTRY_LOGS: 0  # change to '1' to enable Sentry logs
+#    container_name: frontend
+
+  message_engine:
+    image: ghcr.io/asd-engineering/asq-message-engine:da24c7f54b18a40997c4d552d036ee925ebc9dab
+    container_name: message_engine
+    depends_on:
+      - nats
+    restart: always
+    environment:
+      WORK_ENV: DEVELOP
+#      WORK_ENV: PERFORMANCE_TESTS
+      NATS_HOST: nats_local  # docker name
+      NATS_PORT: 4222
+      POSTMARK_API_URL: https://api.postmarkapp.com/
+      POSTMARK_API_KEY: bc7d94ef-d353-4577-b362-946e2d4e802d  # Sandbox server key
+      DEFAULT_FROM_EMAIL: no-reply@asq.global
+      SPRYNGSMS_API_URL: https://rest.spryngsms.com/v1
+      SPRYNGSMS_API_KEY: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjcxMmQyZTdhMGFkODc4NTkxZmVhNWE1NWM0YmU4OWEzZTA3N2VlZDNlNDdhZGEyN2VmNjRjMmVjNjhhM2MxMWE5ZTEwNTFkNGU3MDg0M2FkIn0.eyJhdWQiOiIzIiwianRpIjoiNzEyZDJlN2EwYWQ4Nzg1OTFmZWE1YTU1YzRiZTg5YTNlMDc3ZWVkM2U0N2FkYTI3ZWY2NGMyZWM2OGEzYzExYTllMTA1MWQ0ZTcwODQzYWQiLCJpYXQiOjE1NTg2MTczMzQsIm5iZiI6MTU1ODYxNzMzNCwiZXhwIjoxNTkwMjM5NzM0LCJzdWIiOiI1NTc4NiIsInNjb3BlcyI6W119.HutJLHDxJ5U3jZHs7efeVgQtdXMZvF7ZYdF1eGLycpMToZhgmwDoAO6mVb-MOMOLOYw2YmypiFQDyLjI5LniaobNE96i5ueYW-OxOzmSdKH82oGf-zHAHOVQzjFjnrs8HaR9uecoUFceYIEdOphz99IUGBtub0Lv_Lz2rYCgFCb_FvgjV_sZfYMzyJsYFZWGAylsOlRxdPB5nVZnHzGidAvq9i6fCfRFraahsGMRKqbwlnB_TtkCRRoCkSSVaB2wK4Ww_YWyHn7HeWEmuBL89Vbp-yk7BqRUJS7uq4oZ_zyBxBx0AtmzP0w5CX36X8KoezpiU9k3R2gtvTGO-nW1DNmISOtMcxdd64D_6jqD2dTmZbsCYh9ABWiSdBah-wCVPMg2CWd9NDexkWF7ShKs9A33Mmb8bKdEtmKIpFZMbSAGf0-kTmNVhDdj9E1m8O9xZplmopbo2qictTk5oCVyxFq5GTH_SDdFeR6grLlA3Y7lzmeQzaqVWVHNN-FBLh_3ndMmcbGhla7NAye1NecHmatiSk24-m-vKvudhyXXr2iAGIV5OOSQ54PuMT_t2gqETmc0BUArJWJjiTRtr1ACDh6BPTOp2p-DvPO9mwbWR5CHlMhi-zba4KewsGJ-2g1paGBE19CsWszf-7HybkUNkkx-1U2IPx7MWqhfdDjdVug
+      SMS_SENDER: ASQ Global
+      LOG_LEVEL: DEBUG
+      SITE_URL: http://localhost:3000
+      INCLUDE_BCC: 'False'
+
+  psychopomp:
+    image: ghcr.io/asd-engineering/asq-psychopomp:bfcdaa2a7cec8ee38b564992374c4e6316d680ce
+    container_name: psychopomp
+    depends_on:
+      - redis
+      - message_engine
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: always
+    environment:
+      ENV: DEVELOP
+      REDIS_HOST: redis
+      NATS_HOST: nats_local  # docker name
+      NATS_PORT: 4222
+      POLLING_DELAY: 180  # seconds
+      ZAPIER_WEBHOOK_URL: 'https://hooks.zapier.com/hooks/catch/12317556/bq3rsma/'
+      MOCK_ZAPIER_ANALYTICS: 'False'
+
+  mailcatcher:
+    image: ghcr.io/asd-engineering/asq-mailcatcher:latest
+    container_name: mailcatcher
+    ports:
+      - "127.0.0.1:1080:1080"
+      - "127.0.0.1:1025:1025"

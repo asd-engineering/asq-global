@@ -1,0 +1,15 @@
+query GetSpaceChat (
+    $space_id: Int
+) {
+    get_chat (
+        space_id: $space_id
+    ) {
+        chat_id
+        chat_type
+        channel_id
+        organisation_id
+        customer_id
+        entity_id
+        is_deleted
+    }
+}

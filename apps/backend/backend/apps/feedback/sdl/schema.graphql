@@ -1,0 +1,9 @@
+type Feedback {
+    feedback_id: Int!
+    avatar_url: String
+    user_name: String!
+    user_company_name: String
+    user_company_position: String
+    user_role: UserRoleState!
+    feedback: String!
+}

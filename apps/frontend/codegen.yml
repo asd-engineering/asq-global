@@ -1,0 +1,29 @@
+overwrite: true
+# for local dev, uncomment the line below
+# and comment the other schema declaration
+schema:
+  # This url may not always be used and can be overwritten by
+  # setting GQL_SERVER_URL env variable
+  # PLEASE UNCOMMENT THE LINE BELOW for local GQL server
+  # - src/client.schema.graphql
+  - src/legacy_schema.graphql
+  - ../../docs/asq-api-docs/schema.graphql
+documents:
+  - src/**/*.gql
+  - src/**/*.graphql
+  - src/**/*.ts
+  - '!src/**/*.vtpw.ts'
+generates:
+  src/generated-types/fragment.ts:
+    plugins:
+      - 'fragment-matcher'
+  src/generated-types/graphql.types.ts:
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
+      - 'typescript-vue-apollo'
+    config:
+      withCompositionFunctions: true
+  src/generated-types/graphql.schema.json:
+    plugins:
+      - 'introspection'

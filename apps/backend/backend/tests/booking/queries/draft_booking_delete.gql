@@ -1,0 +1,10 @@
+mutation DraftBookingDelete($booking_id: Int!) {
+    draft_booking_delete (
+        booking_id: $booking_id
+    ) {
+        booking_id
+        booking_status
+        slot_start
+        meeting_name
+    }
+}

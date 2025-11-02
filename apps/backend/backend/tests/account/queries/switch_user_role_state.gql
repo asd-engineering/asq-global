@@ -1,0 +1,6 @@
+mutation SwitchUserRoleState($role_state: UserRoleState!) {
+    switch_user_role_state(role_state: $role_state) {
+        account_id
+        account_state
+    }
+}

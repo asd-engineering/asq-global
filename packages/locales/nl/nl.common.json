@@ -1,0 +1,171 @@
+{
+  "common": {
+    "activation_status": {
+      "active": "Actief",
+      "inactive": "Niet actief"
+    },
+    "advised": "aanbevolen",
+    "applied": "Toegepast",
+    "apply": "Gebruik",
+    "author": "Auteur",
+    "breadcrumbs": {
+      "search": "Zoekresultaten"
+    },
+    "back": "Terug",
+    "booker": "Gast",
+    "cancel": "Annuleer",
+    "close": "Sluiten",
+    "closed": "Gesloten",
+    "country": "Nederlands",
+    "day": "dag | dagen",
+    "email": "E-mail",
+    "errors": {
+      "account": {
+        "has_unpaid_reservations": "You have unpaid reservations",
+        "verification_code_incorrect": "Deze code is incorrect of verlopen"
+      },
+      "availability_management": {
+        "non_working_day_selected": "Niet-werkdagen kunnen alleen in een weekweergave worden beheerd"
+      },
+      "bank_ascription": {
+        "already_validated": "De tenaamstelling is al gecontroleerd",
+        "not_valid": "De tenaamstelling van de bank komt niet overeen met dit IBAN nummer"
+      },
+      "bluem": {
+        "external_error": "Er is een fout opgetreden tijdens het verwerken van je verzoek. Probeer het later nog eens of neem contact op met de klantenservice"
+      },
+      "booking": {
+        "book_before_max_violation": "Helaas is dit ruimte niet beschikbaar op het door jou geselecteerde tijdstip. De host heeft een reserveringsbeleid ingesteld dat een maximumtijd voor het evenement vastlegt. Selecteer een andere tijd of dag",
+        "book_before_min_violation": "Helaas is dit ruimte niet beschikbaar op het door jou geselecteerde tijdstip. De host heeft een reserveringsbeleid ingesteld dat een minimumtijd voor het evenement vastlegt. Selecteer een andere tijd of dag",
+        "booking_attendees_violation": "Het aantal deelnemers is hoger dan het maximum dat is toegestaan voor de geselecteerde configuratie. Verlaag het aantal deelnemers of kies een grotere stoelconfiguratie.",
+        "booking_limit_violation": "Geen reserveringen meer toegestaan door de verkoper deze dag. Selecteer een andere dag",
+        "declining_not_allowed": "Deze boeking kan niet worden geweigerd",
+        "inventory_limits_violated": "Sommige diensten zijn niet meer beschikbaar. Selecteer een andere hoeveelheid of een andere dienst",
+        "mandatory_services_violated": "De host heeft een of meer verplichte services aangevraagd. Selecteer ze",
+        "space_availability_violated": "Sorry, deze ruimte is niet meer beschikbaar. Selecteer een ander tijdstip of neem contact op met de host",
+        "space_not_active": "Sorry, deze ruimte is niet meer beschikbaar. Selecteer een andere locatie",
+        "space_slots_violated": "Sorry, deze ruimte is niet meer beschikbaar. Selecteer een ander tijdstip of neem contact op met de host",
+        "venue_slots_violated": "Sorry, deze ruimte is niet meer beschikbaar. Selecteer een ander tijdstip of neem contact op met de host",
+        "venue_working_time_violated": "Sorry, deze ruimte is niet meer beschikbaar. Selecteer een ander tijdstip of neem contact op met de host"
+      },
+      "checked": "Dit is een verplicht veld",
+      "code_injection": "Uw inzending bevat beperkte symbolen en kan niet worden verwerkt. Verwijder alle speciale tekens of elementen die op code lijken en probeer het opnieuw",
+      "collection": {
+        "not_found": "Uw organisatie maakt geen deel uit van een collectie. Neem contact op met de administratie om een sociale pagina voor uw organisatie aan te maken"
+      },
+      "coupon": {
+        "code_exists": "Couponcode bestaat",
+        "not_valid": "Onbekende couponcode",
+        "too_many_invalid_requests": "U heeft te veel ongeldige codes ingevoerd. Volgende poging is mogelijk na {n} minuut | U heeft te veel ongeldige codes ingevoerd. Volgende poging is mogelijk na {n} minuten"
+      },
+      "delete": {
+        "success": "{location_type} {name} is verwijderd",
+        "reject": "De {location_type} kan niet worden verwijderd zolang er actieve boekingen zijn"
+      },
+      "email": {
+        "exists": "Dit e-mail adres is al in gebruik op ASQ Global",
+        "invalid_new_email": "U moet uw nieuwe email adres hier invullen",
+        "invalid_old_email": "U moet uw oude email adres hier invullen",
+        "not_found": "Account niet gevonden",
+        "sending_error": "De gebruiker met dit e-mail adres is al aan je organisatie toegevoegd."
+      },
+      "emails": {
+        "not_valid": "E-mail adres ongeldig"
+      },
+      "email_invalid": "Onjuist e-mail format",
+      "iban": {
+        "incorrect_type": "Dit IBAN nummer behoort niet toe aan een bedrijf",
+        "not_active": "IBAN is niet actief",
+        "not_valid": "IBAN nummer onbekend",
+        "unknown": "IBAN onbekend of hoort niet bij de tenaamstelling "
+      },
+      "iban_invalid": "Je hebt een onjuist IBAN nummer ingevuld",
+      "image": {
+        "image_max_photos": "⚠ Max. 10 foto's. Verwijder een foto om er een toe te voegen.",
+        "image_wrong_aspect_ratio": "⚠ Onjuiste beeldverhouding",
+        "image_wrong_format": "⚠ Onbruikbaar beeldtype. Beschikbaar zijn: {available_formats}",
+        "image_wrong_size": "⚠ Minimum grootte foto's 641x427",
+        "more_than_one_image": "⚠ Je kunt maar een afbeelding uploaden",
+        "not_valid": "⚠ Deze afbeelding kan niet worden geüpload. Het bestandstype is onjuist of de afbeeldingsgrootte is groter dan 20 Mb",
+        "too_big": "⚠ Max 20mb bestandsgrootte voor foto's"
+      },
+      "invalid_user_name": "De naam mag alleen alfabetische symbolen of koppeltekens bevatten",
+      "invalid_verification_code": "Ongeldige verificatie code",
+      "onboarding": {
+        "mandatory_fields": "Vul alle verplichte velden in alle stappen in. Zorg ervoor dat je een geldig locatieadres hebt geselecteerd in de vervolgkeuzelijst",
+        "space_activation_not_allowed": "Je organisatie mag geen ruimtes activeren. Neem contact op met de administratie"
+      },
+      "organisation_exists": "Deze organisatie is al geregistreerd. Gebruik de ondersteuningschat voor verdere hulp",
+      "phone": {
+        "exists": "Dit nummer is al in gebruik op ASQ Global",
+        "not_found": "Account niet gevonden",
+        "not_valid": "Ongeldig telefoonnummer",
+        "parsing_error": "Telefoonnummer ongeldig",
+        "validation": "Telefoonnummer ongeldig"
+      },
+      "rate_limit": "Er zijn te veel verzoeken verstuurd. Kun je het later nog een keer proberen?",
+      "required": "Dit veld is verplicht",
+      "same": "Je invoer is gelijk aan het origineel, kun je het aub aanpassen?",
+      "something_wrong": "Er ging iets mis. Neem contact op met ondersteuning",
+      "team_members": {
+        "already_invited": "Dit teamlid is al uitgenodigd"
+      }
+    },
+    "free": "Gratis",
+    "hour": "uur | uur",
+    "known": "Bekend van",
+    "languages": {
+      "dutch": "Nederlands",
+      "english": "English"
+    },
+    "loading": "Laden...",
+    "month": "Maand",
+    "month_plural": "maand | maanden",
+    "no": "Nee",
+    "preSaveActionModal": {
+      "title": "Vereiste actie",
+      "info": {
+        "book": "U heeft een onafgemaakte boeking. Doorgaan?",
+        "chat": "U heeft chat aangevraagd. Doorgaan?",
+        "coupon": "U heeft een coupon aangevraagd. Doorgaan?",
+        "space_activation": "U heeft onvoltooide ruimte activatie actie. Doorgaan?"
+      }
+    },
+    "price_euro": "€{n}",
+    "published": "Gepubliceerd",
+    "reset": "Reset",
+    "search": "Zoeken",
+    "search_bar": "Vind je ruimte!",
+    "search_with_filters": "Zoeken met filters",
+    "seating_capacity": "Max. aantal gasten",
+    "share": "Deel",
+    "service_worker": {
+      "update": "OK",
+      "update_message": "De website is bijgewerkt naar een nieuwe versie. De pagina wordt automatisch ververst over {count} seconden om toegang te krijgen tot de nieuwste inhoud. Klik op \"OK\" als u de pagina onmiddellijk wilt vernieuwen"
+    },
+    "show": "Toon {info}",
+    "show_on_map": "Toon op kaart",
+    "sms": "SMS",
+    "social_sharing": {
+      "copy": "Kopieer link",
+      "email": "Stuur naar e-mail",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "link_copied": "De link is gekopieerd naar uw klembord",
+      "pinterest": "Pinterest",
+      "subtitle": "Vertel je vrienden over deze ruimte",
+      "title": "Deel",
+      "twitter": "X"
+    },
+    "space": "Ruimte",
+    "spaces": "Ruimten",
+    "spaces_countable": "ruimte | ruimten",
+    "update": "Bijwerken",
+    "vat": "Btw",
+    "vendor": "Host",
+    "venue": "Locatie",
+    "week": "Week",
+    "week_plural": "week | weken",
+    "yes": "Ja"
+  }
+}

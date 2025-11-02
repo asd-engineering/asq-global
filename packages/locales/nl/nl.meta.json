@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "about_us": {
+      "description_tag": "Maak kennis met ASQ Global, het ultieme platform dat leveranciers en huurders verbindt met de perfecte locaties voor evenementen en vergaderingen. Ontdek een divers aanbod van locaties die geschikt zijn voor elke gelegenheid en ontdek hoe we naadloze boekingen mogelijk maken om uw visie tot leven te brengen",
+      "title_tag": "ASQ Global | Over Ons"
+    },
+    "blog": {
+      "description_tag": "Ontdek de nieuwste inzichten, tips en trends in onze blog. Blijf geïnformeerd en op de hoogte met onze blogberichten",
+      "title_tag": "ASQ Global | Bekijk de Laatste Artikelen op Onze Blog"
+    },
+    "general": {
+      "description_tag": "Ontdek de beste vergaderlocaties in Nederland. Boek eenvoudig uw ideale vergaderruimte voor elke gelegenheid. Ervaar professioneel vergaderen met ASQ Global.",
+      "meta_keywords": ["vergderlocatie", "vergaderruimte", "vergaderen", "ruimte huren", "locaties", "vergaderlocaties"],
+      "title_tag": "Beste Vergaderlocaties in Nederland met ASQ Global"
+    },
+    "home_vendor": {
+      "description_tag": "Ontdek een nieuwe manier om het potentieel van uw eigendom te maximaliseren met ASQ Global. Word vandaag nog lid van ASQ Global en ontgrendel de kracht van uw woning!",
+      "title_tag": "ASQ Global | Adverteer gratis je ruimten"
+    },
+    "FAQ": {
+      "description_tag": "Vind antwoorden op veelgestelde vragen",
+      "title_tag": "FAQ"
+    },
+    "how_to": {
+      "description_tag": "Ontdek stapsgewijze instructies en deskundige tips over allerlei onderwerpen met onze uitgebreide how-to gidsen",
+      "title_tag": "Hoe...?"
+    },
+    "locations": {
+      "description_tag": "Vergaderlocaties door heel Nederland. Vind en boek inspirerende vergaderruimtes in diverse steden met de beste faciliteiten.",
+      "title_tag": "Vergaderlocaties Unieke Ruimtes in Nederland | ASQ Global"
+    },
+    "not_found": {
+      "description_tag": "The page you are looking for does not exist. Please check the URL or go to the homepage",
+      "title_tag": "404 Pagina Niet Gevonden"
+    },
+    "organisation": {
+      "description_tag": "Vergaderen? Trainen? Vieren? Werken? Huur nu een ruimte bij {organisation_name}. Gemakkelijk en snel via ASQ Global!",
+      "title_tag": "ASQ Global @ {organisation_name}"
+    },
+    "region": {
+      "description_tag": "De beste locaties in {region_name} om te vergaderen, onmoeten, vieren of werken. Boek direct online via ASQ Global!",
+      "title_tag": "De beste locaties in {region_name}"
+    },
+    "search": {
+      "description_tag": "Ontdek de beste vergaderlocaties en evenementenruimtes voor je zakelijke vergaderingen, conferenties en evenementen. Zoek, vind en boek de perfecte locatie voor je behoeften",
+      "title_tag": "Zoek & boek vergaderlocaties en evenementenruimtes"
+    },
+    "space": {
+      "description_tag": "Vergaderen? Trainen? Vieren? Werken? Huur nu deze ruimte bij {venue_name} in {city_name}. Gemakkelijk en snel via ASQ Global!",
+      "title_tag": "Huur onze {space_name} ruimte in {venue_name} in {city_name} - ASQ Global"
+    },
+    "venue": {
+      "description_tag": "Vergaderen? Trainen? Vieren? Werken? Huur nu een ruimte bij {venue_name} in {city_name}. Gemakkelijk en snel via ASQ Global!",
+      "title_tag": "ASQ Global @ {venue_name}"
+    }
+  }
+}

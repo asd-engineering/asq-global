@@ -1,0 +1,36 @@
+{
+  "venue": {
+    "footer": {
+      "close_label": "De locatiegegevens zijn bijgewerkt",
+      "revert_changes": "Wijzigingen ongedaan maken",
+      "save_changes": "Wijzigingen opslaan",
+      "save_label": "De instellingen voor de locatie zijn bijgewerkt"
+    },
+    "side_actions": {
+      "button_description_activate": "Deze locatie wordt gepubliceerd",
+      "button_description_deactivate": "De locatie en alle ruimten zijn tijdelijk niet zichtbaar",
+      "button_description_remove": "Deze locatie en alle ruimten worden permanent verwijderd",
+      "button_label_activate": "Activeer",
+      "button_label_deactivate": "Deactiveren",
+      "button_label_preview": "Voorvertoning",
+      "button_label_remove": "Verwijder",
+      "button_label_share": "Deel publieke link",
+      "listing": "Advertentie",
+      "other_actions": "Andere acties"
+    },
+    "social_venue": {
+      "title": "{n} onderscheidt zich door hun inzet voor maatschappelijk verantwoord ondernemen.",
+      "read_more_link": "Lees meer..."
+    },
+    "success_page": {
+      "button_label": "Voeg de eerste ruimte toe",
+      "label_header": "Geweldig, je locatie is aangemaakt!",
+      "label_sub_header": "Nu ga je verder met de ruimte"
+    },
+    "venue_page": {
+      "not_active": "Sorry, deze locatie is niet actief",
+      "title": "{venue_name}: Vergaderlocatie voor zakelijke bijeenkomsten & evenementen in "
+    },
+    "venue_rules_title": "Huisregels"
+  }
+}

@@ -1,0 +1,9 @@
+mutation ($input: SeoCityDetails!) {
+    update_city_seo (input: $input) {
+        location_id
+        h1
+        h2
+        description
+        language
+    }
+}

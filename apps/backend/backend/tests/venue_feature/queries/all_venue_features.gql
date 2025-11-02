@@ -1,0 +1,13 @@
+query (
+    $venue_id: Int!
+) {
+    specific_venue (venue_id: $venue_id) {
+        venue_features {
+            venue_id
+            feature_id
+            feature_type
+            feature_name
+            description
+        }
+    }
+}

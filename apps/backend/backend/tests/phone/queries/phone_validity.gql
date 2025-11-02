@@ -1,0 +1,5 @@
+query ($input: PhoneInput!) {
+    phone_validity(input: $input) {
+        is_valid
+    }
+}

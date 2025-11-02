@@ -1,0 +1,30 @@
+{
+  "name": "k6",
+  "version": "1.0.0",
+  "description": "Performance and load testing with k6s",
+  "main": "index.js",
+  "dependencies": {
+    "easygraphql-load-tester": "^2.0.5",
+    "har-to-k6": "^0.3.3",
+    "ws": "^7.4.6"
+  },
+  "scripts": {
+    "k6:local": "k6 run",
+    "har-to-k6": "./node_modules/.bin/har-to-k6",
+    "easygraphql": "node src/tests/backend/graphql/index.js",
+    "submodule": "git submodule sync --recursive && git submodule update --init --recursive"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/we-meet/k6.git"
+  },
+  "author": "Kelvin Wuite",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/we-meet/k6/issues"
+  },
+  "homepage": "https://github.com/we-meet/k6#readme",
+  "devDependencies": {
+    "graphql": "^14.6.0"
+  }
+}

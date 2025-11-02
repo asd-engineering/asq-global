@@ -1,0 +1,25 @@
+{
+  "login": {
+    "vendor": "VENDOR",
+    "booker": "BOOKER",
+    "button_label_continue_with_email": "Ga verder met e-mail",
+    "button_label_continue_with_phone": "Ga verder met je mobiel",
+    "button_label_login": "Login",
+    "change_login_method": "Kies een andere login methode",
+    "default_role_text": "Je bent standaard een gast maar je kunt dit wijzigen in je account om een verhuurder te worden",
+    "errors": {
+      "invalid_auth_link": "Oeps, deze link werkt niet",
+      "login_empty": "Vul je e-mail of telefoonnummer in",
+      "login_incorrect": "E-mail- of telefoonnummer indeling onjuist"
+    },
+    "input_placeholder_email_login": "Voer je e-mail in",
+    "input_placeholder_login": "E-mail of telefoonnummer",
+    "input_placeholder_phone_login": "Wat is je mobiele nummer?",
+    "label_continue": "met",
+    "label_header": "Inloggen op je account",
+    "label_or": "of",
+    "link_label": "Heb je geen account?",
+    "link_url_label": "Registreer",
+    "select_role_after_login": "Welkom, ben je vandaag gast of host?"
+  }
+}

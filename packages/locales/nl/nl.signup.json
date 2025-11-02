@@ -1,0 +1,13 @@
+{
+  "signup": {
+    "button_label_email_signup": "Meld je aan met je e-mail",
+    "label_continue": "met",
+    "label_header": "Maak een account om",
+    "label_or": "of",
+    "label_signup": "Heb je al een account?",
+    "label_signup_link": "Login",
+    "selected_role": "Je bent nu een - HOST, klik om te wijzigen | Je bent nu een - GAST, klik om te wijzigen",
+    "tab_label_tenant": "Ruimten te boeken",
+    "tab_label_venue": "Locatie(s) te verhuren"
+  }
+}

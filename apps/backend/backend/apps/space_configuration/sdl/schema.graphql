@@ -1,0 +1,28 @@
+enum ConfigurationType {
+    BLOCK
+    U_SHAPE
+    THEATRE
+    CLASSROOM
+    CIRCLE
+    OPEN_SPACE
+    COCKTAIL
+    INFORMAL
+    BANQUET
+}
+type SpaceConfiguration {
+    space_id: Int!
+    configuration_id: Int!
+    configuration_type: ConfigurationType!
+    "Flag for default configuration for space. Default configuration is unique across all space configurations"
+    is_default: Boolean
+    configuration_price: Float!
+    min_guests: Int
+    max_guests: Int
+}
+input SpaceConfigurationCreateInput {
+    configuration_id: Int!
+    is_default: Boolean
+    configuration_price: Float!
+    min_guests: Int
+    max_guests: Int
+}

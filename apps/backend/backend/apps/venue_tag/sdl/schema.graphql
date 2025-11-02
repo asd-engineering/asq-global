@@ -1,0 +1,7 @@
+type VenueTag {
+    tag_id: Int!
+    importance: Int!
+    nl: String!
+    en: String!
+    is_active: Boolean!
+}

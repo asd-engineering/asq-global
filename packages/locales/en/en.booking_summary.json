@@ -1,0 +1,271 @@
+{
+  "booking_summary": {
+    "select_day": "Chosen date & time",
+    "attendees": "Guests · {count}",
+    "catering": {
+      "booker_title": "Catering",
+      "breakfast": {
+        "title": "Breakfast, p.p. | Breakfast · {count}"
+      },
+      "breakfast_gluten_free": {
+        "title": "Breakfast, gluten free, p.p.  | Breakfast gluten free · {count}"
+      },
+      "breakfast_halal": {
+        "title": "Breakfast halal, p.p. | Breakfast halal · {count}"
+      },
+      "breakfast_vegan": {
+        "title": "Breakfast vegan, p.p. | Breakfast vegan · {count}"
+      },
+      "breakfast_vegetarian": {
+        "title": "Breakfast, vegetarian, p.p. | Breakfast vegetarian · {count}"
+      },
+      "coffee_tea_is_served": {
+        "title": "Coffee, tea, water (served), p.p. | Coffee, tea · {count}"
+      },
+      "dinner": {
+        "title": "Dinner, p.p. | Dinner · {count}"
+      },
+      "dinner_gluten_free": {
+        "title": "Dinner, gluten free, p.p.  | Dinner gluten free · {count}"
+      },
+      "dinner_halal": {
+        "title": "Dinner halal, p.p. | Dinner halal · {count}"
+      },
+      "dinner_vegan": {
+        "title": "Dinner vegan, p.p. | Dinner vegan · {count}"
+      },
+      "dinner_vegetarian": {
+        "title": "Dinner, vegetarian, p.p. | Dinner vegetarian · {count}"
+      },
+      "drinks_alcoholic": {
+        "title": "Drinks, p.p. (alcoholic) | Drinks (alcoholic) · {count}"
+      },
+      "drinks_non_alcoholic": {
+        "title": "Drinks, p.p. (non-alcoholic) | Drinks (non-alcoholic) · {count}"
+      },
+      "lunch": {
+        "title": "Lunch, p.p. | Lunch · {count}"
+      },
+      "lunch_gluten_free": {
+        "title": "Lunch, gluten free, p.p.  | Lunch gluten free · {count}"
+      },
+      "lunch_halal": {
+        "title": "Lunch halal, p.p. | Lunch halal · {count}"
+      },
+      "lunch_vegan": {
+        "title": "Lunch vegan, p.p. | Lunch vegan · {count}"
+      },
+      "lunch_vegetarian": {
+        "title": "Lunch, vegetarian, p.p. | Lunch vegetarian · {count}"
+      },
+      "snacks": {
+        "title": "Snacks, p.p.| Snacks · {count}"
+      },
+      "snacks_cakes": {
+        "title": "Snacks sweet, p.p. (cakes) | Snacks savoury (cakes) · {count}"
+      },
+      "snacks_cold": {
+        "title": "Snacks savoury, p.p. (cold) | Snacks savoury (cold) · {count}"
+      },
+      "snacks_cookies": {
+        "title": "Snacks sweet, p.p. (cookies, cakes) | Snacks sweet (cookies, cakes) · {count}"
+      },
+      "snacks_pretzels": {
+        "title": "Snacks savoury, p.p. (nuts, pretzels) | Snacks savoury (nuts, pretzels) · {count}"
+      },
+      "snacks_warm": {
+        "title": "Snacks savoury, p.p. (warm) | Snacks savoury (warm) · {count}"
+      },
+      "vendor_title": "Catering"
+    },
+    "collapse": {
+      "heading": "Booking summary",
+      "title": "See full details"
+    },
+    "configurations": {
+      "banquet": {
+        "title": "Banquet"
+      },
+      "block": {
+        "title": "Block / boardroom"
+      },
+      "circle": {
+        "title": "Circle"
+      },
+      "classroom": {
+        "title": "Classroom"
+      },
+      "cocktail": {
+        "title": "Cocktail"
+      },
+      "informal": {
+        "title": "Informal"
+      },
+      "open_space": {
+        "title": "Open Space"
+      },
+      "standing": {
+        "title": "Standing"
+      },
+      "theatre": {
+        "title": "Theatre"
+      },
+      "u_shape": {
+        "title": "U-Shape"
+      }
+    },
+    "empty_price_popover": "Choose a date and time for your booking",
+    "facility": {
+      "audio_conferencing": {
+        "icon": "volume-high",
+        "title": "Audio conferencing | Audio conferencing · {count}"
+      },
+      "beamer": {
+        "icon": "person-chalkboard",
+        "title": "Beamer (including screen) | Beamer (including screen) · {count}"
+      },
+      "booker_title": "Facility | Facilities",
+      "childcare": {
+        "icon": "hands-holding-child",
+        "title": "Children's play area (non supervised) | Children's play area (non supervised) · {count}"
+      },
+      "copier": {
+        "icon": "images",
+        "title": "Copier | Copier · {count}"
+      },
+      "flatscreen_tv": {
+        "icon": "desktop",
+        "title": "Flatscreen TV | Flatscreen TV · {count}"
+      },
+      "flipover": {
+        "icon": "chalkboard-user",
+        "title": "Flipover | Flipover · {count}"
+      },
+      "general_assistant": {
+        "icon": "user",
+        "title": "General assistant | General assistant · {count}"
+      },
+      "hybrid_meeting": {
+        "icon": "video",
+        "title": "Hybrid meeting facilities | Hybrid meeting facilities · {count}"
+      },
+      "kitchen": {
+        "icon": "kitchen-set",
+        "title": "Kitchen (can be used) | Kitchen (can be used) · {count}"
+      },
+      "light_installation": {
+        "icon": "lightbulb",
+        "title": "Light installation | Light installation · {count}"
+      },
+      "locker": {
+        "icon": "lock-open",
+        "title": "Lockers | Lockers · {count}"
+      },
+      "music_instruments": {
+        "icon": "music",
+        "title": "Musical Instruments"
+      },
+      "parking": {
+        "icon": "square-parking",
+        "title": "Parking (no assistant) | Parking (no assistant) · {count}"
+      },
+      "printer": {
+        "icon": "print",
+        "title": "Printer | Printer · {count}"
+      },
+      "scanner": {
+        "icon": "copy",
+        "title": "Scanner | Scanner · {count}"
+      },
+      "self_service_beverages": {
+        "icon": "coffee",
+        "title": "Self service coffee, tea, water | Self service coffee, tea, water · {count}"
+      },
+      "self_service_coffee": {
+        "icon": "coffee",
+        "title": "Self service coffee, tea, water | Self service coffee, tea, water · {count}"
+      },
+      "smart_board": {
+        "icon": "play",
+        "title": "Digiboard / smart board | Digiboard / smart board · {count}"
+      },
+      "sound_system_excl_mic": {
+        "icon": "microphone-slash",
+        "title": "Sound system, excl. microphone | Sound system, excl. microphone · {count}"
+      },
+      "sound_system_incl_mic": {
+        "icon": "microphone",
+        "title": "Sound system, incl. microphone | Sound system, incl. microphone · {count}"
+      },
+      "stage_parts": {
+        "icon": "chalkboard",
+        "title": "Stage parts | Stage parts · {count}"
+      },
+      "vendor_title": "Facility - on demand | Facilities - on demand",
+      "white_board": {
+        "icon": "display",
+        "title": "Whiteboard | Whiteboard · {count}"
+      }
+    },
+    "refund_info": {
+      "extra_payment": "When your changes are approved by the host, you will have to make an extra payment of {n}€",
+      "refund": "When your changes are approved by the host, you will be refunded with {n}€",
+      "no_payment": "When your changes are approved by the host, you won't have to pay anything extra"
+    },
+    "status": {
+      "label": "Status",
+      "state": {
+        "cancelled_by_customer": "by you | by {user}",
+        "cancelled_by_host": "by {user} | by you",
+        "change_approval": "for change approval",
+        "declined": " by {user} | ",
+        "waiting_for_host": "for host reply | for your reply"
+      },
+      "type": {
+        "cancelled": "Cancelled",
+        "confirmed": "Confirmed",
+        "declined": "Declined",
+        "draft": "Draft",
+        "expired": "Expired",
+        "paid": "Paid",
+        "passed": "Passed",
+        "payment_processing": "Payment processing",
+        "pending": "Waiting",
+        "unpaid": "Unpaid"
+      }
+    },
+    "summary": {
+      "paid": {
+        "title": "Paid"
+      },
+      "price": {
+        "description": "Excl. VAT",
+        "title": "Price"
+      },
+      "refunded": {
+        "description": "VAT breakdown",
+        "title": "Refunded"
+      },
+      "total": {
+        "description": "VAT breakdown",
+        "title": "Total"
+      },
+      "vendor_customer_total": {
+        "description": "VAT breakdown",
+        "title": "You will earn"
+      },
+      "vendor_service": {
+        "afterpay_description": "{service_fee_rate}% you need to pay",
+        "description": "{service_fee_rate}% charged to customer",
+        "title": "Service fee (VAT incl.)"
+      },
+      "vendor_total": {
+        "description": "You will earn",
+        "title": "Total"
+      }
+    },
+    "time": {
+      "hours": "({count} hr) | ({count} hrs)"
+    }
+  }
+}

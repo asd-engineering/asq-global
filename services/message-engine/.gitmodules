@@ -1,0 +1,3 @@
+[submodule "srv/locales"]
+	path = srv/locales
+	url = git@github.com:we-meet/locales.git

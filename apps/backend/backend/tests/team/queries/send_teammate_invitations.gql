@@ -1,0 +1,9 @@
+mutation ($emails: [String]!){
+    send_teammate_invitations (emails: $emails) {
+            email
+            first_name
+            last_name
+            role_type
+            chat_token
+    }
+}

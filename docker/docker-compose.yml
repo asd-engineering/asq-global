@@ -1,0 +1,320 @@
+# ASQ Global Unified Docker Compose
+# This file consolidates all services from the monorepo with profile-based organization
+# Use: docker compose --profile <profile-name> up -d
+# Profiles: infrastructure, messaging, backend, frontend, analytics, devtools, all
+#
+# IMPORTANT: All environment variables are loaded from ../local/.env
+# Run 'just env-setup' to initialize your local/.env file
+
+networks:
+  asq-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+
+services:
+  # ============================================================================
+  # INFRASTRUCTURE PROFILE - Core services required by all other services
+  # ============================================================================
+
+  postgres:
+    container_name: postgres_local
+    build:
+      context: ../infra/docker-images/docker-postgresql-backend
+      dockerfile: Dockerfile
+      args:
+        - VERSION_PG_QUALSTATS=${VERSION_PG_QUALSTATS:-1.0.9}
+        - VERSION_PG_STAT_KCACHE=${VERSION_PG_STAT_KCACHE:-REL2_1_1}
+        - VERSION_HYPOPG=${VERSION_HYPOPG:-1.1.3}
+        - VERSION_PG_WAIT_SAMPLING=${VERSION_PG_WAIT_SAMPLING:-1.1.1}
+        - VERSION_POWA_ARCHIVIST=${VERSION_POWA_ARCHIVIST:-4.0.0beta1}
+        - VERSION_POSTGRESQL_PLPYTHON=${VERSION_POSTGRESQL_PLPYTHON:-11.12-r0}
+        - VERSION_PYTHON3=${VERSION_PYTHON3:-3.7.10-r0}
+        - VERSION_PYTHON3_DEV=${VERSION_PYTHON3_DEV:-3.7.10-r0}
+        - VERSION_GEOS=${VERSION_GEOS:-3.8.0}
+        - VERSION_GDAL=${VERSION_GDAL:-3.0.2}
+        - VERSION_PROJ=${VERSION_PROJ:-6.2.1}
+        - VERSION_POSTGIS=${VERSION_POSTGIS:-3.1.0alpha1}
+        - VERSION_PG_CRON=${VERSION_PG_CRON:-1.2.0}
+    image: asq-postgresql-backend:local
+    profiles:
+      - infrastructure
+      - backend
+      - frontend
+      - all
+    networks:
+      - asq-network
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-legion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      PGDATA: /data/postgres
+    volumes:
+      - postgres-data:/data/postgres
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_preload_libraries=pg_cron,pg_stat_statements,powa,pg_stat_kcache,pg_qualstats,pg_wait_sampling"
+      - "-c"
+      - "cron.database_name=postgres"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U legion"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    container_name: redis_local
+    image: redis:5-alpine
+    profiles:
+      - infrastructure
+      - backend
+      - frontend
+      - analytics
+      - all
+    networks:
+      - asq-network
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data/redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nats:
+    container_name: nats_local
+    image: nats:2.9-alpine
+    profiles:
+      - infrastructure
+      - messaging
+      - backend
+      - frontend
+      - all
+    networks:
+      - asq-network
+    ports:
+      - "127.0.0.1:4222:4222"
+    restart: unless-stopped
+    command: ["-m", "8222"]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # MESSAGING PROFILE - Message processing services
+  # ============================================================================
+
+  message_engine:
+    container_name: message_engine
+    build:
+      context: ../services/message-engine
+      dockerfile: Dockerfile
+    image: asq-message-engine:local
+    profiles:
+      - messaging
+      - backend
+      - frontend
+      - all
+    networks:
+      - asq-network
+    depends_on:
+      nats:
+        condition: service_healthy
+    restart: always
+    environment:
+      WORK_ENV: ${WORK_ENV:-DEVELOP}
+      NATS_HOST: ${NATS_HOST:-nats_local}
+      NATS_PORT: ${NATS_PORT:-4222}
+      POSTMARK_API_URL: ${POSTMARK_API_URL:-https://api.postmarkapp.com/}
+      POSTMARK_API_KEY: ${POSTMARK_API_KEY}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-no-reply@asq.global}
+      SPRYNGSMS_API_URL: ${SPRYNGSMS_API_URL:-https://rest.spryngsms.com/v1}
+      SPRYNGSMS_API_KEY: ${SPRYNGSMS_API_KEY}
+      SMS_SENDER: ${SMS_SENDER:-ASQ Global}
+      LOG_LEVEL: ${LOG_LEVEL:-DEBUG}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      INCLUDE_BCC: ${INCLUDE_BCC:-False}
+
+  # ============================================================================
+  # BACKEND PROFILE - Backend API services
+  # ============================================================================
+
+  backend:
+    container_name: backend
+    build:
+      context: ..
+      dockerfile: apps/backend/Dockerfile
+    image: asq-backend:local
+    profiles:
+      - backend
+      - frontend
+      - all
+    networks:
+      - asq-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      message_engine:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: always
+    volumes:
+      - ../docs/asq-api-docs/swagger.yaml:/backend/asq-api-docs/swagger.yaml
+    environment:
+      TEST_MODE: ${TEST_MODE:-True}
+      DEBUG: ${DEBUG:-True}
+      RESEND_AUTH_TOKEN_DELAY: ${RESEND_AUTH_TOKEN_DELAY:-1}
+      AUTH_TOKEN_LIFETIME: ${AUTH_TOKEN_LIFETIME:-90000}
+      ACCESS_TOKEN_LIFETIME: ${ACCESS_TOKEN_LIFETIME:-30000}
+      POSTGRES_USER: ${POSTGRES_USER:-legion}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_SSL_MODE: ${POSTGRES_SSL_MODE:-disable}
+      POSTGRES_POOL_MIN: ${POSTGRES_POOL_MIN:-5}
+      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      BACKEND_PORT: ${BACKEND_PORT:-8000}
+      BACKEND_HOST: ${BACKEND_HOST:-backend}
+      MOCKED_KVK_SUGGEST: ${MOCKED_KVK_SUGGEST:-True}
+      KVK_PROFILE_RESOURCE_NAME: ${KVK_PROFILE_RESOURCE_NAME:-testprofile}
+      KVK_SEARCH_RESOURCE_NAME: ${KVK_SEARCH_RESOURCE_NAME:-testsearch}
+      KVK_API_USER_KEY: ${KVK_API_USER_KEY}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      BACKEND_URL: ${BACKEND_URL:-http://localhost:8000}
+      ENV_CONFIG: ${ENV_CONFIG:-test}
+      MOCK_GOOGLE_MAPS_CLIENT_FIND_PLACE_RESPONSE: ${MOCK_GOOGLE_MAPS_CLIENT_FIND_PLACE_RESPONSE:-False}
+      MOCK_GOOGLE_MAPS_CLIENT_PLACE_RESPONSE: ${MOCK_GOOGLE_MAPS_CLIENT_PLACE_RESPONSE:-False}
+      MOCK_GOOGLE_MAPS_CLIENT_AUTOCOMPLETE_RESPONSE: ${MOCK_GOOGLE_MAPS_CLIENT_AUTOCOMPLETE_RESPONSE:-False}
+      MOCK_ZAPIER_RESPONSE: ${MOCK_ZAPIER_RESPONSE:-True}
+      DATABASE_URL: ${DATABASE_URL:-postgres://legion:changeme@postgres:5432/postgres?sslmode=disable}
+      NATS_HOST: ${NATS_HOST:-nats_local}
+      NATS_PORT: ${NATS_PORT:-4222}
+      CHAT_DISABLED: ${CHAT_DISABLED:-False}
+      STREAM_API_KEY: ${STREAM_API_KEY}
+      STREAM_API_SECRET: ${STREAM_API_SECRET}
+    command: >
+      sh -c "dbmate wait
+      && (cd backend && dbmate up)
+      && cd backend/db/scripts
+      && psql $$DATABASE_URL -f db/sql/psql_system_tables.sql
+      && cd ../..
+      && psql $$DATABASE_URL -f db/scripts/db/sql/psql_ext_venue_mock.sql > /dev/null
+      && psql $$DATABASE_URL -f db/scripts/db/sql/psql_ext_geo_mock.sql > /dev/null
+      && psql $$DATABASE_URL -x -P pager=off -f db/scripts/db/sql/psql_data_generator.sql
+      && cd .. && sh start.sh"
+
+  # ============================================================================
+  # FRONTEND PROFILE - Frontend web application
+  # ============================================================================
+
+  frontend:
+    container_name: frontend
+    build:
+      context: ..
+      dockerfile: apps/frontend/Dockerfile
+    image: asq-frontend:local
+    profiles:
+      - frontend
+      - all
+    networks:
+      - asq-network
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: always
+    environment:
+      SERVER_PORT: ${SERVER_PORT:-3000}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      NODE_ENV: ${NODE_ENV:-production}
+      ENABLE_SITEMAP: ${ENABLE_SITEMAP:-enabled}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8000/api/}
+      SERVER_API_URL: ${SERVER_API_URL:-http://backend:8000/api/}
+      PUBLIC_WS_URL: ${PUBLIC_WS_URL:-ws://localhost:8000/ws/}
+      PUBLIC_GRAPHQL_WS_URL: ${PUBLIC_GRAPHQL_WS_URL:-ws://localhost:8000/graphql_ws/}
+      GRAPHQL_URL: ${GRAPHQL_URL:-http://localhost:8000/graphql}
+      GRAPHQL_URL_PROXY: ${GRAPHQL_URL_PROXY:-http://localhost:3000/graphql}
+      GRAPHQL_OPENAPI_TO_SERVER: ${GRAPHQL_OPENAPI_TO_SERVER:-http://backend:8000}
+      STREAM_CHAT_TOKEN: ${STREAM_CHAT_TOKEN}
+      DEFAULT_LOCALE: ${DEFAULT_LOCALE:-nl}
+      TIMEZONE: ${TIMEZONE:-Europe/Amsterdam}
+      STORYBLOK_PUBLIC_KEY: ${STORYBLOK_PUBLIC_KEY}
+      STORYBLOK_DRAFT_KEY: ${STORYBLOK_DRAFT_KEY}
+      PUBLIC_GOOGLE_PLACES_API_KEY: ${PUBLIC_GOOGLE_PLACES_API_KEY}
+      NEARBY_PLACES_MAP_DISABLED: ${NEARBY_PLACES_MAP_DISABLED:-1}
+      DISABLE_PRO_ICONS: ${DISABLE_PRO_ICONS:-false}
+      ENABLE_MANDATORY_SERVICES: ${ENABLE_MANDATORY_SERVICES:-1}
+      ENABLED_SENTRY_LOGS: ${ENABLED_SENTRY_LOGS:-0}
+
+  # ============================================================================
+  # ANALYTICS PROFILE - Analytics and webhooks
+  # ============================================================================
+
+  psychopomp:
+    container_name: psychopomp
+    build:
+      context: ../services/psychopomp
+      dockerfile: Dockerfile
+    image: asq-psychopomp:local
+    profiles:
+      - analytics
+      - all
+    networks:
+      - asq-network
+    depends_on:
+      redis:
+        condition: service_healthy
+      message_engine:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: always
+    environment:
+      ENV: ${WORK_ENV:-DEVELOP}
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      NATS_HOST: ${NATS_HOST:-nats_local}
+      NATS_PORT: ${NATS_PORT:-4222}
+      POLLING_DELAY: ${POLLING_DELAY:-180}
+      ZAPIER_WEBHOOK_URL: ${ZAPIER_WEBHOOK_URL}
+      MOCK_ZAPIER_ANALYTICS: ${MOCK_ZAPIER_ANALYTICS:-False}
+
+  # ============================================================================
+  # DEVTOOLS PROFILE - Development utilities
+  # ============================================================================
+
+  mailcatcher:
+    container_name: mailcatcher
+    build:
+      context: ../infra/mailcatcher
+      dockerfile: Dockerfile
+    image: asq-mailcatcher:local
+    profiles:
+      - devtools
+      - all
+    networks:
+      - asq-network
+    ports:
+      - "127.0.0.1:1080:1080"
+      - "127.0.0.1:1025:1025"
+    restart: unless-stopped

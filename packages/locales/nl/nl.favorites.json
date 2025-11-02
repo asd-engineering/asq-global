@@ -1,0 +1,13 @@
+{
+  "favorites": {
+    "buttons": {
+      "add_to_favorites": "Toevoegen aan favorieten",
+      "remove_from_favorites": "Verwijderen uit favorieten"
+    },
+    "description": "Welkom bij je favorietenlijst, een persoonlijke pagina waar je alle ruimtes kunt bijhouden waar je van houdt of die je wilt bezoeken. Met je favorietenlijst kun je deze plekken gemakkelijk opslaan en organiseren.",
+    "error": "Sorry, er ging iets mis",
+    "favorites_list_info": "Je favorietenlijst is meer dan alleen een verzameling; het is je go-to gids voor het plannen van een bijeenkomst, het delen van aanbevelingen met collega's of gewoon het bijhouden van locaties die je opvallen. Door locaties als favorieten te markeren, zorg je ervoor dat je favoriete plekken altijd binnen handbereik zijn, klaar voor wanneer je je volgende bijeenkomst plant of op zoek bent naar een inspirerende locatie.",
+    "subtitle": "Waar is dit voor?",
+    "title": "Jou favoriete lijst"
+  }
+}

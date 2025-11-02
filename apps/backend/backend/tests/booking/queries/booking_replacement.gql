@@ -1,0 +1,11 @@
+query ($booking_id: Int!) {
+    specific_booking(booking_id: $booking_id) {
+        booking_id
+        replacement {
+            booking_id
+            order {
+                order_id
+            }
+        }
+    }
+}

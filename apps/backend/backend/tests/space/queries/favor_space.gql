@@ -1,0 +1,9 @@
+mutation FavorSpace ($space_id: Int!) {
+    favor_space (space_id: $space_id) {
+        account_id
+        space {
+            space_id
+            space_name
+        }
+    }
+}

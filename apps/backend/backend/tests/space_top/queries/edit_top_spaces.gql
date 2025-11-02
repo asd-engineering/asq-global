@@ -1,0 +1,6 @@
+mutation ($input: [UpdatedSpaceTopInput!]!) {
+    edit_top_spaces(input: $input) {
+        space_id
+        is_highlighted
+    }
+}

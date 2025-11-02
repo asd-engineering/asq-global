@@ -1,0 +1,45 @@
+mutation validateOrganization($bank_ascription: String!, $iban: String!) {
+  specific_organisation_bank_info(bank_ascription: $bank_ascription, iban: $iban) {
+    organisation_bank_id
+    organisation_id
+    is_active
+    bank_ascription
+    iban
+  }
+}
+
+mutation resendInvoice($invoice_id: String!) {
+  resend_invoice(invoice_id: $invoice_id) {
+    result
+  }
+}
+
+query organizationBank {
+  fetch_iban_details {
+    organisation_bank_id
+    organisation_id
+    bank_ascription
+    is_active
+    iban
+  }
+}
+
+query organization($token: String!) {
+  viewerApiKey(apiKey: $token) {
+    getApiOrganisation {
+      organisationName
+      organisationId
+    }
+  }
+}
+
+query financeHistory {
+  all_finance_history {
+    payout_amount
+    invoice_id
+    payout_status
+    booking_id
+    ts_created
+    invoice_type
+  }
+}

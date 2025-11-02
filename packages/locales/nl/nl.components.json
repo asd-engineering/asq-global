@@ -1,0 +1,164 @@
+{
+  "components": {
+    "activate_confirmation": {
+      "label_description": "Je ruimte wordt zichtbaar voor gasten in hun zoekresultaten"
+    },
+    "activities_selector": {
+      "button_confirm": "Bevestig",
+      "button_label_learn_more": "Ontdek meer",
+      "button_label_primary": "Selecteer activiteiten",
+      "label_title": "Deze ruimte is geschikt voor de volgende activiteiten",
+      "label_title_selected": "Voor welke activiteiten is deze ruimte geschikt?",
+      "options": {
+        "we_celebrate": {
+          "label_checkbox": "We Celebrate",
+          "label_description": "Een feestelijke gelegenheid, maar geen dansfeest of harde muziek"
+        },
+        "we_meet": {
+          "label_checkbox": "We Meet",
+          "label_description": "Algemene bijeenkomsten die gericht zijn op het uitwisselen van informatie en meningen"
+        },
+        "we_present": {
+          "label_checkbox": "We Present",
+          "label_description": "Een persoon is aan het presenteren voor het gezelschap. Of er wordt bijvoorbeeld een film vertoond"
+        },
+        "we_train": {
+          "label_checkbox": "We Train",
+          "label_description": "De trainer legt iets uit maar interactie met de groep is ook belangrijk"
+        },
+        "we_work": {
+          "label_checkbox": "We Work",
+          "label_description": "Een ruimte om te werken, alleen of samen met anderen"
+        }
+      }
+    },
+    "agenda_synch_modal": {
+      "action_button_text": "Ga naar agendasynchronisatie",
+      "label_description": "Koppel eerst een online agenda voordat je deze ruimte publiceert",
+      "label_header": "Actie vereist",
+      "link_text": "Uitleg vind je hier"
+    },
+    "booking": {
+      "answer": {
+        "answer_before": "Reageer voor",
+        "to_answer": "Te beantwoorden"
+      },
+      "booking_time": "Geboekte tijd",
+      "pay": {
+        "pay_before": "Betaal voor",
+        "to_be_paid": "Te betalen"
+      }
+    },
+    "deactivate_confirmation": {
+      "label_description": "De ruimte wordt gedeactiveerd en komt niet meer voor in zoekresultaten. Waarschuwing! Als je een externe agenda hebt gesynchroniseerd met deze ruimte, wordt de synchronisatie automatisch gedeactiveerd. Als je later besluit je ruimte te activeren, moet je je agenda opnieuw handmatig synchroniseren"
+    },
+    "delete_confirmation": {
+      "button_label_back": "Ga terug",
+      "button_label_remove": "Verwijder",
+      "label_description": "Je kunt deze actie niet ongedaan maken",
+      "label_header": "Weet je het zeker?"
+    },
+    "empty_view": {
+      "not_selected": {
+        "description": "Selecteer ten minste één ruimte",
+        "title": "Geen ruimtes geselecteerd"
+      },
+      "space": {
+        "add_first_space": "Voeg mijn eerste ruimte toe",
+        "create_first_space": "Maak je eerste ruimte aan en begin met verdienen",
+        "no_spaces": "Nog geen ruimte aangemaakt"
+      },
+      "venue": {
+        "add_first_venue": "Voeg mijn eerste locatie toe",
+        "create_first_venue": "Maak je eerste locatie aan en begin met verdienen!",
+        "no_venues": "Je hebt nog geen locatie aangemaakt"
+      }
+    },
+    "form_time_table_checkbox": {
+      "button_label_primary": "Toepassen",
+      "errors": {
+        "open_hours_less": "Je moet minimaal 4 uur lang geopend zijn"
+      },
+      "label_selector_popup": "Openingstijden"
+    },
+    "multiple_photo_selector": {
+      "label_advertised": "Getoonde foto",
+      "label_drag_and_drop_advertised": "Sleep de afbeelding voor je advertentie naar het grote vak",
+      "label_drag_and_drop_info": "Of sleep je foto hier naartoe"
+    },
+    "organisation_labels_rating": {
+      "unreliable": "Onbetrouwbaar",
+      "low_rate": "Lage Acceptatiegraad",
+      "moderate_rate": "Gematigde Acceptatiegraad",
+      "average_rate": "Gemiddelde Acceptatiegraad",
+      "reliable": "Betrouwbaar",
+      "super_reliable": "Zeer Betrouwbaar"
+    },
+    "social_location_modal": {
+      "description": "<h4>MVO is volgens MVO Nederland:</h4> <br/> <p>Een onderneming onderneemt maatschappelijk verantwoord indien zij haar activiteiten bewust richt op het toevoegen van waarde aan zowel people, planet als profit, daarin steeds opnieuw een zorgvuldige balans zoekt, daarover op een actieve en transparante manier verantwoording aflegt en daarover met haar stakeholders een open dialoog voert.<p> <br/> <p>Bedrijven kunnen zelfs nog een stapje verder gaan en zich richten op nieuwe marktkansen, groei en innovatie met winst voor mens, maatschappij en milieu. Nu en in de toekomst.</p>",
+      "list": "<ul>MVO is de standaard voor ondernemen in de 21ste eeuw. <span>Uitgangspunten zijn hierbij:</span></ul> <br/> <li>MVO is een integrale visie op ondernemerschap, waarbij het bedrijf waarde creëert op economisch (profit), ecologisch (planet) en sociaal (people) gebied.</li> <br/> <li>MVO is verankerd in alle bedrijfsprocessen. Bij iedere bedrijfsbeslissing wordt een afweging gemaakt tussen verschillende stakeholderbelangen: de belangen van betrokken personen, bedrijven en organisaties. MVO is maatwerk. Voor iedere onderneming zien de MVO-activiteiten er anders uit. Dit hangt af van bedrijfsgrootte, sector, cultuur van de onderneming en bedrijfsstrategie.</li><br/> <li>MVO is een proces en geen eindbestemming. De doelen die worden nagestreefd veranderen in de tijd en met elke bedrijfsbeslissing. Er wordt door de onderneming gezocht naar haalbare stappen om de maatschappelijke verantwoordelijkheid vorm te geven.</li>",
+      "title": "Wat is MVO?"
+    },
+    "space_configurations_selector": {
+      "default_switcher": {
+        "default": "Standaard",
+        "on_request": "Op aanvraag"
+      },
+      "input_placeholder_attendees": "deelnemers",
+      "input_placeholder_attendees_empty": "Maximum aantal deelnemers",
+      "input_placeholder_price": "Geef de prijs op",
+      "items": {
+        "banquet": {
+          "label_checkbox": "Eetzaal",
+          "label_description": "Een huiselijke setting en -sfeer met bijvoorbeeld (eet)tafel, bankstel, sfeerverlichting, etc."
+        },
+        "block": {
+          "label_checkbox": "Blokvorm",
+          "label_description": "Een gesloten blokopstelling. Handig voor vergaderingen"
+        },
+        "circle": {
+          "label_checkbox": "Cirkelvormig",
+          "label_description": "Een ronde tafel. Je kunt de andere deelnemers goed zien. Er is geen \"beste\" plek. "
+        },
+        "classroom": {
+          "label_checkbox": "Klassikaal",
+          "label_description": "Stoelen en individuele tafeltjes in rijen. Voor seminars en trainingen"
+        },
+        "cocktail-style": {
+          "label_checkbox": "Cocktail opstelling",
+          "label_description": "Geen stoelen of tafels. Om zelf in te richten of bijvoorbeeld een expositie"
+        },
+        "informal": {
+          "label_checkbox": "Informeel",
+          "label_description": "Een losse huiselijke sfeer met een (eet)tafel, bank etc."
+        },
+        "open_space": {
+          "label_checkbox": "Geen tafels of stoelen",
+          "label_description": "Ruimte om te bewegen. Yoga, dansles, expositie?"
+        },
+        "relaxed-living-room": {
+          "label_checkbox": "Informele huiskamer",
+          "label_description": "Een losse huiselijke sfeer met een (eet)tafel, bank etc."
+        },
+        "standing": {
+          "label_checkbox": "Geen tafels of stoelen",
+          "label_description": "Geen stoelen of tafels. Voor een eigen inrichting of bijvoorbeeld dansen"
+        },
+        "theater": {
+          "label_checkbox": "Theater ",
+          "label_description": "Stoelen in rijen, zonder tafels. Zeer geschikt voor presentaties, filmvertoningen, etc."
+        },
+        "u-shape": {
+          "label_checkbox": "U-vorm",
+          "label_description": "Een open rechthoekige opstelling. Voor goede interactie tijdens presentaties en trainingen "
+        }
+      }
+    },
+    "space_selector": {
+      "select_all": "Selecteer alle ruimten",
+      "spaces": "Ruimten",
+      "tip": "Let op 👆, hier kun je de geselecteerde ruimte(n) beheren",
+      "whole_venue": "Gehele locatie"
+    }
+  }
+}

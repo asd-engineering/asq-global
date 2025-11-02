@@ -1,0 +1,32 @@
+{
+  "code_verify": {
+    "button_label_change_login_email": "E-mail adres aanpassen",
+    "button_label_change_login_phone": "Telefoonnummer wijzigen",
+    "button_label_change_phone_number": "Telefoonnummer wijzigen",
+    "button_label_change_signup_email": "E-mail adres aanpassen",
+    "button_label_code_login": "Login",
+    "button_label_phone_verify": "Verifieer",
+    "button_label_resend_login_email": "Link opnieuw sturen",
+    "button_label_resend_login_phone": "Stuur code nogmaals",
+    "button_label_resend_signup_email": "Link opnieuw versturen",
+    "button_label_resend_timer": "Herhaal over",
+    "button_label_update_email": "E-mail aanpassen",
+    "button_label_update_phone_number": "Telefoonnummer aanpassen",
+    "errors": {
+      "code_empty": "Vul aub de code in",
+      "email_empty": "Vul aub je e-mail in",
+      "email_incorrect": "E-mail format onjuist",
+      "phone_empty": "Vul aub je telefoonnummer in",
+      "phone_incorrect": "Format telefoonnummer niet correct"
+    },
+    "label_header": "Nog een ding...",
+    "label_login_email_info": "Om in te loggen gebruik je de link die we je ge-e-maild hebben",
+    "label_login_phone_info": "Om in te loggen met je mobiel voer je de vier cijferige code (SMS) in",
+    "label_phone_code": "4-cijferige code",
+    "label_phone_verification_info": "Verifieer alsjeblieft je telefoonnummer",
+    "label_question_login_email": "Heb je een linkje ontvangen?",
+    "label_question_login_phone": "Je hebt geen code ontvangen?",
+    "label_question_signup_email": "Heb je geen link ontvangen?",
+    "label_signup_email_info": "Verifieer nu je e-mail adres met de link die naar je mailbox gestuurd is."
+  }
+}

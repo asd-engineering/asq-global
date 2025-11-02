@@ -1,0 +1,7 @@
+mutation {
+    clear_all_notifications{
+    event_notification_id
+    account_id
+    is_deleted
+    }
+}

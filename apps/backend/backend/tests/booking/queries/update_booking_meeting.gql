@@ -1,0 +1,14 @@
+mutation (
+    $booking_id: Int!
+    $input: BookingMeetingUpdateInput!
+) {
+    update_booking_meeting (
+        booking_id: $booking_id
+        input: $input
+    ) {
+        booking_id
+        meeting_name
+        booking_status
+        is_afterpay_requested
+    }
+}

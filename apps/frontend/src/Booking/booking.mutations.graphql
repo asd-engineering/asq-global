@@ -1,0 +1,210 @@
+mutation submitFreeBooking($bookingId: Int!) {
+  submit_free_booking(booking_id: $bookingId) {
+    booking_id
+    booking_status
+  }
+}
+
+mutation approveBooking($id: Int!) {
+  booking_approve(booking_id: $id) {
+    booking_id
+    ts_reservation_end
+    booking_status
+    ts_reservation_end
+    order {
+      ts_host_approval_dl
+      ts_customer_approval_dl
+      ts_order_cancellation_dl
+      order_state
+    }
+    origin {
+      booking_id
+      ts_reservation_end
+      booking_status
+      ts_reservation_end
+      order {
+        ts_host_approval_dl
+        ts_customer_approval_dl
+        ts_order_cancellation_dl
+        order_state
+      }
+    }
+  }
+}
+
+mutation updateBookingMeeting($id: Int!, $data: BookingMeetingUpdateInput!) {
+  update_booking_meeting(booking_id: $id, input: $data) {
+    booking_id
+    booking_status
+    meeting_name
+    meeting_description
+    origin {
+      booking_id
+      booking_status
+      meeting_name
+      meeting_description
+    }
+  }
+}
+
+mutation requestPaymentLink($data: PaymentInput!) {
+  create_payment_link(input: $data) {
+    payment_link
+  }
+}
+
+mutation requestPayTime($id: Int!) {
+  update_booking(booking_id: $id, input: { extend_reservation: true }) {
+    booking_id
+    is_reservation_extended
+    ts_reservation_end
+    order {
+      ts_host_approval_dl
+      ts_customer_approval_dl
+      ts_order_cancellation_dl
+    }
+    origin {
+      booking_id
+      is_reservation_extended
+      ts_reservation_end
+      order {
+        ts_host_approval_dl
+        ts_customer_approval_dl
+        ts_order_cancellation_dl
+      }
+    }
+  }
+}
+
+mutation rejectBooking($id: Int! $reason: String! $optedOutAsProspect: Boolean) {
+  booking_decline_by_vendor(booking_id: $id cancellation_reason: $reason opted_out_as_prospect: $optedOutAsProspect) {
+    booking_id
+    booking_status
+    order {
+      ts_host_approval_dl
+      ts_customer_approval_dl
+      ts_order_cancellation_dl
+      order_state
+    }
+    origin {
+      booking_id
+      booking_status
+      order {
+        ts_host_approval_dl
+        ts_customer_approval_dl
+        ts_order_cancellation_dl
+        order_state
+      }
+    }
+  }
+}
+
+mutation cancelBooking($id: Int!, $reason: String!, $onlyUpdates: Boolean) {
+  booking_cancelling(booking_id: $id, cancellation_reason: $reason, only_updates: $onlyUpdates) {
+    booking_id
+    booking_status
+    cancellation_reason
+    order {
+      ts_host_approval_dl
+      ts_customer_approval_dl
+      ts_order_cancellation_dl
+      refunded_total
+      total_paid
+      order_state
+    }
+    origin {
+      booking_id
+      booking_status
+      cancellation_reason
+      order {
+        ts_host_approval_dl
+        ts_customer_approval_dl
+        ts_order_cancellation_dl
+        refunded_total
+        total_paid
+        order_state
+      }
+    }
+  }
+}
+
+mutation deleteDraftBooking($id: Int!) {
+  draft_booking_delete(booking_id: $id) {
+    booking_id
+    origin {
+      booking_id
+    }
+  }
+}
+
+mutation addBookingPayer($input: PayerInput!) {
+  create_booking_payer(input: $input) {
+    account_id
+  }
+}
+
+mutation authCalendar($input: CalendarAuthCodeInput!) {
+  get_calendar_auth_code_link(input: $input) {
+    auth_code_link
+  }
+}
+
+mutation syncSpaceCalendar(
+  $calendar_id: String!
+  $space_id: Int!
+) {
+  sync_space_calendar(
+    calendar_id: $calendar_id,
+    space_id: $space_id
+  ) {
+    account_id
+    space_id
+    calendar_deleted
+    is_synchronized
+    provider_name
+    profile_id
+    calendar_id
+    calendar_name
+    ts_last_sync
+  }
+}
+
+mutation createSpaceCalendar(
+  $space_id: Int!,
+  $state_token: String!
+) {
+  create_space_calendar(
+    space_id: $space_id,
+    state_token: $state_token
+  ) {
+    account_id
+    space_id
+    calendar_deleted
+    is_synchronized
+    provider_name
+    profile_id
+    calendar_id
+    calendar_name
+    ts_last_sync
+  }
+}
+
+mutation unlinkSpaceCalendar($space_id: Int!, $has_rollback_selected: Boolean) {
+  unlink_calendar(space_id: $space_id, has_rollback_selected: $has_rollback_selected) {
+    account_id
+    space_id
+    calendar_deleted
+    is_synchronized
+    provider_name
+    profile_id
+    calendar_id
+    calendar_name
+    ts_last_sync
+  }
+}
+
+mutation getCalendarPermissions($calendar_id: String!, $space_id: Int!) {
+  get_extended_calendar_permissions(calendar_id: $calendar_id, space_id: $space_id) {
+    auth_code_link
+  }
+}

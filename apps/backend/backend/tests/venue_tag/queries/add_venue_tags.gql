@@ -1,0 +1,12 @@
+mutation ($venue_id: Int! $tag_ids: [Int!]!) {
+    add_venue_tags(
+        venue_id: $venue_id
+        tag_ids: $tag_ids
+    ) {
+        tag_id
+        nl
+        en
+        importance
+        is_active
+    }
+}

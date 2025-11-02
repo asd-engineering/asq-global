@@ -1,0 +1,2007 @@
+
+type OrganisationBank {
+    organisation_bank_id: Int
+    organisation_id: Int
+    bank_ascription: String
+    iban: String
+    is_active: Boolean
+    account_type: String
+    is_joined_account: Boolean
+    country_name: String
+
+}
+
+type TeamMember {
+    email: String!
+}
+directive @auth on FIELD_DEFINITION
+directive @admin on FIELD_DEFINITION
+directive @show_if_auth on FIELD
+directive @cacheSchemaResponse on SCHEMA
+
+union SlugInstance = Space | Venue
+
+type IsAvailable {
+    is_available: Boolean!
+}
+
+type Query {
+    "Bookings listing for the dashboard"
+    get_bookings(filters: BookingOverviewFiltersInput): [Booking]! @auth
+
+    specific_booking(booking_id: Int! @owner): Booking @auth
+
+    specific_booking_by_hash(booking_hash: String!): Booking!
+
+    specific_space(space_id: Int!): Space!
+
+    "Check if the customer can be refunded on booking cancellation"
+    check_refund(booking_id: Int!): RefundDetails! @auth
+
+    specific_instance_by_slug(slug: String!): SlugInstance!
+
+    specific_venue(venue_id: Int!): Venue!
+
+    "List of all customer favorite spaces"
+    customer_favorite_spaces(pagination: Pagination, first: Int, skip:Int): [Space]! @auth
+
+    "List of all notifications"
+    get_notifications(venue_id: Int): [EventNotification]! @auth
+
+    "List of bookings for today"
+    get_day_overview(venue_id: Int! @owner): [Booking]! @auth
+
+    "Get companies by company name"
+    get_companies(company_name: String!): [Company]!
+
+    "List of all venue services for the specific venue"
+    venue_services(venue_id: Int!): [VenueService]!
+
+    "List of all venue features for the specific venue"
+    venue_features(venue_id: Int!): [VenueFeature]!
+
+    "List of all remaining services for the specific space within the specific datetime range"
+    space_service_balance(
+        space_id: Int!,
+        booking_start: String!,
+        booking_end: String!,
+        pagination: Pagination,
+        first: Int
+        skip: Int
+        booking_edit_mode: BookingEditModeInput
+    ): [SpaceServiceBalance]!
+
+    "List of all inventory services for the specific venue with related spaces"
+    inventory_services(
+        venue_id: Int! @owner,
+        pagination: Pagination,
+        first: Int
+        skip: Int
+    ): [InventoryService]!
+
+    "Get all existed team mates for particular vendor"
+    all_team_members: [Account]!
+
+    "Get the chat object for the provided user. Space, venue or booking IDs must be provided otherwise the support chat with administration will be opened."
+    get_chat(booking_id: Int space_id: Int venue_id: Int event_name: ChatMessageType): Chat! @auth
+
+    "Get iban details"
+    fetch_iban_details: OrganisationBank @auth
+    "Get finance history"
+    all_finance_history: [Finance]! @auth
+    "Check if phone number is valid"
+    phone_validity(input: PhoneInput!): PhoneValidity!
+    "Get booking invoices listing"
+    get_booking_invoices_history(booking_id: Int!): [Invoice]!
+
+    "Get external calendars for the selected user"
+    get_external_calendars_by_provider_name(
+        auth_code: String
+        provider_name: CalendarProviderType!
+        space_id: Int! @owner
+    ): [Calendar]! @auth
+
+    "Get OAuth2 authorization URL for the selected social network provider"
+    get_social_network_authorization_url(
+        social_network: String!
+        auth_flow: AuthFlow!
+    ): SocialNetworkAuthUrl!
+
+    "Get spaces list matching the provided slugs"
+    get_spaces_by_slug(space_slugs: [String!]!): [Space!]!
+
+    "Get external calendars for the selected user"
+    get_external_calendars_by_provider_name(
+        auth_code: String
+        provider_name: CalendarProviderType!
+        space_id: Int! @owner
+    ): [Calendar]! @auth
+
+    "Get OAuth2 authorization URL for the selected social network provider"
+    get_social_network_authorization_url(
+        social_network: String!
+        auth_flow: AuthFlow!
+    ): SocialNetworkAuthUrl!
+
+    "Get Google place info given the place ID"
+    get_place_info(place_id: String! google_session_token: String): PlaceInfo!
+
+    "Get Google place suggestions for autocomplete request"
+    places_autocomplete(autocomplete_request: String! google_session_token: String language: String): PlacesSuggestion!
+
+    "Get place geocode by its name (1600 Amphitheatre Parkway, Mountain View, CA -> lat 37.423021, long -122.083739"
+    get_geocode(address: String!): [PlaceDetailsResult!]!
+
+    "Get all locations (cities, regions)"
+    get_all_locations(
+        entity_type: LocationType!
+        pagination: Pagination
+        location: LocationInput
+        show_all: Boolean
+    ): AllSeoEntitiesResponse!
+
+    "Get specific location by its slug"
+    get_specific_location(slug: String! pagination: Pagination tag: String): SeoEntity!
+
+    "Get public details about the organisation collection with provided slug"
+    get_collection(slug: String!): Collection!
+
+    "Get current user organisation collection details"
+    get_user_organisation_collection: Collection! @auth
+
+    "Get all organisation spaces with optional filter by venue ID"
+    get_collection_spaces(collection_id: Int! venue_id: Int pagination: Pagination): AllCollectionSpaces!
+
+    "Get all social media options"
+    get_all_social_media: [SocialMedia!]!
+
+    "Get calendar data for specified space (for space page, vendor dashboard, availability calendar)"
+    get_spaces_calendar_data(
+        venue_id: Int
+        space_ids: [Int!]
+        week: Int
+        months: [Int!]
+        year: Int
+        booking_edit_mode: BookingEditModeInput
+    ): [SpaceCalendarData!]!
+
+    "Get all available tags"
+    get_all_tags: [Tag!]!
+
+    "Get all user feedbacks"
+    get_all_feedbacks: [Feedback!]!
+
+    "Get top spaces (highlighted) for the home page"
+    get_top_spaces: [Space!]!
+
+    # Admin queries
+    "Get all available active spaces except highlighted"
+    get_all_active_spaces: [Space!]! @admin
+
+    "Get all active spaces"
+    get_all_spaces: [Space!]! @admin
+
+    "Get access and refresh tokens for the selected vendor account ID"
+    get_vendor_tokens(account_id: Int!): Account! @admin
+
+    "Get access and refresh tokens for the selected customer account ID"
+    get_customer_tokens(account_id: Int!): Account! @admin
+
+    "Get all vendors"
+    get_vendors: [Account]! @auth
+
+    "Get all bookers"
+    get_customers: [Account]! @admin
+
+    "Get all bookings with payouts"
+    all_payouts: [PayoutBooking]! @admin
+
+    "Get all venue coupons (for vendors and team members only)"
+    get_all_venue_coupons(venue_id: Int! @owner): [Coupon]! @auth
+
+    "Get all available system notifications"
+    get_system_notifications: [Event!]!
+
+    "Get all user system notifications"
+    get_all_user_system_notifications: [AccountEvent!]! @auth
+
+    "Get all available FAQ categories"
+    get_all_faq_categories: [FaqCategory!]!
+
+    "Get all available FAQ stories by provided slug"
+    get_all_faq_category_stories(category_slug: String! pagination: Pagination!): FaqStoriesResponse!
+
+    "Get specific Helpdesk story by provided slug"
+    get_helpdesk_story(story_slug: String! preview: Boolean!): CMSStory!
+
+    "Full-text search within FAQ stories"
+    search_helpdesk_stories(search_term: String!): BlogStoriesResponse!
+
+    "Get all available How To articles"
+    get_all_how_to_articles(pagination: Pagination!): BlogStoriesResponse!
+
+    "Get specific How To article by provided slug"
+    get_how_to_article(article_slug: String! preview: Boolean!): CMSStory!
+
+    "Get all available Blog articles"
+    get_all_blog_articles(pagination: Pagination!): BlogStoriesResponse!
+
+    "Get specific Blog article by provided slug"
+    get_blog_article(article_slug: String! preview: Boolean!): CMSStory!
+
+    "Get CMS content for the home page (as a json string)"
+    get_home_page_cms_content: CMSStory!
+
+    "Get CMS content for the footer (as a json string)"
+    get_footer_cms_content: CMSStory!
+
+    "Get CMS content for the about us page (as a json string)"
+    get_about_us_cms_content: CMSStory!
+
+    "Get CMS content for the home vendor page (as a json string)"
+    get_home_vendor_cms_content: CMSStory!
+
+    "Get data for main menu"
+    get_main_menu_data: MainMenuData!
+}
+
+schema @cacheSchemaResponse {
+    query: Query
+}
+directive @owner on ARGUMENT_DEFINITION
+directive @vendor on FIELD_DEFINITION
+
+type EmptyResult{
+    result: String!
+}
+
+type Mutation {
+    "Mutation for switching the current user role state"
+    switch_user_role_state(role_state: UserRoleState!): Account! @auth
+
+    "Delete user account (soft delete, all data stays in the database, user can signup with the same email again"
+    delete_account: Account @auth
+
+    update_booking(
+        booking_id: Int!
+        input: BookingUpdateInput!
+    ): Booking! @auth
+
+    "Approve booking by vendor side"
+    booking_approve(
+        booking_id: Int! @owner
+    ): Booking!
+
+    "Cancel booking"
+    booking_cancelling (
+        booking_id: Int! @owner
+        cancellation_reason: String!
+        only_updates: Boolean
+    ): Booking! @auth
+
+    "Decline the booking request for vendor"
+    booking_decline_by_vendor (
+        booking_id: Int! @owner
+        cancellation_reason: String!
+        opted_out_as_prospect: Boolean
+    ): Booking! @auth
+
+    "Decline the booking offer for customer"
+    offer_decline_by_customer (
+        booking_id: Int! @owner
+        cancellation_reason: String!
+    ): Booking! @auth
+
+    "Update meeting information (name, description) and organisation details"
+    update_booking_meeting(
+        booking_id: Int!
+        input: BookingMeetingUpdateInput!
+    ): Booking! @auth
+
+    "Delete the booking with DRAFT status"
+    draft_booking_delete(
+        booking_id: Int!
+    ): Booking! @auth
+
+    create_space(
+        input: SpaceInput! @owner
+    ): Space!
+
+    "Create or update space categories in bulk"
+    bulk_create_space_categories(
+        objects: [SpaceCategoryCreateInput!]!
+        space_id: Int @owner
+    ): [SpaceCategory!]!
+
+    "Create or update space configurations in bulk"
+    bulk_create_space_configurations(
+        objects: [SpaceConfigurationCreateInput!]!
+        space_id: Int @owner
+    ): [SpaceConfiguration!]!
+
+    "Create or update space features in bulk"
+    bulk_create_space_features(
+        feature_ids: [Int!]!
+        space_id: Int @owner
+    ): [SpaceFeature!]!
+
+    "Link previously created images with space in bulk"
+    bulk_create_space_images(
+        images_ids: [Int!]!
+        space_id: Int @owner
+    ): [Image!]!
+
+    "Create or update space services in bulk"
+    bulk_create_space_services(
+        objects: [SpaceServiceCreateInput!]!
+        space_id: Int @owner
+        label_id: Int!
+    ): [SpaceService!]!
+
+    "Add space to favorites"
+    favor_space(
+        space_id: Int!
+    ): FavoriteSpace! @auth
+
+    "Remove space from favorites"
+    remove_space_from_favorites(
+        space_id: Int!
+    ): EmptyResult! @auth
+
+    "Generate a link for booking payment"
+    create_payment_link(input: PaymentInput!): PaymentLink
+
+    "Create account for payer"
+    create_booking_payer(input: PayerInput!): Account!
+
+    "Manage spaces availability in bulk"
+    manage_spaces_availability(input: SpacesAvailabilityInput! @owner): [SpaceAvailability]!
+
+    "Set is_read=True for particular event record"
+    read_notification(event_notification_ids: [Int]!): [EventNotification]! @auth
+
+    "Set is_delete=True for particular event record"
+    delete_notification(event_notification_id: Int!): EventNotification @auth
+
+    "Set is_delete=True for particular account"
+    clear_all_notifications(venue_id: Int): [EventNotification]! @auth
+
+    "Check specific organisation_bank info by iban and bank_ascription"
+    specific_organisation_bank_info(bank_ascription: String!, iban: String!): OrganisationBank @auth
+
+    "Sending invitation links from vendor to be a member of the team"
+    send_teammate_invitations(emails: [String]): [Account]! @auth
+
+    "Delete user from the vendor team"
+    delete_team_member(email: String!): [Account]! @auth
+
+    "Link service to venue spaces and/or update service details"
+    inventory_bulk_spaces_linking(
+        venue_id: Int!
+        system_service_id: Int!
+        label_id: Int!
+        inventory_service: InventoryServiceUpdateInput!
+        space_ids: [Int!]
+    ): [InventoryService!]! @auth
+
+    "Resend invoice to the user's email"
+    resend_invoice(invoice_id: String! @owner): EmptyResult!
+
+    "Generate a calendar auth link for obtaining the auth code"
+    get_calendar_auth_code_link(input: CalendarAuthCodeInput!): CalendarAuthCodeLink! @vendor
+
+    "Generate a link for extended calendar permissions"
+    get_extended_calendar_permissions(calendar_id: String! space_id: Int! @owner): CalendarAuthCodeLink! @auth
+
+    "Create the external calendar from scratch and migrate all the space events to it (bookings, availability slots)"
+    create_space_calendar(
+        space_id: Int! @owner
+
+        "Calendar synchronization security state token (fetched from URL parameters after redirect from the external API"
+        state_token: String!
+    ): Calendar!
+
+    "Synchronize internal space calendar with one of the existing external calendars (Google, iCloud, Outlook etc.)"
+    sync_space_calendar(
+        "ID of the external calendar to which the synchronization must be applied"
+        calendar_id: String!
+
+        space_id: Int! @owner
+    ): Calendar!
+
+    "Unlink the calendar for the space with provided ID"
+    unlink_calendar(space_id: Int! @owner has_rollback_selected: Boolean): Calendar!
+
+    "Get user access tokens from the email token"
+    get_access_tokens(email_token: String!): Account
+
+    "Get calculations for the booking setup"
+    get_booking_preliminary_calculation(input: BookingPreliminaryCalculationInput!): BookingPreliminaryCalculation!
+
+    "Create collection"
+    create_collection(input: CollectionInput): Collection! @vendor
+
+    "Update collection details"
+    update_collection(input: CollectionInput! @owner): Collection!
+
+    "Apply coupon code"
+    apply_coupon(code: String! space_id: Int!): Coupon! @auth
+
+    "Remove active coupon code"
+    remove_coupon(coupon_id: Int!): Coupon! @auth
+
+    "deactivate coupon"
+    deactivate_coupon(coupon_id: Int!): Coupon! @auth
+
+    "Add new coupon"
+    add_coupon(input: CouponCreationInput!): Coupon! @auth
+
+    "Edit existing coupon"
+    edit_coupon(input: CouponEditingInput!): Coupon! @auth
+
+    "Update city SEO"
+    update_city_seo(input: SeoCityDetails!): LocationSeo! @admin
+
+    "Add new tag to the system"
+    add_new_tag(tag_name_nl: String! tag_name_en: String! tag_importance: Int!): [Tag!] @admin
+
+    "Attach venue tags"
+    add_venue_tags(tag_ids: [Int!]! venue_id: Int!): [VenueTag]! @auth
+
+    "Delete feedback"
+    delete_feedback(feedback_id: Int!): [Feedback]! @admin
+
+    "Add new feedback"
+    add_feedback(
+        avatar_image: String
+        user_name: String!
+        user_company_name: String
+        user_company_position: String
+        user_role: UserRoleState!
+        feedback: String!
+    ): Feedback! @admin
+
+    "Edit feedback"
+    edit_feedback(
+        feedback_id: Int!
+        avatar_image: String
+        is_avatar_changed: Boolean!
+        user_name: String
+        user_company_name: String
+        user_company_position: String
+        user_role: UserRoleState
+        feedback: String
+    ): Feedback! @admin
+
+    "Edit highlighted locations"
+    edit_top_spaces(input: [UpdatedSpaceTopInput!]!): [Space!]! @admin
+
+    "Submit free booking (when the coupon code has 100% discount rate)"
+    submit_free_booking(booking_id: Int! @owner): Booking! @auth
+
+    "Update user notification preferences"
+    update_user_notification_preferences(input: [UpdatedUserNotificationInput!]!): [AccountEvent!]! @auth
+
+    "Update space SEO"
+    update_space_seo(input: SpaceSeoDetails!): SpaceSeo! @admin
+}
+enum BookingStatus {
+    "Bookings cancelled by vendor or customer"
+    CANCELLED
+    "Booking request/offer was declined by the vendor/customer respectively"
+    DECLINED
+    "Booking is created but not all mandatory fields are provided. Can't be paid"
+    DRAFT
+    "Expired bookings (not being paid within the payment deadline)"
+    EXPIRED
+    "Bookings being paid and the event hasn't started yet"
+    PAID
+    "Bookings being paid and the event has already finished"
+    PASSED
+    "Bookings with the payment currently being in process by the external payment system"
+    PAYMENT_PROCESSING
+    "Bookings pending for payment"
+    PENDING
+}
+enum BookingType {
+    "Booking for space the customer can book without vendor confirmation"
+    DIRECT
+    "Booking created by vendor and been offered to the customer"
+    OFFER
+    "Booking which needs to be validated and approved by the vendor"
+    REQUEST
+}
+type Booking {
+    attendees: Int!
+    booking_hash: String
+    booking_id: Int!
+    booking_meta: BookingMeta
+    booking_status: BookingStatus!
+    booking_type: BookingType!
+    "The booking cancellation reason provided by the vendor"
+    cancellation_reason: String
+    day_number: Int
+    "Is the discount applied"
+    is_discount_applied: Boolean!
+    "Does the booking has afterpay requested"
+    is_afterpay_requested: Boolean!
+    "Is the dispute process opened"
+    is_on_dispute: Boolean!
+    "Whether the customer has already asked for payment time extention"
+    is_reservation_extended: Boolean!
+    "Is the booking visible at the customer dashboard"
+    is_visible: Boolean!
+    is_deleted: Boolean
+    "Event description"
+    meeting_description: String
+    "The name of the event"
+    meeting_name: String
+    "Time in minutes within which the offer is valid"
+    offer_validity_time: Int
+    order: Order!
+    "Time in minutes within which the order can be cancelled"
+    order_cancellation_time: Int
+    reservation_time: Int!
+    "Unix timestamp of the event end"
+    slot_end: Int!
+    "Unix timestamp of the event start"
+    slot_start: Int!
+    start_time: String
+    end_time: String
+    space: Space
+    "Unix timestamp of the event end with the service break included (for vendor dashboard use)"
+    tech_slot_end: Int
+    "Unix timestamp of the event start with the preparation time included (for vendor dashboard use)"
+    tech_slot_start: Int
+    "Unix timestamp of the booking reservation deadline"
+    ts_reservation_end: Int!
+    week_number: Int
+
+    "The original booking if the booking is a change request (replacement) to another booking"
+    origin: Booking
+
+    "The replacement booking if the booking is an origin to another booking"
+    replacement: Booking
+
+    "History of the booking state changes"
+    booking_history: [BookingHistory!]!
+
+    can_be_edited: Boolean
+    ts_created: Int
+}
+type BookingMeta {
+    coupon: Coupon
+    venue_working_time: [WorkingTime!]
+    is_prospect_booking: Boolean
+}
+type BookingSlots {
+    booking_end: String!
+    booking_start: String!
+}
+type RefundDetails {
+    "If the refund is available"
+    is_available: Boolean!
+    "The currency of the payment"
+    refund_currency: String
+    "The refund total amount"
+    refund_total: Float!
+}
+type BookingPreliminaryCalculation {
+    "Space price for the selected time range (service fee included, VAT excluded)"
+    space_price_with_service_fee_vat_excl: Float!
+
+    "Space price for the selected time range"
+    space_price: Float!
+
+    "Configuration price (service fee included, VAT excluded)"
+    configuration_price_with_service_fee_vat_excl: Float!
+
+    "Price of the selected configuration type (can be 0 if the default seating configuration is selected)"
+    configuration_price: Float!
+
+    order_items: [OrderItemPreliminaryCalculation!]
+
+    "Total of the booking setup excluding VAT"
+    total_vat_excl: Float!
+
+    "Total of the 21% VAT (can be 0)"
+    vat_21: Float!
+
+    "Total of the 9% VAT (can be 0)"
+    vat_9: Float!
+
+    "Total of the VAT (sum of the 21% and 9% VATs, can be 0)"
+    total_vat: Float!
+
+    "Total of the booking setup including VAT"
+    total_vat_incl: Float!
+
+    "Total of the discount"
+    discount: Float!
+
+    "If the user has reached the reservations limit"
+    is_reservations_limit_reached: Boolean!
+    reservations_limit: Int!
+}
+input BookingUpdateInput {
+    "The text of the dispute from the customer"
+    dispute_text: String
+    "If the payment time should be increased"
+    extend_reservation: Boolean
+    "If the booking is visible at the dashboard"
+    is_visible: Boolean
+}
+input BookingMeetingUpdateInput {
+    meeting_description: String
+    meeting_name: String!
+    is_afterpay_requested: Boolean!
+    order_meta: OrderMetaInput
+}
+input BookingEditModeInput {
+    booking_id: Int!
+}
+input BookingPreliminaryCalculationInput {
+    "Booking start time and date as a string '2021-09-07 12:00'"
+    booking_start: String!
+
+    "Booking end time and date as a string '2021-09-07 12:00'"
+    booking_end: String!
+
+    order_items: [OrderItemCalculationInput!]!
+
+    "Whether the social discount has been asked by the user"
+    is_discount_requested: Boolean!
+
+    "Whether coupon is applied"
+    coupon_id: Int
+
+    booking_edit_mode: BookingEditModeInput
+}
+input BookingOverviewFiltersInput {
+    date_start: String
+    date_end: String
+}
+enum CalendarProviderType {
+    apple
+    exchange
+    google
+    live_connect
+    office365
+}
+type CalendarAuthCodeLink {
+    "Auth link to proceed to Cronofy auth code fetching"
+    auth_code_link: String!
+}
+type Calendar {
+    account_id: Int
+    calendar_id: String!
+    calendar_name: String
+    calendar_deleted: Boolean!
+    is_synchronized: Boolean!
+    is_new: Boolean!
+    profile_id: String!
+    profile_name: String
+    provider_name: String
+    space_id: Int
+    ts_last_sync: Int
+}
+input CalendarAuthCodeInput {
+    "Calendar provider name chosen by the user"
+    provider_name: CalendarProviderType!
+
+    space_id: Int! @owner
+}
+
+type CalendarDataSpaceBooking {
+    space_id: Int!
+    space_name: String!
+    space_main_image: String!
+    booking_limit: Int!
+    booking_id: Int!
+    booking_start: String!
+    booking_end: String!
+    slot_start: String!
+    slot_end: String!
+    booking_status: BookingStatus!
+    order_state: OrderStateType!
+    closed_labels: [Int!]
+}
+type CalendarDataSpaceAvailability {
+    space_id: Int!
+    slot_from: String!
+    slot_to: String!
+    slot_name: String
+    is_opened: Boolean!
+    slot_description: String
+    closed_labels: [Int!]
+}
+type SpaceCalendarData {
+    day: String!
+    is_in_current_week: Boolean!
+    is_in_another_month: Boolean!
+    is_today: Boolean!
+    is_day_partially_closed: Boolean!
+    is_day_fully_closed: Boolean!
+    space_bookings: [CalendarDataSpaceBooking!]
+    space_availability: [CalendarDataSpaceAvailability]
+    is_venue_working_day: Boolean!
+}
+enum ChatType {
+    BOOKING
+    SPACE
+    SUPPORT
+    VENUE
+}
+enum ChatMessageType {
+    SPACE_VISIT_REQUESTED
+}
+type Chat {
+    chat_id: Int!
+    chat_type: ChatType!
+    channel_id: String!
+    organisation_id: Int!
+    customer_id: Int!
+    entity_id: Int!
+    is_deleted: Boolean!
+}
+enum ConfigurationType {
+    BLOCK
+    U_SHAPE
+    THEATRE
+    CLASSROOM
+    CIRCLE
+    OPEN_SPACE
+    COCKTAIL
+    INFORMAL
+    BANQUET
+}
+type SpaceConfiguration {
+    space_id: Int!
+    configuration_id: Int!
+    configuration_type: ConfigurationType!
+    "Flag for default configuration for space. Default configuration is unique across all space configurations"
+    is_default: Boolean
+    configuration_price: Float!
+    min_guests: Int
+    max_guests: Int
+}
+input SpaceConfigurationCreateInput {
+    configuration_id: Int!
+    is_default: Boolean
+    configuration_price: Float!
+    min_guests: Int
+    max_guests: Int
+}
+enum EventNotificationType {
+    ACTION
+    NOTIFICATION
+    SYSTEM
+}
+enum EventScope {
+    ADMIN
+    AUTHENTICATION
+    BOOKING
+    LOCATION
+}
+enum EventNotificationName {
+    admin_added
+    admin_removed
+    booking_cancelled_by_customer
+    booking_cancelled_by_customer_with_refund
+    booking_cancelled_by_customer_without_refund
+    booking_cancelled_by_host
+    booking_expired
+    booking_passed
+    booking_refunded
+    booking_request_approved
+    booking_request_cancelled
+    booking_request_created_for_customer
+    booking_request_created_for_host
+    booking_request_declined
+    booking_request_expired_for_customer
+    booking_request_expired_for_host
+    booking_unpaid
+    booking_updated_by_host
+    change_request_cancelled_by_customer
+    change_request_cancelled_by_host
+    change_request_created_for_customer
+    change_request_created_for_host
+    change_request_declined
+    change_request_expired_for_customer
+    change_request_expired_for_host
+    day_overview
+    direct_booking_created
+    first_organisation_created
+    first_space_created
+    first_venue_created
+    login_email_verification
+    login_sms_verification
+    offer_accepted
+    order_paid
+    organisation_banned
+    organisation_rating_critical
+    payment_invoice
+    payout_credit_note
+    payout_details_submitted
+    payout_failure
+    phone_verification
+    prospect_request_approved
+    prospect_request_created_for_customer
+    prospect_request_created_for_host
+    prospect_request_unsubscribed_for_host
+    refund_invoice
+    signup_email_verification
+    space_activated
+    space_agenda_is_not_synchronized
+    team_membership_invitation
+    update_location_details
+    update_organisation_details
+    update_profile
+    update_space_details
+    welcome_email
+}
+enum EventNotificationStatus {
+    ACTIVE
+    EXPIRED
+    PERFORMED
+}
+
+type EventNotification {
+    event_notification_id: Int!
+    account_id: Int!
+    venue_id: Int
+    space: Space
+    booking: Booking
+    event_name: EventNotificationName!
+    event_type: EventNotificationType!
+    event_status: EventNotificationStatus!
+    is_read: Boolean!
+    is_deleted: Boolean!
+
+    "Get all bookings for event_name=day_overview"
+    day_overview_bookings: [Booking]
+}
+
+type UnreadNotificationCount {
+    count: Int!
+}
+
+type Event {
+    event_id: Int!
+    event_name: String!
+    event_scope: EventScope!
+    event_type: EventNotificationType!
+    email: Boolean!
+    sms: Boolean!
+    is_vendor: Boolean!
+    is_booker: Boolean!
+    is_editable: Boolean!
+}
+enum FeatureType {
+    VENUE
+    SPACE
+    GLOBAL
+}
+type Feature {
+    feature_id: Int!
+    feature_type: FeatureType!
+    feature_name: String!
+    description: String
+}
+enum ImageEntityType {
+    ACCOUNT
+    ORGANISATION
+    SPACE
+    VENUE
+}
+type Image {
+    image_id: Int!
+    "ID of the entity the image belows to (space or venue)"
+    entity_id: Int!
+    entity_type: ImageEntityType!
+    "Order of the image while listing (considered `0` to be the main image)"
+    order: Int
+    image_url: String!
+}
+enum InvoiceType {
+    INVOICE
+    PAYOUT
+    REFUND
+    PROOF_OF_PAYMENT
+}
+enum PayoutStatus {
+    COMPLETED
+    DUPLICATED_REQUEST
+    FAILED
+    PENDING
+}
+
+type Invoice {
+    invoice_id: String!
+    invoice_type: InvoiceType!
+    order: Order!
+    payout_status: PayoutStatus
+    ts_created: String
+}
+type Finance {
+    payout_id: Int!
+    payout_amount: Float!
+    invoice_id: String!
+    payout_status: PayoutStatus
+    booking_id: Int!
+    ts_created: String!
+    first_name: String!
+    last_name: String!
+    booking_start: String!
+    booking_end: String!
+    invoice_type: InvoiceType!
+}
+enum LocationType {
+    CITY
+    REGION
+}
+type CitySEOExtra {
+    city_id: Int!
+    title: String!
+    description: String!
+    language: LocaleType!
+}
+type CityFAQ {
+    city_id: Int!
+    question: String!
+    answer: String!
+    language: LocaleType!
+}
+type LocationSeo {
+    location_id: Int!
+    h1: String!
+    h2: String
+    description: String
+    meta_title: String!
+    meta_description: String!
+    language: LocaleType!
+}
+type SeoEntity {
+    seo_entity_id: Int!
+    seo_entity_name: String!
+    seo_entity_type: LocationType!
+    seo_entity_slug: String!
+    seo_region_name: String
+    "The number of the active spaces related to the entity (eg., how many active spaces in the city)"
+    counter: Int!
+    longitude: Float!
+    latitude: Float!
+    video_url: String
+
+    "All SEO cities within SEO region"
+    cities: AllSeoEntitiesResponse
+
+    "All venues with active spaces within the SEO city (can be filtered by tag)"
+    venues(tag: String): AllSeoEntityVenuesResponse
+
+    "SEO text for the city or region page"
+    seo: LocationSeo
+
+    "Extra SEO text for the city page"
+    seo_extra: [CitySEOExtra]!
+
+    "FAQs for the city page"
+    faqs: [CityFAQ]!
+}
+type AllSeoEntitiesResponse {
+    result: [SeoEntity]!
+    page: Int!
+    size: Int!
+    total_pages: Int!
+}
+type AllSeoEntityVenuesResponse {
+    result: [Venue]!
+    page: Int!
+    size: Int!
+    total_pages: Int!
+}
+type MainMenuLink {
+    title: String!
+    to: String!
+}
+type MainMenuData {
+    cities: [MainMenuLink]!
+    regions: [MainMenuLink]!
+}
+input SeoCityDetails {
+    city_id: Int!
+    h1: String
+    h2: String
+    description: String
+}
+enum OrderItemType {
+    CONFIGURATION
+    CUSTOM
+    SERVICE
+    SPACE
+    VENUE
+}
+enum OrderItemStatusType {
+    CANCELLED
+    DECLINED
+    DRAFT
+    EXPIRED
+    PAID
+    PAYMENT_PROCESSING
+    PENDING
+    REFUNDED
+}
+type OrderItem {
+    order_item_id: Int!
+    "Reference ID to the entity. If the order_item_type is `SPACE` then `reference_id` is the ID to that space entity"
+    reference_id: Int
+    order_item_type: OrderItemType!
+    "The name of the system service (only for type `SERVICE` else null)"
+    service_name: String
+    "The type of the system service (only for type `SERVICE` else null)"
+    service_type: SystemServiceType
+    invoice_id: Int
+    payment_id: Int
+    credit_note_id: Int
+    payout_id: Int
+    is_mandatory: Boolean!
+    "The order item price excluding VAT and service fee"
+    order_item_price: Float!
+    "The rate of the service fee applied to the order item price"
+    service_fee_rate: Int!
+    "The service fee value"
+    service_fee: Float!
+    "The rate of the VAT applied to the order item"
+    vat_rate: Int!
+    "The VAT value"
+    vat: Float!
+    "Order item price with VAT and service fee"
+    order_item_total: Float!
+    "If the discount was applied to the original item price"
+    discount_applied: Boolean!
+    "The rate of the discount (if any applied else null)"
+    discount_rate: Int
+    "The order item discount value"
+    discount: Float!
+    quantity: Int
+    order_item_status: OrderItemStatusType!
+    order_item_name: String
+    order_item_description: String
+}
+type OrderItemPreliminaryCalculation {
+    reference_id: Int
+    order_item_price_with_service_fee_vat_excl: Float!
+    order_item_total: Float!
+}
+input OrderItemCalculationInput {
+    order_item_type: OrderItemType!
+    reference_id: Int!
+    quantity: Int
+}
+enum OrderStatusType {
+    CANCELLED
+    DECLINED
+    DRAFT
+    EXPIRED
+    PAID
+    PASSED @deprecated(reason: "Passed order stays in PAID status")
+    PAYMENT_PROCESSING
+    PENDING
+    REFUNDED
+}
+enum OrderStateType {
+    CLOSED_BY_CUSTOMER
+    CLOSED_BY_HOST
+    CUSTOMER_APPROVAL
+    EXPIRED
+    HOST_APPROVAL
+    PAID
+    PAYMENT_FAILED
+    PAYMENT_PENDING
+    PAYMENT_PROCESSING
+    PAYOUT_COMPLETED
+    PAYOUT_FAILED
+    PAYOUT_PENDING
+}
+type OrderMetaType {
+    organisation_name: String
+    billing_address: String
+    kvk_number: String
+    afterpay_description: String
+}
+type Order {
+    order_id: Int!
+
+    "Details of the location vendor"
+    vendor: Account!
+
+    "Details of the booker"
+    booker: Account!
+
+    "Details of the payer, if exists"
+    payer: Account
+
+    order_status: OrderStatusType!
+    "Order total excluding VAT and service fee (for vendor)"
+    order_subtotal: Float!
+    "Service fee value"
+    service_fee: Float!
+    service_fee_vat: Float!
+    service_fee_total: Float!
+    "Total order VAT value"
+    vat_total: Float!
+    "Order total excluding VAT (for customer)"
+    order_total_vat_excl: Float!
+    "Order total including VAT and service fee (for customer)"
+    order_total: Float!
+    "Payout total (how much the vendor will receive)"
+    payout_total: Float
+    "The amount paid by the customer (set only for paid bookings)"
+    total_paid: Float!
+    "The amount which the customer is refunded with"
+    refunded_total: Float!
+    "The total amount of the discount applied"
+    discount_total: Float!
+    vat: Int!
+    order_state: OrderStateType!
+    "Unix timestamp during which the host can approve/change/decline the booking"
+    ts_host_approval_dl: Int
+    "Unix timestamp during which the customer can approve/change/decline the booking"
+    ts_customer_approval_dl: Int
+    "Unix timestamp during which the customer can cancel the booking/order"
+    ts_order_cancellation_dl: Int
+    "The time in hours within which the dispute can be opened"
+    order_dispute_th: Int!
+    "Unix timestamp of the dispute opening deadline"
+    ts_order_dispute_dl: Int
+    "Unix timestamp during which the offer is valid (equals the ts_reservation_end timestamp)"
+    ts_offer_validity_dl: Int
+    "Unix timestamp during which the order payment is valid"
+    ts_payment_expiration_dl: Int
+    payment_link: String
+    order_meta: OrderMetaType
+    order_items: [OrderItem!]
+}
+input OrderMetaInput {
+    organisation_name: String!
+    billing_address: String
+    kvk_number: String
+    afterpay_description: String
+}
+enum PhoneUsageType {
+    GENERAL
+    LOGIN
+}
+type PhoneValidity {
+    is_valid: Boolean!
+}
+input PhoneInput {
+    "National or E164 formatted phone number"
+    formatted_number: String!
+
+    "ISO 3166-1 formatted country code"
+    region_code: String!
+
+    "With LOGIN the phonenumber must be of type mobile; use GENERAL for any type of phonenumber"
+    phone_usage_type: PhoneUsageType!
+}
+enum PlaceAPIStatus {
+    INVALID_REQUEST
+    NOT_FOUND
+    OK
+    OVER_QUERY_LIMIT
+    REQUEST_DENIED
+    UNKNOWN_ERROR
+    ZERO_RESULTS
+}
+type LatLngLiteral {
+    "Latitude in decimal degrees"
+    lat: Float
+    "Longitude in decimal degrees"
+    lng: Float
+}
+type Bounds {
+    northeast: LatLngLiteral!
+    southwest: LatLngLiteral!
+}
+type Geometry {
+    location: LatLngLiteral!
+    viewport: Bounds!
+}
+type AddressComponent {
+    "The full text description or name of the address component as returned by the Geocoder"
+    long_name: String!
+    "An abbreviated textual name for the address component, if available"
+    short_name: String!
+    "An array indicating the type of the address component"
+    types: [String!]!
+}
+type PlaceDetailsResult {
+    "An array containing the separate components applicable to this address"
+    address_components: [AddressComponent!]!
+    "A string containing the human-readable address of this place"
+    formatted_address: String
+    "Contains the location and viewport for the location"
+    geometry: Geometry
+    "A textual identifier that uniquely identifies a place"
+    place_id: String
+}
+type PlaceInfo {
+    "May contain a set of attributions about this listing which must be displayed to the user (some listings may not have attribution)"
+    html_attributions: [String!]!
+    "Contains the detailed information about the place requested"
+    result: PlaceDetailsResult!
+    "Contains the status of the request, and may contain debugging information to help you track down why the request failed"
+    status: PlaceAPIStatus!
+}
+type Geo {
+    geo_id: Int!
+    place_id: String!
+    longitude: Float!
+    latitude: Float!
+    city: SeoEntity!
+    street: String!
+    street_number: String!
+    region: SeoEntity!
+    address: String!
+    postal_code: String!
+}
+type PlaceAutocompleteMatchedSubstring {
+    "Length of the matched substring in the prediction result text"
+    length: Int!
+    "Start location of the matched substring in the prediction result text"
+    offset: Int!
+}
+type PlaceAutocompleteStructuredFormat {
+    "Contains the main text of a prediction, usually the name of the place"
+    main_text: String!
+    "Contains an array with offset value and length"
+    main_text_matched_substrings: [PlaceAutocompleteMatchedSubstring!]!
+    "Contains the secondary text of a prediction, usually the location of the place"
+    secondary_text: String
+}
+type PlaceAutocompleteTerm {
+    "Defines the start position of this term in the description, measured in Unicode characters"
+    offset: Int!
+    "The text of the term"
+    value: String!
+}
+type SuggestedPlace {
+    "Contains the human-readable name for the returned result"
+    description: String!
+    "A list of substrings that describe the location of the entered term in the prediction result text, so that the term can be highlighted if desired"
+    matched_substrings: [PlaceAutocompleteMatchedSubstring]!
+    "A textual identifier that uniquely identifies a place"
+    place_id: String!
+    "Provides pre-formatted text that can be shown in your autocomplete results"
+    structured_formatting: PlaceAutocompleteStructuredFormat!
+    "Contains an array of terms identifying each section of the returned description (a section of the description is generally terminated with a comma)"
+    terms: [PlaceAutocompleteTerm!]!
+    "Contains an array of types that apply to this place"
+    types: [String!]!
+    url: String
+}
+type PlacesSuggestion {
+    predictions: [SuggestedPlace!]!
+    status: PlaceAPIStatus!
+}
+input LocationInput {
+    longitude: Float!
+    latitude: Float!
+}
+enum SpaceBookingType {
+    DIRECT
+    MANUAL
+}
+type SpaceAvailability {
+    space_availability_id: Int
+    space_id: Int
+    "The space is opened from"
+    slot_from: Int!
+    "The space is closed to"
+    slot_to: Int!
+    "Whether the venue is opened or closed at the selected datetime"
+    is_opened: Boolean!
+
+    "Slot title"
+    slot_name: String
+
+    "Slot description"
+    slot_description: String
+}
+type SpaceSeo {
+    meta_title: String!
+    meta_description: String!
+    h1: String!
+    h2: String
+    description: String
+}
+type SpaceSEOExtra {
+    space_id: Int!
+    title: String!
+    description: String!
+    language: LocaleType!
+}
+type SpaceFAQ {
+    space_id: Int!
+    question: String!
+    answer: String!
+    language: LocaleType!
+}
+type Space {
+    space_id: Int!
+    space_name: String!
+    internal_name: String!
+    space_description: String
+    "System reference"
+    space_reference: Int!
+    "Parent venue object"
+    venue: Venue!
+    access_instructions: String
+    "Bookings limit amount per day for the Space. null for unlimited"
+    booking_limit: Int
+    "Space size in square meters"
+    space_size: Int
+    "If the space has a discount system"
+    has_discount: Boolean
+    discount_percentage: Int
+    discount_description: String
+    wifi_name: String
+    wifi_code: String
+    space_booking_type: SpaceBookingType!
+    "Time in hours during which the space booking can be cancelled"
+    cancellation_th: Int
+    "Time in hours before the event start the space can be booked. Current time in hours must be lower than this value for valid booking"
+    book_before_min_th: Int
+    "Time in hours before the event start the space can be booked. Current time in hours must be greater than this value for valid booking"
+    book_before_max_th: Int
+    "Time in hours the vendor is allowed to confirm or decline the booking"
+    host_approval_th: Int
+    "Space price for 2 hours"
+    short_day_price: Float
+    "Space price for 4 hours"
+    half_day_price: Float
+    "Space price for 8 hours"
+    day_price: Float
+    "Space price for 10 hours"
+    full_day_price: Float
+    "Time in minutes the vendor needs to prepare the space for event (set the required configuration etc."
+    preparation_time: Int
+    "Time in minutes the vendor needs to clean the space after the passed event"
+    service_break: Int!
+    "Space detail page URL"
+    space_url: String!
+    "Whether the space is active an is shown at the venue spaces listing"
+    is_active: Boolean!
+    min_guests: Int
+    max_guests: Int
+    space_features: [SpaceFeature]!
+    space_categories: [SpaceCategory]!
+    space_configurations: [SpaceConfiguration]!
+    space_services: [SpaceService]!
+    space_images: [Image]!
+    space_working_time: [WorkingTime]!
+    space_availability: [SpaceAvailability]!
+    organisation_name: String
+
+    "List of all synchronized space calendars for the user (user must be logged in)"
+    space_calendars: [Calendar] @show_if_auth
+
+    "Boolean if the current request user is an owner of the space"
+    is_current_user_owner: Boolean
+
+    "If the current user has active coupon applied for the given space"
+    coupon: Coupon
+
+    "If the space is added to user's favorites (for authenticated users only)"
+    is_favorite: Boolean @show_if_auth
+
+    "VAT rate from the parent organisation settings"
+    vat_rate: Int
+    "Service fee rate from the parent organisation settings"
+    service_fee_rate: Int
+
+    "The avatar image of the host. It is a venue manager (if exists) or the vendor him/herself"
+    host_avatar_link: String
+
+    is_afterpay_allowed: Boolean!
+    is_payment_options_selectable: Boolean!
+    is_highlighted: Boolean
+    is_prospect: Boolean!
+    organisation_rating: OrganisationReliabilityRating!
+    is_new: Boolean
+
+    "General SEO data for the space page"
+    seo: SpaceSeo!
+
+    "Extra SEO text for the space page"
+    seo_extra: [SpaceSEOExtra]!
+
+    "FAQs for the space page"
+    faqs: [SpaceFAQ]!
+}
+type FavoriteSpace {
+    "Current account ID"
+    account_id: Int
+    "Favorite space"
+    space: Space
+}
+input SpaceInput {
+    venue_id: Int!
+    internal_name: String
+    space_description: String
+    access_instructions: String
+    booking_limit: Int!
+    space_size: Int!
+    has_discount: Boolean!
+    discount_percentage: Int
+    discount_description: String
+    wifi_name: String
+    wifi_code: String
+    space_booking_type: SpaceBookingType!
+    cancellation_th: Int
+    book_before_min_th: Int
+    host_approval_th: Int
+    short_day_price: Float
+    half_day_price: Float
+    day_price: Float
+    full_day_price: Float
+    service_break: Int
+    label_id: Int!
+    is_afterpay_allowed: Boolean
+    is_payment_options_selectable: Boolean
+}
+input SpacesAvailabilityInput {
+    "Array of the spaces IDs to which the availability is applied to"
+    spaces_ids: [Int!]!
+
+    "The space is opened from"
+    slot_from: String!
+
+    "The space is closed to"
+    slot_to: String!
+
+    "Whether the venue is opened or closed at the selected datetime"
+    is_opened: Boolean!
+
+    "Determines from which view the request was made (true for month view, false for week view)"
+    is_month: Boolean!
+
+    "Slot closing reason"
+    reason: String
+}
+type AllCollectionSpaces {
+    result: [Space!]!
+    page: Int!
+    size: Int!
+    total_pages: Int!
+}
+input SpaceSeoDetails {
+    space_id: Int!
+    h1: String
+    h2: String
+    description: String
+    locale: LocaleType!
+}
+enum SystemServiceType {
+    FACILITY
+    CATERING
+    HUMAN_RESOURCE
+}
+enum SpaceOrderItemType {
+    "The service price is for arrangement"
+    ARRANGEMENT
+
+    "The service price is for one hour of usage"
+    PER_HOUR
+
+    "The service price is for each item"
+    PER_ITEM
+
+    "The service price is for each item or for one hour of usage"
+    PER_ITEM_OR_PER_HOUR
+
+    "The service price is for each person in the meeting"
+    PER_PERSON
+
+    "The service price is fixed"
+    STATIC
+}
+enum UserRoleState {
+    VENDOR
+    BOOKER
+}
+enum UserEventPermission {
+    ALLOWED_TO_ACTIVATE_SPACES_WITHOUT_SYNC
+    ALLOWED_TO_SET_SPACE_BOOKING_TYPES
+    ALLOWED_TO_CANCEL_PAID_BOOKINGS_AS_VENDOR
+}
+enum LocaleType {
+    EN
+    NL
+}
+enum AuthFlow {
+    LOGIN
+    SIGNUP
+}
+type SocialNetwork {
+    network: String
+}
+type SocialNetworkAuthUrl {
+    authorization_url: String!
+    auth_flow: AuthFlow!
+}
+type Account {
+    account_id: Int!
+    email: String!
+    first_name: String
+    last_name: String
+    phone: String
+    is_subscribed: Boolean!
+    locale: LocaleType!
+    social_networks: SocialNetwork
+    email_verified: Boolean!
+    phone_verified: Boolean!
+    chat_token: String
+    chat_user_id: String
+    is_pending_update: Boolean!
+    account_state: UserRoleState
+    role_type: String
+    organisation_id: Int
+    organisation_name: String
+    access_token: String
+    refresh_token: String
+    avatar_image: String
+}
+enum VenueType {
+    BUSINESS
+    SOCIAL
+}
+type WorkingTime {
+    "Number of the week day (1 for Monday)"
+    week_day: Int!
+    "Venue opening time in minutes from 00:00"
+    open_time: Int!
+    "Venue closing time in minutes from 00:00"
+    close_time: Int!
+}
+type Venue {
+    venue_id: Int!
+    venue_name: String!
+    venue_description: String
+    venue_rules: String
+
+    "Venue geographical information"
+    venue_geo: Geo!
+
+    #TODO: N+1 issue member
+    collection: Collection
+
+    "Are the customers allowed to have their own catering service"
+    allow_customer_catering: Boolean
+
+    "Venue manager name"
+    contact_name: String!
+
+    "Venue manager phone"
+    contact_phone: String
+
+    "Venue manager email address"
+    contact_email: String!
+
+    "Is the venue being listed in search results and dashboards"
+    is_active: Boolean!
+    venue_slug: String!
+
+    "Venue detail page direct link"
+    venue_url: String!
+    venue_images: [Image]!
+    venue_type: VenueType!
+
+    "Week days and time the venue is opened to host meetings"
+    working_time: [WorkingTime]!
+    venue_services: [VenueService]!
+
+    "Resolve all venue spaces. Pass `show_all_spaces=true` to show all spaces otherwise only active"
+    venue_spaces(show_all_spaces: Boolean): [Space]!
+
+    "Number of active spaces"
+    spaces_count: Int!
+
+    venue_features: [VenueFeature]!
+
+    venue_tags: [VenueTag]!
+
+    "The avatar image of the host. It is a venue manager (if exists) or the vendor him/herself"
+    host_avatar_link: String
+
+    "Minimal half-day price of the child spaces (service fee included)"
+    min_price: Float
+
+    venue_meta_title: String
+    venue_meta_description: String
+
+    organisation_rating: OrganisationReliabilityRating!
+}
+input Pagination {
+    page: Int
+    size: Int
+}
+input PhoneNumber {
+    formatted_number: String!
+    region_code: String!
+    phone_usage_type: String!
+}
+
+input PayerInput {
+    email: String!
+    full_name: String!
+    phone_number: PhoneNumber
+    booking_id: Int!
+    organisation: String
+    address: String
+}
+input SocialMediaInput {
+    "Social media ID"
+    social_media_id: Int!
+    "Link to the social media page"
+    social_media_link: String!
+}
+type SocialMedia {
+    social_media_id: Int!
+    social_media_name: String!
+    label_id: Int!
+}
+input UpdatedSpaceTopInput {
+    space_id: Int!
+    rank: Int!
+}
+type AccountEvent {
+    account_id: Int!
+    event_id: Int!
+    event_name: String!
+    email: Boolean!
+    sms: Boolean!
+    is_vendor: Boolean!
+    is_booker: Boolean!
+    is_enabled: Boolean!
+}
+
+input UpdatedUserNotificationInput {
+    event_id: Int!
+    is_enabled: Boolean!
+}
+type BlogStoriesResponse {
+    stories: [CMSStory!]!
+    total: Int!
+    per_page: Int!
+}
+type BookingHistory {
+    booking_status: BookingStatus!
+    order_status: OrderStatusType!
+    order_state: OrderStateType!
+    ts_created: Int!
+}
+type CMSStory {
+    story: String
+}
+type Collection {
+    collection_id: Int!
+    collection_name: String!
+
+    logo: Image
+    slug: String!
+
+    "Get all collection active venues"
+    venues: [Venue!]!
+
+    has_public_page: Boolean!
+    promo_text: String
+    about_us: String
+    website: String
+
+    "Array of the collection social media"
+    social_media: [CollectionSocialMedia!]!
+}
+
+input CollectionInput {
+    collection_id: Int!
+    "Text for the About Us block"
+    about_us: String
+    "Uploaded collection logo image ID"
+    image_id: Int
+    "Promotional text for the collection page"
+    promo_text: String
+    "Links to the collection social media pages"
+    social_media: [SocialMediaInput!]
+    "Organisation website link"
+    website: String
+    "Whether organisation collection active or not"
+    has_public_page: Boolean!
+    "Collection name"
+    name: String
+}
+type CollectionSocialMedia {
+    social_media_id: Int!
+    social_media_name: String!
+    label_id: Int!
+    social_media_link: String!
+}
+type Company {
+    legal_name: String!
+    coc_number: String!
+    vat_number: String
+    address: String
+}
+type Coupon {
+    coupon_id: Int!
+    venue: Venue
+    space: Space
+    coupon_code: String!
+    coupon_description: String
+    starts_from: Int!
+    expires_at: Int
+    discount_percentage: Int!
+    usage_limit: Int!
+    times_applied: Int!
+    times_used: Int!
+    is_active: Boolean!
+    is_multi_use: Boolean!
+    ts_created: Int!
+}
+
+input CouponCreationInput {
+    venue_id: Int
+    space_id: Int
+    coupon_code: String!
+    coupon_description: String
+    starts_from: String!
+    expires_at: String
+    discount_percentage: Int!
+    usage_limit: Int
+    is_active: Boolean!
+    is_multi_use: Boolean!
+}
+input CouponEditingInput {
+    coupon_id: Int!
+    venue_id: Int
+    space_id: Int
+    coupon_code: String
+    coupon_description: String
+    starts_from: String
+    expires_at: String
+    discount_percentage: Int
+    usage_limit: Int
+    is_active: Boolean
+    is_multi_use: Boolean
+}
+type FaqCategory {
+    faq_category_name_nl: String!
+    faq_category_name_en: String!
+    faq_category_slug_en: String!
+    faq_category_slug_nl: String!
+}
+type FaqStory {
+    name: String!
+    truncated_content: String!
+    description: String
+    slug_nl: String!
+    slug_en: String!
+    raw_content: String!
+}
+type FaqStoriesResponse {
+    stories: [FaqStory!]!
+    total: Int!
+    per_page: Int!
+}
+type Feedback {
+    feedback_id: Int!
+    avatar_url: String
+    user_name: String!
+    user_company_name: String
+    user_company_position: String
+    user_role: UserRoleState!
+    feedback: String!
+}
+type OrganisationReliabilityRating {
+    score: Int!
+}
+type PaymentLink {
+    "Payment link to proceed with Mollie payment"
+    payment_link: String!
+}
+input PaymentInput {
+    "Booking ID against which the payment is being made"
+    booking_id: Int!
+    "URL where the user must be redirected after successful external payment process"
+    redirect_url: String
+}
+type PayoutBooking {
+    booking_id: Int!
+    venue_name: String!
+    space_name: String!
+    iban_name: String!
+    amount_paid: Float!
+    payout_amount: Float!
+    iban_number: String!
+    invoice_number: String!
+    invoice_date: String!
+    payout_status: PayoutStatus!
+    payout_id: Int!
+    payout_date: String!
+}
+type SpaceCategory {
+    space_id: Int!
+    category_id: Int!
+    "If the space has mandatory categories"
+    has_mandatory: Boolean!
+    category_name: String!
+    category_description: String
+    label_id: Int!
+}
+input SpaceCategoryCreateInput {
+    category_id: Int!
+    has_mandatory: Boolean!
+}
+type SpaceFeature {
+    feature_id: Int!
+    feature_type: FeatureType!
+    feature_name: String!
+    description: String
+}
+type SpaceService {
+    system_service_id: Int!
+    system_service_name: String!
+    system_service_type: SystemServiceType!
+    venue_service_id: Int!
+    price: Float
+    label_id: Int!
+    is_present_in_space: Boolean!
+    vat_rate: Int
+    description: String
+    is_inventory_enabled: Boolean
+
+    "Items which can be provided on demand if host allowed"
+    is_on_demand: Boolean
+
+    is_enabled: Boolean
+
+    "The max number of items that a customer can order"
+    max_inventory: Int
+
+    is_inventory_allowed: Boolean
+    is_vendor_manageable: Boolean
+    is_venue: Boolean!
+    is_space: Boolean!
+    is_always_on_demand: Boolean
+    is_mandatory: Boolean
+    order_type: SpaceOrderItemType!
+    venue_service_order_type: SpaceOrderItemType!
+    allow_on_demand: Boolean
+
+    "If the number of service items can be set"
+    expect_quantity: Boolean
+}
+input SpaceServiceCreateInput {
+    system_service_id: Int!
+    is_on_demand: Boolean
+    is_present_in_space: Boolean
+    price: Float
+    vat_rate: Int
+    description: String
+    is_inventory_enabled: Boolean!
+    is_enabled: Boolean!
+    max_inventory: Int
+}
+type SpaceServiceBalance {
+    "Venue service related to the specific space"
+    venue_service: VenueService
+
+    "Number of the remaining services for the specific space within the specific datetime range"
+    remaining_inventory: Int
+}
+type InventoryService {
+    system_service_id: Int!
+    system_service_name: String!
+    system_service_type: SystemServiceType!
+    venue_service_id: Int
+    price: Float
+    vat_rate: Int
+    description: String
+
+    "The max number of items that a customer can order"
+    max_inventory: Int
+
+    order_type: SpaceOrderItemType!
+    venue_service_order_type: SpaceOrderItemType
+
+    is_enabled: Boolean
+    is_inventory_enabled: Boolean
+    is_inventory_allowed: Boolean
+
+    "Items which can be provided on demand if host allowed"
+    is_on_demand: Boolean
+
+    is_mandatory: Boolean!
+
+    "Spaces related to the inventory service"
+    related_spaces: [Space]!
+    "Whether the service is a venue service"
+    is_venue: Boolean!
+    "Whether the service is a space service"
+    is_space: Boolean!
+}
+input InventoryServiceUpdateInput {
+    price: Float
+    vat_rate: Int
+    description: String
+    is_enabled: Boolean
+    max_inventory: Int
+    is_inventory_enabled: Boolean
+    is_on_demand: Boolean
+    order_type: SpaceOrderItemType
+    is_mandatory: Boolean
+}
+type Subscription {
+    "Track the booking with given ID updates in real-time with websockets"
+    wait_for_booking_status(
+        booking_id: Int!
+        account_id: Int
+    ): Booking
+
+    "Track notification updates in real-time with websockets"
+    unread_notifications(account_id: Int! venue_id: Int): UnreadNotificationCount!
+}
+type Tag {
+    tag_id: Int!
+    importance: Int!
+    nl: String!
+    en: String!
+}
+type VenueFeature {
+    venue_id: Int!
+    feature_id: Int!
+    feature_type: FeatureType!
+    feature_name: String!
+    description: String
+}
+type VenueService {
+    venue_id: Int
+    venue_service_id: Int!
+    system_service_id: Int!
+    system_service_name: String!
+    system_service_type: SystemServiceType!
+    price: Float
+    price_net: Float
+    vat_rate: Int
+    description: String
+    is_inventory_enabled: Boolean
+
+    "Items which can be provided on demand if host allowed"
+    is_on_demand: Boolean
+
+    is_enabled: Boolean
+
+    "The max number of items that a customer can order"
+    max_inventory: Int
+
+    is_inventory_allowed: Boolean
+    is_mandatory: Boolean!
+    is_vendor_manageable: Boolean
+    is_venue: Boolean!
+    is_always_on_demand: Boolean
+    order_type: SpaceOrderItemType!
+    venue_service_order_type: SpaceOrderItemType!
+    allow_on_demand: Boolean
+    is_space: Boolean!
+
+    "If the number of service items can be set"
+    expect_quantity: Boolean
+}
+type VenueTag {
+    tag_id: Int!
+    importance: Int!
+    nl: String!
+    en: String!
+    is_active: Boolean!
+}

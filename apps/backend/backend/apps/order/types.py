@@ -1,0 +1,40 @@
+"""
+backend.apps.order.types
+"""
+
+import enum
+
+
+class OrderStatusTypes(str, enum.Enum):
+    """
+    Status types for Order
+    """
+
+    CANCELLED = 'CANCELLED'
+    DECLINED = 'DECLINED'
+    DRAFT = 'DRAFT'
+    EXPIRED = 'EXPIRED'
+    PAID = 'PAID'
+    PASSED = 'PASSED'  # deprecated
+    PAYMENT_PROCESSING = 'PAYMENT_PROCESSING'
+    PENDING = 'PENDING'
+    REFUNDED = 'REFUNDED'
+
+
+class OrderStateTypes(str, enum.Enum):
+    """
+    State types for Order
+    """
+
+    CLOSED_BY_CUSTOMER = 'CLOSED_BY_CUSTOMER'
+    CLOSED_BY_HOST = 'CLOSED_BY_HOST'
+    CUSTOMER_APPROVAL = 'CUSTOMER_APPROVAL'
+    EXPIRED = 'EXPIRED'
+    HOST_APPROVAL = 'HOST_APPROVAL'
+    PAID = 'PAID'
+    PAYMENT_FAILED = 'PAYMENT_FAILED'
+    PAYMENT_PENDING = 'PAYMENT_PENDING'
+    PAYMENT_PROCESSING = 'PAYMENT_PROCESSING'
+    PAYOUT_COMPLETED = 'PAYOUT_COMPLETED'
+    PAYOUT_FAILED = 'PAYOUT_FAILED'
+    PAYOUT_PENDING = 'PAYOUT_PENDING'

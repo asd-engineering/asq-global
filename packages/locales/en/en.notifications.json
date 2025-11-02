@@ -1,0 +1,165 @@
+{
+  "notifications": {
+    "action": {
+      "type": {
+        "afterpay": "with the post payment",
+        "booking_passed": " | How was your meeting? Leave review",
+        "booking_request_created_for_host": "{user} requested a booking | You requested a booking",
+        "booking_unpaid": "{user} needs to pay for reserved timeslot | You need to pay for reserved timeslot",
+        "change_request_created_for_host": "{user} requested booking changes | You requested booking changes",
+        "discount": "with discount",
+        "first_space_created": "Create your first space",
+        "first_venue_created": "Create your first venue",
+        "organisation_banned": "Your locations are deactivated due to the zero rating. Please read our Helpdesk to find out how to improve it",
+        "payout_details_submitted": "Submit your payout details",
+        "service_fee_unpaid": "You need to pay service fee of the confirmed post payment booking",
+        "space_activated": "Activate and publish space {space}",
+        "space_agenda_is_not_synchronized": "Synchronize your space {space} agenda with external calendar",
+        "team_membership_invitation": "Update your first and last name",
+        "update_location_details": "Update your location details",
+        "update_organisation_details": "Update your organisation details",
+        "update_profile": "Update your profile details",
+        "update_space_details": "Update your {space} space details"
+      }
+    },
+    "day_overview": {
+      "details": {
+        "actions": {
+          "booking": "Go to booking"
+        },
+        "services": {
+          "catering": "Catering",
+          "custom": "Bespoke services",
+          "facility": "Facilities on demand",
+          "item": "{name} | {name}s · x{count}"
+        },
+        "title": "Show details | Hide details"
+      },
+      "title": "Day overview"
+    },
+    "manage_notifications": {
+      "description": "Welcome to your Notification Settings page! This space is designed to give you complete control over how you receive updates and information regarding your bookings and interactions on our platform. Whether you're a booker looking for the perfect meeting space or a vendor offering your venue, staying informed is key to a seamless experience.",
+      "event_scopes": {
+        "ADMIN": "Admin notifications",
+        "AUTHENTICATION": "Authentication",
+        "BOOKING": "Bookings",
+        "LOCATION": "Venues & spaces"
+      },
+      "events_description": {
+        "booking_cancelled_by_customer": "Booking cancelled",
+        "booking_cancelled_by_customer_with_refund": "Guest cancelled the booking with refund",
+        "booking_cancelled_by_customer_without_refund": "Guest cancelled the booking without refund",
+        "booking_cancelled_by_host": "Booking cancelled",
+        "booking_expired": "Booking expired",
+        "booking_passed": "Booking successfully passed",
+        "booking_refunded": "Booking successfully refunded",
+        "booking_reservation_is_expiring": "Booking reservation is going to expire soon",
+        "booking_request_approved": "Booking request is approved by host",
+        "booking_request_cancelled": "Booking request cancelled",
+        "booking_request_created_for_customer": "Booking request is sent for a host approval",
+        "booking_request_created_for_host": "I have new booking request",
+        "booking_request_declined": "Booking request is declined",
+        "booking_request_expired_for_customer": "Booking request is expired",
+        "booking_request_expired_for_host": "Booking request is expired",
+        "booking_unpaid": "I have unpaid bookings",
+        "change_request_cancelled_by_customer": "Booking change request is cancelled by guest",
+        "change_request_cancelled_by_host": "Booking change request is cancelled by host",
+        "change_request_created_for_customer": "Booking change request is sent for host approval",
+        "change_request_created_for_host": "I have new booking change request from guest",
+        "change_request_declined": "Booking changes are declined",
+        "change_request_expired_for_customer": "Booking changes are expired",
+        "change_request_expired_for_host": "Booking changes are expired",
+        "day_overview": "Upcoming booking events",
+        "direct_booking_created": "New direct booking is created by guest",
+        "first_organisation_created": "New organisation is created",
+        "first_space_created": "New space is created",
+        "first_venue_created": "New location is created",
+        "login_email_verification": "Email confirmation when logging in",
+        "login_sms_verification": "Phone number confirmation when logging in",
+        "order_paid": "Booking is paid",
+        "organisation_banned": "Organisation is banned",
+        "organisation_rating_critical": "Organisation rating is critical",
+        "payment_invoice": "Payment invoices",
+        "payout_credit_note": "Payout credit notes",
+        "payout_details_submitted": "I need to provide IBAN details",
+        "post_payment_confirmation_for_host": "Booking with post-payment is confirmed",
+        "post_payment_overdue": "Payment for booking is overdue",
+        "post_payment_overdue_coming": "Payment for booking is coming soon",
+        "post_payment_request_approved": "Booking with post-payment is approved by host",
+        "proof_of_payment": "I want receive proof of payments",
+        "refund_invoice": "I want receive refund invoices",
+        "space_activated": "Space is activated",
+        "space_agenda_is_not_synchronized": "Space agenda is not synchronized with external calendars",
+        "update_location_details": "I need to update my venue details",
+        "update_organisation_details": "I need to update my organisation details",
+        "update_profile": "I need to update my profile details",
+        "update_space_details": "I need to update my space details"
+      },
+      "footer": "It's important to note that some notifications are crucial for the functionality of our platform. These system-critical alerts include but are not limited to security updates, changes in terms of service, and payment confirmations. As such, they cannot be disabled to ensure you never miss out on essential information.",
+      "internal_message": "Internal message",
+      "manage_notifications": "Manage notification preferences",
+      "steps": {
+        "save": "Save Your Settings: Don't forget to save your changes before leaving the page. Your settings will be updated instantly, ensuring you only receive the notifications you want",
+        "toggle": "Toggle Notifications: Next to each notification type, you'll find a checkbox. Use these to enable or disable notifications according to your preference",
+        "view": "View Notifications: Scroll through the list to see all available notifications, including descriptions of what they entail"
+      },
+      "subtitle": "Customize Your Preferences",
+      "title": "Notification Settings"
+    },
+    "notification": {
+      "title": "Booking",
+      "type": {
+        "booking_cancelled_by_customer": "for {slot_start} has been cancelled by customer",
+        "booking_cancelled_by_customer_with_refund": "for {slot_start} has been cancelled by customer",
+        "booking_cancelled_by_customer_without_refund": "for {slot_start} has been cancelled by customer",
+        "booking_cancelled_by_host": "for {slot_start} has been cancelled by host",
+        "booking_change_expired": "for {slot_start} has expired",
+        "booking_expired": "for {slot_start} has expired",
+        "booking_passed": "for {slot_start} has passed",
+        "booking_refunded": "for {slot_start} has been refunded",
+        "booking_request_approved": "for {slot_start} has been approved",
+        "booking_request_cancelled": "for {slot_start} has been cancelled by customer",
+        "booking_request_declined": "for {slot_start} has been declined",
+        "booking_request_expired_for_customer": "for {slot_start} has expired",
+        "booking_request_expired_for_host": "for {slot_start} has expired",
+        "change_request_cancelled_by_customer": "changes have been cancelled by the guest",
+        "change_request_cancelled_by_host": "changes have been cancelled by the host",
+        "change_request_declined": "changes have been declined",
+        "change_request_expired_for_customer": "changes have been expired because the host didn't reply in time",
+        "change_request_expired_for_host": "changes have been expired because you didn't reply in time",
+        "direct_booking_created": "for {slot_start} has been created",
+        "order_paid": "for {slot_start} has been paid",
+        "organisation_rating_critical": "Your organisation rating is critical. Please read our Helpdesk to find out how to improve it",
+        "title": "Booking"
+      }
+    },
+    "overview": {
+      "header": {
+        "spaces": "Spaces shown"
+      },
+      "list": {
+        "actions": {
+          "title": "Actions"
+        },
+        "notifications": {
+          "clear": "Clear all",
+          "title": "Notifications"
+        }
+      },
+      "not_found": {
+        "customer": {
+          "description": "We will let you know in case of something important",
+          "title": "You do not have any notifications"
+        },
+        "vendor": {
+          "description": "We will notify you of important issues",
+          "title": "You do not have any notifications for this venue"
+        }
+      },
+      "title": "Notifications"
+    },
+    "vendor": {
+      "select_venue_title": "Select venue"
+    }
+  }
+}

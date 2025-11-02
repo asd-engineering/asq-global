@@ -1,0 +1,56 @@
+query GetSpecificSeoEntity ($slug: String! $pagination: Pagination) {
+    get_specific_location(slug: $slug pagination: $pagination) {
+        seo_entity_id
+        seo_entity_name
+        seo_entity_type
+        seo_entity_slug
+        counter
+        cities {
+            result {
+                seo_entity_type
+                seo_entity_slug
+                seo {
+                    location_id
+                    h1
+                }
+                faqs {
+                    city_id
+                    question
+                    answer
+                }
+                seo_extra {
+                    title
+                    description
+                }
+            }
+            page
+            size
+            total_pages
+        }
+        venues {
+            result {
+                venue_id
+                collection {
+                    collection_name
+                    logo {
+                        image_url
+                    }
+                    slug
+                }
+            }
+            page
+            size
+            total_pages
+        }
+        seo {
+            location_id
+        }
+        faqs {
+            city_id
+        }
+        seo_extra {
+            title
+            description
+        }
+    }
+}

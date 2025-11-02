@@ -1,0 +1,5 @@
+query {
+    get_about_us_cms_content {
+        story
+    }
+}

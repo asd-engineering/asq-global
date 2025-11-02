@@ -1,0 +1,5126 @@
+openapi: 3.0.0
+info:
+  description: |
+    ASQ Global API description.
+  version: 0.8.6
+  title: ASQ Global API
+  contact:
+    name: admin@asq.global
+
+paths:
+  '/api/admin/account/':
+    get:
+      tags:
+        - Account admin
+      description: GET Accounts list
+      responses:
+        '200':
+          description: Accounts list
+          # content:
+            # application/json:
+            #   examples:
+            #     response:
+            #       value:
+            #         - account_id: 1
+            #           email: we@meet.com
+            #           email_verified: true
+            #           first_name: First Name
+            #           last_name: Last Name
+            #           is_pending_update: false
+            #           is_subscribed: fals
+            #           locale: NL
+            #           phone: "+11111111"
+            #           phone_verified: false
+            #           social_networks:
+            #             google: 2y597ytowkhgs
+            #           role_type: OWNER
+                    # - account_id: 2
+                    #   email: they@meet.com
+                    #   email_verified: false
+                    #   first_name: Just Name
+                    #   last_name: Just Surname
+                    #   is_pending_update: false
+                    #   is_subscribed: false
+                    #   locale: EN
+                    #   phone: "+222222"
+                    #   phone_verified: false
+                    #   social_networks: {}
+                    #   role_type: VENUE_MANAGER
+
+  '/api/admin/account/{account_id}/':
+    get:
+      tags:
+        - Account admin
+      description: Get Account instance by ID
+      parameters:
+        - name: account_id
+          in: path
+          description: ID of the account to get
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Account instance
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           account_id: 1
+          #           email: we@meet.com
+          #           email_verified: true
+          #           first_name: First Name
+          #           last_name: Last Name
+          #           is_pending_update: false
+          #           is_subscribed: true
+          #           locale: NL
+          #           phone: "+11111111"
+          #           phone_verified: true
+          #           social_networks: {}
+          #           role_type: VENUE_MANAGER
+        '400':
+          description: Request parameters error
+        '404':
+          description: Account with ID {account_id} not found
+        '409':
+          description: Record reading error
+  '/api/account/registration/':
+    post:
+      tags:
+        - Auth
+      description: Registration by email
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/account_registration'
+        description: Create user object
+        required: true
+      responses:
+        '200':
+          description: successful registration. Return User instance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/get_account_profile'
+        '400':
+          description: Error if email is already registered
+        '409':
+          description: Record creating error
+  '/api/account/auth-token/':
+    post:
+      tags:
+        - Auth
+      description: Endpoint for getting short-term auth token by email or phone
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/auth_token'
+        description: Activate user
+        required: true
+      responses:
+        '200':
+          description: short-term auth token
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           token: b457a0cbf
+          #           login: test@test.com
+          #           is_email: true
+          #           account_id: 1
+        '400':
+          description:
+            Error if email or phone don't exist in database or account is not
+            active yet
+        '429':
+          description: If too many auth requests are being performed under the certain amount of time
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/too_many_requests_error'
+  '/api/account/access-token/{token}/':
+    get:
+      tags:
+        - Auth
+      description:
+        Endpoint for getting access_token with refresh_token by short-term
+        auth_token (from short link)
+      parameters:
+        - name: token
+          in: path
+          description: auth_token
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Account instance info, access and refresh tokens
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           account_id: 1
+          #           email_verified: true
+          #           first_name: Name
+          #           last_name: Surname
+          #           is_subscribed: true
+          #           phone_verified: true
+          #           phone: "+1111111"
+          #           is_pending_update: false
+          #           locale: NL
+          #           email: test@test.com
+          #           access_token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MTA4OSwidGltZXN0IjoxNTcwMTgwODc5Ljc4Mzc1N30.C9cQD5wNiXcNdFsb7oJvDs_jXL9y9vLSVLocCeCfNPE
+          #           refresh_token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MTA4OSwidGltZXN0IjoxNTcwMTgwODc5Ljc4Mzc1N30.4_2-NtJAsJAaiPlRZhiVC4HDiB_9Lr6kAyWUPUMHEJU
+          #           websockets_connected: false
+        '400':
+          description: Error if token is wrong or expired
+        '409':
+          description: Record reading error
+  '/api/account/refresh-token/':
+    post:
+      operationId: updateRefreshAndAccessTokens
+      tags:
+        - Auth
+      description: Endpoint for updating access_token via refresh_token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/refresh_token'
+        description: Refresh access token
+        required: true
+      responses:
+        '200':
+          description: new access_token and refresh_token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    description: New access token
+                    example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MTA4OSwidGltZXN0IjoxNTcwMTgwODc5Ljc4Mzc1N30.C9cQD5wNiXcNdFsb7oJvDs_jXL9y9vLSVLocCeCfNPE"
+                  refresh_token:
+                    type: string
+                    description: New refresh token
+                    example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MTA4OSwidGltZXN0IjoxNTcwMTgwODc5Ljc4Mzc1N30.4_2-NtJAsJAaiPlRZhiVC4HDiB_9Lr6kAyWUPUMHEJU"
+        '401':
+          description: Error if refresh_token is wrong or expired
+  '/api/account/oauth/{network}/':
+    post:
+      tags:
+        - Auth
+      description: social authorization
+      parameters:
+        - name: network
+          in: path
+          description: network
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/account_oauth'
+        description: Change email
+        required: true
+      responses:
+        '200':
+          description: Registration is successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/get_account_profile'
+        '400':
+          description: If new email is already registered
+        '409':
+          description: Record updating error
+  '/api/account/':
+    get:
+      tags:
+        - Auth
+      operationId: getProfile
+      description: Current account info
+      responses:
+        '200':
+          description: Account info
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/get_account_profile'
+        '401':
+          description: Access permission error
+      security:
+        - Bearer: []
+    patch:
+      operationId: updateProfile
+      tags:
+        - Auth
+      description: Change profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update_account_profile'
+        description: Change profile
+        required: true
+      responses:
+        '200':
+          description: Profile successfully changed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/get_account_profile'
+        '400':
+          description: Request parameters error
+        '401':
+          description: Access permission error
+      security:
+        - Bearer: []
+  '/api/account/resend-verification/':
+    post:
+      tags:
+        - Auth
+      description: Resend verification message
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/verification_token'
+        description: Method phone | email
+        required: true
+      responses:
+        '200':
+          description: successful resend
+        '400':
+          description: Request parameters error
+        '429':
+          description: too many requests
+  '/api/account/verify-email/{token}/':
+    get:
+      tags:
+        - Auth
+      description: Verification email
+      parameters:
+        - name: token
+          in: path
+          description: token
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful activation. Return User instance
+        '400':
+          description: Error if token or email is wrong or if user is already activated
+  '/api/account/verify-phone/{code}/':
+    get:
+      operationId: verifyPhone
+      tags:
+        - Auth
+      description: Verification phone
+      parameters:
+        - name: code
+          in: path
+          description: code
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful phone verification
+        '400':
+          description: Error if code is incorrect or expired
+  '/api/account/verify-token/':
+    get:
+      tags:
+        - Auth
+      description: DEBUG verify_token
+      responses:
+        '200':
+          description: Success
+        '401':
+          description: Access permission error
+      security:
+        - Bearer: []
+  '/api/account/logout/':
+    get:
+      operationId: logout
+      tags:
+        - Auth
+      description: Logout
+      responses:
+        '200':
+          description: Delete access and refresh tokens
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  account_id:
+                    type: integer
+                    nullable: true
+                    example: 1
+        '401':
+          description: Access permission error
+      security:
+        - Bearer: []
+  '/api/booking/{booking_id}/':
+    get:
+      tags:
+        - Booking
+      description: Get data for particular booking by booking_id
+      parameters:
+        - name: booking_id
+          in: path
+          description: Booking ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Booking item with specified ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_booking_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Booking with ID {booking_id} not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/booking/venue/{venue_id}/calendar/:
+    get:
+      tags:
+        - Booking
+      description: Get all spaces booking info by calendar filter
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+        - name: week
+          in: query
+          description: The number of week
+          required: false
+          schema:
+            type: integer
+        - name: month
+          in: query
+          description: The number of month
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Booking items with specified venue ID
+        #         content:
+        #           application/json:
+        #             examples:
+        #               response:
+        #                 value:
+        #                   total_spaces_number: 3
+        #                   venue_id: 1
+        #                   working_time:
+        #                     - week_day: 1
+        #                       open_time: 540
+        #                       close_time: 1290
+        #                     - week_day: 2
+        #                       open_time: 540
+        #                       close_time: 1290
+        #                   space_bookings:
+        #                     - space_id: 1
+        #                       space_name: "Amsterdam Museum #101"
+        #                       space_reference: "101"
+        #                       booking_start: 1256953732
+        #                       booking_end: 1256953732
+        #                       reservation_time: 30
+        #                       ts_reservation_end: 1256953732
+        #                       day_number: 5
+        #                       booking_status: PAID
+        #                     - space_id: 2
+        #                       space_name: "Amsterdam Museum #102"
+        #                       space_reference: "102"
+        #                       booking_start: 1256953732
+        #                       booking_end: 1256953732
+        #                       reservation_time: 30
+        #                       ts_reservation_end: 1256953732
+        #                       day_number: 5
+        #                       booking_status: REJECTED
+        #                     - space_id: 3
+        #                       space_name: "Amsterdam Museum #103"
+        #                       space_reference: "103"
+        #                       booking_start: 1256953732
+        #                       booking_end: 1256953732
+        #                       reservation_time: 30
+        #                       ts_reservation_end: 1256953732
+        #                       day_number: 5
+        #                       booking_status: PENDING
+        #                   venue_bookings:
+        #                     - booking_start: 1256953732
+        #                       booking_end: 1256953732
+        #                       reservation_time: 30
+        #                       ts_reservation_end: 1256953732
+        #                       day_number: 5
+        #                       booking_status: PAID
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue with ID {venue_id} not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/booking/space/{space_id}/calendar/:
+    get:
+      tags:
+        - Booking
+      description: Get all space booking info by calendar filter
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+        - name: week
+          in: query
+          description: The number of week
+          required: false
+          schema:
+            type: integer
+        - name: month
+          in: query
+          description: The number of month
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Bookings of the specified space
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_booking_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/booking/space:
+    post:
+      tags:
+        - Booking
+      description: Book space
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/space_booking_input'
+        description: Book space
+        required: true
+      responses:
+        '201':
+          description: The booking is successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_booking_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Services not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+  /api/booking/venue:
+    post:
+      tags:
+        - Booking
+      description: Book whole venue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/booking_venue'
+        description: Book whole venue
+        required: true
+      responses:
+        '201':
+          description: The booking is successfully created.
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           booking_id: 190
+          #           venue_id: 1
+          #           week_number: 11
+          #           day_number: 4
+          #           slot_start: 1678995940
+          #           slot_end: 1678997060
+          #           reservation_time: 60
+          #           order_cancellation_time: 30
+          #           ts_reservation_end: 1580841011
+          #           booking_status: RESERVED
+          #           booking_type: OFFER
+          #           offer_validity_time: 60
+          #           order_items:
+          #             - order_item_id: 553
+          #               order_id: 190
+          #               booking_id: 190
+          #               order_item_type: VENUE
+          #               vat: 21
+          #               price: 500
+          #               quantity: 1
+          #               order_item_status: PENDING
+          #             - order_item_id: 554
+          #               order_id: 190
+          #               booking_id: 190
+          #               order_item_type: VENUE
+          #               vat: 21
+          #               price: 20
+          #               quantity: 1
+          #               order_item_status: PENDING
+        '400':
+          description: Request parameters error
+        '404':
+          description: Services not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+  /api/booking/change:
+    patch:
+      tags:
+        - Booking
+      description: Change booking record
+      operationId: changeBooking
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/booking_change'
+        description: Change booking record
+        required: true
+      responses:
+        '200':
+          description: The booking is successfully approved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_booking_response'
+        '400':
+          description: Request parameters error
+        '409':
+          description: Record updating failed
+      security:
+        - Bearer: []
+  /api/category/:
+    get:
+      tags:
+        - General Categories
+      description: Fetch static space categories
+      operationId: spaceCategories
+      responses:
+        '200':
+          description: List of available space categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    category_id:
+                      type: integer
+                    category_name:
+                      type: string
+                    category_description:
+                      type: string
+                      nullable: true
+                    category_json:
+                      type: object
+                      nullable: true
+                      properties:
+                        mandatory_facilities:
+                          type: array
+                          items:
+                            type: integer
+
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           - category_id: 1
+          #             category_name: ASQ Global
+          #             category_description: All purpose meetings focussed on the exchange of ideas
+          #               and opinions
+          #             category_json:
+          #               mandatory_facilities:
+          #                 - 1
+          #                 - 2
+          #                 - 3
+          #               recommended_facilities:
+          #                 - 4
+          #                 - 5
+          #             icon_name: iconName
+          #           - category_id: 2
+          #             category_name: We Present
+          #             category_description: Primarily, one person presents information to a group.
+          #               Screening of films or documentaries
+          #             category_json:
+          #               mandatory_facilities:
+          #                 - 5
+          #                 - 6
+          #               recommended_facilities:
+          #                 - 1
+          #                 - 2
+          #             icon_name: iconName
+          #           - category_id: 3
+          #             category_name: We Train
+          #             category_description: A trainer presents information to a group but (group)
+          #               interaction is an essential element
+          #             category_json:
+          #               mandatory_facilities:
+          #                 - 1
+          #               recommended_facilities:
+          #                 - 2
+          #                 - 3
+          #             icon_name: iconName
+          #           - category_id: 4
+          #             category_name: We Celebrate
+          #             category_description: A joyous occasion, not a dancing or live music (high Db)
+          #               event
+          #             category_json:
+          #               mandatory_facilities:
+          #                 - 1
+          #                 - 2
+          #                 - 3
+          #               recommended_facilities:
+          #                 - 4
+          #                 - 5
+          #             icon_name: iconName
+          #           - category_id: 5
+          #             category_name: We Remember
+          #             category_description: A meeting to dwell upon the loss of a departed family
+          #               member, friend or colleague or to commemorate some
+          #               impressive past event
+          #             category_json:
+          #               mandatory_facilities:
+          #                 - 2
+          #               recommended_facilities:
+          #                 - 4
+          #                 - 5
+          #             icon_name: iconName
+        '409':
+          description: Record reading error
+  /api/configuration/:
+    get:
+      tags:
+        - General Configurations
+      description: Fetch static space configurations
+      responses:
+        '200':
+          description: List of available space configurations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    configuration_id:
+                      type: integer
+                      description: System configuration ID
+                      example: 1
+                    configuration_type:
+                      type: string
+                      description: System Configuration Type
+                      enum:
+                        - BLOCK
+                        - U_SHAPE
+                        - THEATRE
+                        - CLASSROOM
+                        - CIRCLE
+                        - OPEN_SPACE
+                        - COCKTAIL
+                        - INFORMAL
+                        - BANQUET
+        '409':
+          description: Record reading error
+  /api/service/venue/:
+    get:
+      tags:
+        - General Services
+      description: Fetch system services for venues
+      responses:
+        '200':
+          description: List of available venue services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    system_service_id:
+                      type: integer
+                      description: System service Id
+                    system_service_name:
+                      type: string
+                      description: System Service Name
+                      enum:
+                        - scanner
+                        - printer
+                        - parking
+                        - locker
+                        - kitchen
+                        - childcare
+                        - lunch
+                        - lunch_vegetarian
+                        - lunch_halal
+                        - lunch_gluten_free
+                        - lunch_vegan
+                        - music_instruments
+                        - drinks_non_alcoholic
+                        - drinks_alcoholic
+                        - snacks_cold
+                        - coffee_tea_is_served
+                        - general_assistant
+                        - snacks_warm
+                        - snacks_pretzels
+                        - snacks_cookies
+                        - breakfast
+                        - breakfast_vegetarian
+                        - breakfast_halal
+                        - breakfast_gluten_free
+                        - breakfast_vegan
+                        - dinner
+                        - dinner_vegetarian
+                        - dinner_halal
+                        - dinner_gluten_free
+                        - dinner_vegan
+                        - snacks_cakes
+                    description:
+                      type: string
+                      description: Description of space service
+                    system_service_type:
+                      type: string
+                      description: System service type
+                      enum:
+                        - HUMAN_RESOURCE
+                        - CATERING
+                        - FACILITY
+                    allow_on_demand:
+                      type: boolean
+                      description: Allow on demand flag
+                    is_always_on_demand:
+                      type: boolean
+                      description: Always on demand flag
+                    is_inventory_allowed:
+                      type: boolean
+                      description: Inventory allowed flag
+                    expect_quantity:
+                      type: boolean
+                      description: Turn on possibility to count service value(For example, Parking places)
+                    order_type:
+                      type: string
+                      description: Order type
+                      enum:
+                        - STATIC
+                        - PER_ITEM
+                        - PER_ITEM_OR_PER_HOUR
+                    is_vendor_manageable:
+                      type: boolean
+                      description: Vendor manageable flag
+                    is_venue:
+                      type: boolean
+                      description: Is it venue service
+                    is_space:
+                      type: boolean
+                      description: Is it space service
+              examples:
+                response:
+                  value:
+                    - system_service_id: 1
+                      system_service_name: parking
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: yes
+                      is_always_on_demand: false
+                      is_inventory_allowed: yes
+                      order_type: PER_ITEM_OR_PER_HOUR
+                      is_vendor_manageable: true
+                      is_venue: true
+                      is_space: false
+                    - system_service_id: 2
+                      system_service_name: locker
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: yes
+                      is_always_on_demand: false
+                      is_inventory_allowed: yes
+                      expect_quantity: true
+                      order_type: PER_ITEM
+                      is_vendor_manageable: true
+                      is_venue: true
+                      is_space: false
+                    - system_service_id: 3
+                      system_service_name: kitchen
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: false
+                      is_always_on_demand: false
+                      is_inventory_allowed: false
+                      expect_quantity: false
+                      order_type: STATIC
+                      is_vendor_manageable: true
+                      is_venue: true
+                      is_space: false
+                    - system_service_id: 4
+                      system_service_name: snacks
+                      description: ""
+                      system_service_type: CATERING
+                      allow_on_demand: true
+                      is_always_on_demand: true
+                      is_inventory_allowed: false
+                      expect_quantity: true
+                      order_type: PER_ITEM
+                      is_vendor_manageable: true
+                      is_venue: true
+                      is_space: false
+                    - system_service_id: 5
+                      system_service_name: lunch vegetarian
+                      description: ""
+                      system_service_type: CATERING
+                      allow_on_demand: true
+                      is_always_on_demand: true
+                      is_inventory_allowed: false
+                      expect_quantity: true
+                      order_type: PER_ITEM
+                      is_vendor_manageable: true
+                      is_venue: true
+                      is_space: false
+        '409':
+          description: Record reading failed
+  /api/service/space/:
+    get:
+      tags:
+        - General Services
+      description: Fetch system services for spaces
+      responses:
+        '200':
+          description: List of available space services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    system_service_id:
+                      type: integer
+                      description: System service Id
+                    system_service_name:
+                      type: string
+                      description: System Service Name
+                      enum:
+                        - self_service_beverages
+                        - smart_board
+                        - white_board
+                        - flipover
+                        - flatscreen_tv
+                        - audio_conferencing
+                        - beamer
+                        - light_installation
+                        - music_instruments
+                        - sound_system_incl_mic
+                        - sound_system_excl_mic
+                        - stage_parts
+                        - hybrid_meeting
+                    description:
+                      type: string
+                      description: Description of space service
+                    system_service_type:
+                      type: string
+                      description: System service type
+                      enum:
+                        - FACILITY
+                    allow_on_demand:
+                      type: boolean
+                      description: Allow on demand flag
+                    is_always_on_demand:
+                      type: boolean
+                      description: Always on demand flag
+                    is_inventory_allowed:
+                      type: boolean
+                      description: Inventory allowed flag
+                    expect_quantity:
+                      type: boolean
+                      description: Turn on possibility to count service value(For example, Parking places)
+                    order_type:
+                      type: string
+                      description: Order type
+                      enum:
+                        - STATIC
+                        - PER_ITEM
+                        - PER_ITEM_OR_PER_HOUR
+                    is_vendor_manageable:
+                      type: boolean
+                      description: Vendor manageable flag
+                    is_venue:
+                      type: boolean
+                      description: Is it venue service
+                    is_space:
+                      type: boolean
+                      description: Is it space service
+                    icon_name:
+                      type: string
+                      description: Service icon name
+
+              examples:
+                response:
+                  value:
+                    - system_service_id: 1
+                      system_service_name: self service coffee, tea, water
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: false
+                      is_always_on_demand: false
+                      is_inventory_allowed: false
+                      expect_quantity: false
+                      order_type: STATIC
+                      is_vendor_manageable: true
+                      is_venue: false
+                      is_space: true
+                      icon_name: iconName
+                    - system_service_id: 2
+                      system_service_name: digiboard / smart board
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: false
+                      is_always_on_demand: false
+                      is_inventory_allowed: false
+                      expect_quantity: false
+                      order_type: STATIC
+                      is_vendor_manageable: true
+                      is_venue: false
+                      is_space: true
+                      icon_name: iconName
+                    - system_service_id: 3
+                      system_service_name: whiteboard
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: true
+                      is_always_on_demand: false
+                      is_inventory_allowed: true
+                      expect_quantity: false
+                      order_type: STATIC
+                      is_vendor_manageable: true
+                      is_venue: false
+                      is_space: true
+                      icon_name: iconName
+                    - system_service_id: 4
+                      system_service_name: Stage parts
+                      description: ""
+                      system_service_type: FACILITY
+                      allow_on_demand: true
+                      is_always_on_demand: true
+                      is_inventory_allowed: true
+                      expect_quantity: false
+                      order_type: STATIC
+                      is_vendor_manageable: true
+                      is_venue: false
+                      is_space: true
+                      icon_name: iconName
+        '409':
+          description: Record reading failed
+  /api/feature/venue/:
+    get:
+      tags:
+        - General Features
+      description: Fetch static features for venues
+      operationId: getVenueFeatures
+      responses:
+        '200':
+          description: List of available venue features
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    feature_id:
+                      type: integer
+                      description: Feature Id
+                    feature_name:
+                      type: string
+                      description: Feature Name
+                      enum:
+                        - wheelchair_accessible
+                        - public_transport_nearby
+                        - rooms_for_overnight_stay
+                        - inspiring_location
+                        - waterside
+                        - garden_terrace_courtyard
+                        - catering
+                        - bar_cafe
+                        - host_on_site
+                        - privacy
+                        - airconditioning
+                        - cabled_internet
+                        - toilet_for_disabled
+                        - restaurant
+                    feature_type:
+                      type: string
+                      description: Feature Type
+                      enum:
+                        - VENUE
+                    icon_name:
+                      type: string
+                      description: Feature Icon Name
+                    description:
+                      type: string
+                      description: Feature description
+              examples:
+                response:
+                  value:
+                    - feature_id: 8
+                      feature_type: VENUE
+                      feature_name: bar_cafe
+                    - feature_id: 10
+                      feature_type: SPACE
+                      feature_name: privacy
+                    - feature_id: 11
+                      feature_type: SPACE
+                      feature_name: airconditioning
+                    - feature_id: 12
+                      feature_type: SPACE
+                      feature_name: cabled_internet
+                    - feature_id: 13
+                      feature_type: SPACE
+                      feature_name: toilet_for_disabled
+        '409':
+          description: Record reading error
+  /api/feature/space/:
+    get:
+      tags:
+        - General Features
+      description: Fetch static features for spaces
+      operationId: getSpaceFeatures
+      responses:
+        '200':
+          description: List of available space features
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    feature_id:
+                      type: integer
+                      description: Feature Id
+                    feature_name:
+                      type: string
+                      description: Feature Name
+                      enum:
+                        - wheelchair_accessible
+                        - public_transport_nearby
+                        - rooms_for_overnight_stay
+                        - inspiring_location
+                        - waterside
+                        - garden_terrace_courtyard
+                        - catering
+                        - bar_cafe
+                        - host_on_site
+                        - privacy
+                        - airconditioning
+                        - cabled_internet
+                        - toilet_for_disabled
+                        - restaurant
+                    feature_type:
+                      type: string
+                      description: Feature Type
+                      enum:
+                        - SPACE
+                    icon_name:
+                      type: string
+                      description: Feature Icon Name
+                    description:
+                      type: string
+                      description: Feature description
+              examples:
+                response:
+                  value:
+                    - feature_id: 1
+                      feature_type: SPACE
+                      feature_name: privacy
+                      description: Space
+                      icon_name: iconName
+                    - feature_id: 2
+                      feature_type: SPACE
+                      feature_name: waterside
+                      description: Breathtaking waterside
+                      icon_name: iconName
+                    - feature_id: 3
+                      feature_type: SPACE
+                      feature_name: garden, terrace or courtyard
+                      description: Courtyard
+                      icon_name: iconName
+                    - feature_id: 4
+                      feature_type: SPACE
+                      feature_name: airconditioning
+                      description: Airconditioning
+                      icon_name: iconName
+        '409':
+          description: Record reading error
+  /api/feature/global/:
+    get:
+      tags:
+        - General Features
+      operationId: getFeaturesGlobal
+      description: Fetch static global features both for venues and spaces
+      responses:
+        '200':
+          description: List of available global features
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    feature_id:
+                      type: integer
+                      description: Feature ID
+                    feature_name:
+                      type: string
+                      description: Feature Name
+                      enum:
+                        - wheelchair_accessible
+                        - public_transport_nearby
+                        - rooms_for_overnight_stay
+                        - inspiring_location
+                        - waterside
+                        - garden_terrace_courtyard
+                        - catering
+                        - bar_cafe
+                        - host_on_site
+                        - privacy
+                        - airconditioning
+                        - cabled_internet
+                        - toilet_for_disabled
+                        - restaurant
+                    feature_type:
+                      type: string
+                      description: Feature Type
+                      enum:
+                        - GLOBAL
+                    icon_name:
+                      type: string
+                      description: Feature Icon Name
+                    description:
+                      type: string
+                      description: Feature description
+              examples:
+                response:
+                  value:
+                    - feature_id: 1
+                      feature_type: GLOBAL
+                      feature_name: privacy
+                      description: Space
+                      icon_name: iconName
+                    - feature_id: 2
+                      feature_type: GLOBAL
+                      feature_name: waterside
+                      description: Breathtaking waterside
+                      icon_name: iconName
+                    - feature_id: 3
+                      feature_type: GLOBAL
+                      feature_name: garden, terrace or courtyard
+                      description: Courtyard
+                      icon_name: iconName
+                    - feature_id: 4
+                      feature_type: GLOBAL
+                      feature_name: inspiring location
+                      description: Description
+                      icon_name: iconName
+                    - feature_id: 5
+                      feature_type: GLOBAL
+                      feature_name: waterside
+                      description: Waterside
+                      icon_name: iconName
+        '409':
+          description: Record reading error
+  /api/label/:
+    get:
+      tags:
+        - General Labels
+      description: Fetch general labels
+      responses:
+        '200':
+          description: List of available labels
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           - label_id: 1
+          #             label_name: asq.global
+          #             description: Description
+          #             domain: https://asq.global
+          #           - label_id: 2
+          #             label_name: asq.global
+          #             description: Description
+          #             domain: https://weemeet.be
+          #           - label_id: 3
+          #             label_name: asq.global
+          #             description: Description
+          #             domain: https://asq.global
+          #           - label_id: 4
+          #             label_name: asq.global
+          #             description: Description
+          #             domain: https://asq.global
+        '409':
+          description: Record reading error
+  /api/geo/place/{place_id}/:
+    get:
+      tags:
+        - Geo
+      description: Fetch geo information by Place ID
+      parameters:
+        - name: place_id
+          in: path
+          description: Place ID
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Geo object
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           geo_id: 1
+          #           place_id: ChIJC1QPOU5wxkcRRNrFBWOLAcY
+          #           longitude: 4.997491836547852
+          #           latitude: 52.1208610534668
+          #           city: Utrecht
+          #           street: Brink
+          #           street_number: "2"
+          #           region: Utrecht
+          #           address: Brink 2, 3455 SE Utrecht, Netherlands
+          #           postal_code: 3455 SE
+        '400':
+          description: Request parameters error
+        '404':
+          description: Geo not found
+        '409':
+          description: Record reading failed
+  /api/geo/{geo_id}/:
+    get:
+      tags:
+        - Geo
+      description: Fetch a geo information by Geo ID
+      parameters:
+        - name: geo_id
+          in: path
+          description: Geo ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Geo object
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           geo_id: 1
+          #           place_id: ChIJC1QPOU5wxkcRRNrFBWOLAcY
+          #           longitude: 4.997491836547852
+          #           latitude: 52.1208610534668
+          #           city: Utrecht
+          #           street: Brink
+          #           street_number: "2"
+          #           region: Utrecht
+          #           address: Brink 2, 3455 SE Utrecht, Netherlands
+          #           postal_code: 3455 SE
+        '400':
+          description: Request parameters error
+        '404':
+          description: Geo not found
+        '409':
+          description: Record reading failed
+  /api/image/{image_id}/:
+    get:
+      tags:
+        - Image
+      description: GET image by ID
+      parameters:
+        - name: image_id
+          in: path
+          description: Image ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Return an image record
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           image_id: 1
+          #           label_id: 1
+          #           entity_id: 1
+          #           entity_type: VENUE
+          #           image_filename: 97764a4a46a05670e0913c5704a17d6d.jpg
+          #           order: 1
+          #           image_meta:
+          #             id: JwWDMf2julJLZR/images/img_iAD7uW6tc.jpg/original
+          #             url: https://media.asq.global/asq/images/img_iAD7uW6tc.jpg
+          #             name: img_iAD7uW6tc.jpg
+          #             size: "45705"
+          #             width: "667"
+          #             height: "739"
+          #             imagePath: /images/img_iAD7uW6tc.jpg
+          #             thumbnail: https://media.asq.global/asq/tr:n-media_library_thumbnail/images/img_iAD7uW6tc.jpg
+          #             fileFolder: /JwWDMf2julJLZR/images/img_iAD7uW6tc.jpg/
+          #             transformation: ""
+        '400':
+          description: Request parameters error
+        '404':
+          description: Image not found
+        '409':
+          description: Record reading error
+  /api/image/venue/{venue_id}/:
+    get:
+      tags:
+        - Image
+      description: GET venue images by venue ID
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Return a list of venue images by Venue ID
+          content:
+            application/json:
+                schema:
+                  $ref: '#/components/schemas/venue_images'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue not found
+        '409':
+          description: Record reading error
+  /api/image/venue/{venue_id}/bulk/:
+    post:
+      tags:
+        - Image
+      description: Attach images to specified venue
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/image_venue'
+        description: List of venue images IDs
+        required: true
+      responses:
+        '201':
+          description:
+            Venue images are attached successfully. Returns created list of
+            Venue Images
+          content:
+            application/json:
+                schema:
+                  $ref: '#/components/schemas/venue_images'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue or images not found
+        '409':
+          description: Record creating error
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Image
+      description: Delete venue images
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/image_delete'
+        description: Lists of venue images IDs to to delete
+        required: true
+      responses:
+        '200':
+          description: Venue images are updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/venue_images'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue or images not found
+        '409':
+          description: Record deleting error
+      security:
+        - Bearer: []
+  /api/image/space/{space_id}/:
+    get:
+      tags:
+        - Image
+      description: GET space images by space ID
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Return a list of space images by Space ID
+          content:
+            application/json:
+                schema:
+                  $ref: '#/components/schemas/space_images'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space or images not found
+        '409':
+          description: Record reading error
+  /api/image/space/{space_id}/bulk/:
+    post:
+      tags:
+        - Image
+      description: Attach images to specified space
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/image_space'
+        description: List of space images IDs
+        required: true
+      responses:
+        '201':
+          description:
+            Space images are attached successfully. Returns created list of
+            Space Images
+          content:
+            application/json:
+                schema:
+                  $ref: '#/components/schemas/space_images'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record creating error
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Image
+      description: Delete space images
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/image_delete'
+        description: Lists of space images IDs to delete
+        required: true
+      responses:
+        '200':
+          description: Space images are updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_images'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space or images not found
+        '409':
+          description: Record deleting error
+      security:
+        - Bearer: []
+  /api/image/:
+    post:
+      tags:
+        - Image
+      description: POST image to ImageKit.io via ASQ Global backend
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  description: Upload image
+                  type: string
+                  format: binary
+                label_id:
+                  type: integer
+                  description: The ID of the label
+                  example: 1
+                order:
+                  type: integer
+                  description: The order of the image (optional)
+                  example: 1
+                entity_id:
+                  type: integer
+                  description: The ID of the entity to link the image to (optional)
+                  example: 1
+                entity_type:
+                  type: string
+                  enum:
+                    - ACCOUNT
+                    - ORGANISATION
+                    - SPACE
+                    - VENUE
+                  description: The type of the entity the image must be linked to (optional)
+                  example: ORGANISATION
+              required:
+                - image
+                - label_id
+      responses:
+        '201':
+          description: Image was successfully uploaded
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           image_id: 1
+          #           label_id: 1
+          #           image_filename: 97764a4a46a05670e0913c5704a17d6d.jpg
+          #           order: 1
+          #           image_meta:
+          #             id: JwWDMf2julJLZR/images/img_my8TxgUAi.jpg/original
+          #             url: https://media.asq.global/asq/images/img_my8TxgUAi.jpg
+          #             name: img_my8TxgUAi.jpg
+          #             size: "45705"
+          #             width: "667"
+          #             height: "739"
+          #             imagePath: /images/img_my8TxgUAi.jpg
+          #             thumbnail: https://media.asq.global/asq/tr:n-media_library_thumbnail/images/img_my8TxgUAi.jpg
+          #             fileFolder: /JwWDMf2julJLZR/images/img_my8TxgUAi.jpg/
+          #             transformation: ""
+        '400':
+          description: Request parameters error
+        '404':
+          description: File not found error
+        '409':
+          description: Call to Image.io API failed
+  /api/images/:
+    post:
+      tags:
+        - Image
+      description:
+        Fetch images with provided IDs from ImageKit.io with provided height and
+        width
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/images'
+        description: Images IDs and properties
+        required: true
+      responses:
+        '200':
+          description: Image record
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           - image_id: 1
+          #             label_id: 1
+          #             image_filename: 97764a4a46a05670e0913c5704a17d6d.jpg
+          #             order: 1
+          #             image_meta:
+          #               id: JwWDMf2julJLZR/images/img_otpN5c6TK.jpg/original
+          #               url: https://media.asq.global/asq/images/tr:w-320,h-320/img_otpN5c6TK.jpg
+          #               name: img_otpN5c6TK.jpg
+          #               size: "45705"
+          #               width: "667"
+          #               height: "739"
+          #               imagePath: /images/img_otpN5c6TK.jpg
+          #               thumbnail: https://media.asq.global/asq/tr:n-media_library_thumbnail/images/img_otpN5c6TK.jpg
+          #               fileFolder: /JwWDMf2julJLZR/images/img_otpN5c6TK.jpg/
+          #               transformation: ""
+        '400':
+          description: Bad body parameters
+        '404':
+          description: Image not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/image/account/{account_id}:
+    delete:
+        tags:
+          - Image
+        description: Delete a space with specified ID
+        parameters:
+          - name: account_id
+            in: path
+            description: Account ID
+            required: true
+            schema:
+              type: integer
+        responses:
+          '204':
+            description: The account image is successfully deleted
+            content:
+              application/json:
+                schema:
+                  type: string
+                  nullable: true
+          '400':
+            description: Request parameters error
+          '403':
+            description: Access denied
+          '409':
+            description: Record deleting failed
+        security:
+          - Bearer: []
+  /api/image/organisation/{collection_id}:
+    delete:
+        tags:
+          - Image
+        description: Delete the organisation logo image
+        parameters:
+          - name: collection_id
+            in: path
+            description: Organisation collection ID
+            required: true
+            schema:
+              type: integer
+        responses:
+          '204':
+            description: The organisation image has been successfully deleted
+            content:
+              application/json:
+                schema:
+                  type: string
+                  nullable: true
+          '400':
+            description: Request parameters error
+          '403':
+            description: Access denied
+          '409':
+            description: Record deleting failed
+        security:
+          - Bearer: []
+  /api/organisation/:
+    get:
+      tags:
+        - Organisation
+      description: Get organisation details
+      responses:
+        '200':
+          description: Organisation by account ID from header token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organisation_response'
+        '401':
+          description: You don't have permission to this action
+        '404':
+          description: Organization not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/organisation/private/:
+    post:
+      tags:
+        - Organisation
+      description: Add new private organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/organisation_private'
+        description: Add private organization
+        required: true
+      responses:
+        '201':
+          description:
+            The organisation is successfully created. Returns the created
+            organisation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organisation_response'
+        '401':
+          description: You don't have permission to this action
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+  /api/organisation/public/:
+    post:
+      tags:
+        - Organisation
+      description: Add new public organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/organisation_public'
+        description: Add public organization
+        required: true
+      responses:
+        '201':
+          description:
+            The organisation is successfully created. Returns the created
+            organisation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organisation_response'
+        '401':
+          description: You don't have permission to this action
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Organisation
+      description: Update public organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/organisation_public'
+        description: Update public organization
+        required: true
+      responses:
+        '200':
+          description:
+            The organisation is successfully updated. Returns the updated
+            organisation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/organisation_response'
+        '401':
+          description: You don't have permission to this action
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+  /api/payment/status/alter/:
+    post:
+      tags:
+        - Payment
+      description: Webhook for the Mollie API for the order status altering
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/payment_status_alter'
+        description: Payment token
+        required: true
+      responses:
+        '200':
+          description: Empty result
+        '400':
+          description: Request parameters error
+        '404':
+          description: Order status not found
+        '409':
+          description: Order status updating error or the Mollie API error
+  /api/venue/find/:
+    post:
+      description: Route for search/filtering of venues
+      operationId: searchVenues
+      tags:
+        - Search
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/venue_find"
+        description: Filters, search and pagination parameters
+        required: true
+      security:
+        - Bearer: []
+      responses:
+        '200':
+          description: List of found venues and spaces
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/venue_find_response"
+              examples:
+                response:
+                  value:
+                      - venue_id: 1
+                        venue_name: Museum Rotterdam
+                        venue_url: '/9MBDpMSP/museum-rotterdam'
+                        images:
+                          - category-wecelebrate.png
+                          - category-wecelebrate-1.png
+                        latitude: 51.9221741
+                        longitude: 4.481067
+                        address: 'Rodezand 176, 854 JH Rotterdam, Netherlands'
+                        city: 'Rotterdam'
+                        starting_price: 11
+                        working_time:
+                          - week_day: 1
+                            open_time: 540
+                            close_time: 1290
+                          - week_day: 2
+                            open_time: 540
+                            close_time: 1290
+                        features:
+                          - 4
+                          - 7
+                          - 10
+                        spaces:
+                          - space_id: 101
+                            space_name: 'Museum Rotterdam #101'
+                            internal_name: 'Basement space'
+                            space_url: "/9MBDpMSP/museum-rotterdam/101"
+                            images:
+                              - category-wecelebrate.png
+                              - category-wecelebrate-1.png
+                            activities:
+                              - 1
+                              - 2
+                              - 3
+                            configurations:
+                              - 1
+                              - 2
+                            favorite: true
+                            features:
+                              - 5
+                              - 9
+                            facilities:
+                              - 1
+                              - 2
+                            attendees: {
+                                min_guests: 1,
+                                max_guests: 100
+                            }
+                            half_day_price: 16
+                            booking_type: MANUAL
+                            is_available: true
+                            space_size: 23
+                            is_afterpay_allowed: false
+                            is_highlighted: false
+                            is_new: true
+                          - space_id: 102
+                            space_name: 'Museum Rotterdam #102'
+                            internal_name: 'Roof space'
+                            space_url: "/9MBDpMSP/museum-rotterdam/102"
+                            images:
+                              - category-wecelebrate.png
+                              - category-wecelebrate-1.png
+                            activities:
+                              - 5
+                              - 12
+                            favorite: true
+                            features:
+                              - 1
+                              - 4
+                            facilities:
+                              - 1
+                              - 2
+                            configurations:
+                              - 1
+                              - 2
+                            attendees: {
+                              min_guests: 1,
+                              max_guests: 50
+                            }
+                            half_day_price: 11
+                            booking_type: DIRECT
+                            is_available: true
+                            space_size: 23
+                            is_afterpay_allowed: false
+                            is_highlighted: false
+                            is_new: false
+                          - space_id: 103
+                            space_name: 'Museum Rotterdam #103'
+                            internal_name: 'Third floor space'
+                            space_url: "/9MBDpMSP/museum-rotterdam/103"
+                            images:
+                              - category-wecelebrate.png
+                            activities:
+                              - 2
+                              - 7
+                            configurations:
+                              - 3
+                              - 4
+                            facilities:
+                              - 1
+                              - 2
+                            favorite: false
+                            features:
+                              - 1
+                              - 9
+                              - 11
+                            half_day_price: 15
+                            attendees: {
+                              min_guests: 1,
+                              max_guests: 20
+                            }
+                            booking_type: DIRECT
+                            is_available: true
+                            space_size: 40
+                            is_afterpay_allowed: true
+                            is_highlighted: true
+                            is_new: false
+                        venue_type: 'BUSINESS'
+                        organisation_rating: 6
+                      - venue_id: 2
+                        venue_name: Marines Museum
+                        venue_url: "/9MBDpMSP/marines-museum"
+                        image:
+                          - category-wepresent.png
+                          - category-wepresent-1.png
+                        latitude: 51.9187227
+                        longitude: 4.4914216
+                        city: 'Amsterdam'
+                        address: 'Wijnhaven 332, 1234 AH Rotterdam, Netherlands'
+                        direct: true
+                        starting_price: 10
+                        working_time:
+                          - week_day: 1
+                            open_time: 540
+                            close_time: 1290
+                          - week_day: 2
+                            open_time: 540
+                            close_time: 1290
+                        features:
+                          - 6
+                          - 8
+                          - 9
+                        spaces:
+                          - space_id: 104
+                            space_name: 'Museum Rotterdam #104'
+                            internal_name: 'Basement space'
+                            space_url: "/9MBDpMSP/marines-museum/104"
+                            images:
+                              - category-wepresent.png
+                              - category-wepresent-1.png
+                            activities:
+                              - 1
+                            favorite: false
+                            features:
+                              - 9
+                              - 10
+                            facilities:
+                              - 1
+                              - 2
+                            configurations:
+                              - 1
+                              - 2
+                            half_day_price: 10
+                            attendees: {
+                              min_guests: 1,
+                              max_guests: 100
+                            }
+                            booking_type: MANUAL
+                            is_available: true
+                            space_size: 40
+                            is_afterpay_allowed: true
+                            is_highlighted: true
+                            is_new: true
+                          - space_id: 105
+                            space_name: 'Museum Rotterdam #105'
+                            internal_name: 'Roof space'
+                            space_url: "/9MBDpMSP/marines-museum/105"
+                            images:
+                              - category-wepresent.png
+                            activities:
+                              - 5
+                              - 11
+                            favorite: true
+                            features:
+                              - 4
+                            facilities:
+                              - 1
+                            configurations:
+                              - 1
+                            half_day_price: 20
+                            attendees: {
+                              min_guests: 1,
+                              max_guests: 25
+                            }
+                            booking_type: MANUAL
+                            is_available: true
+                            space_size: 40
+                            is_afterpay_allowed: true
+                            is_highlighted: true
+                            is_new: false
+                          - space_id: 106
+                            space_name: 'Museum Rotterdam #106'
+                            internal_name: 'Third floor space'
+                            space_url: "/9MBDpMSP/marines-museum/106"
+                            images:
+                              - category-wepresent.png
+                              - category-wepresent-1.png
+                            activities:
+                              - 8
+                              - 9
+                              - 11
+                            favorite: false
+                            features:
+                              - 10
+                              - 12
+                            facilities:
+                              - 2
+                            configurations:
+                              - 2
+                            half_day_price: 30
+                            attendees: {
+                              min_guests: 1,
+                              max_guests: 10
+                            }
+                            booking_type: MANUAL
+                            is_available: true
+                            space_size: 40
+                            is_afterpay_allowed: true
+                            is_highlighted: true
+                            is_new: false
+                        venue_type: 'SOCIAL'
+                        organisation_rating: 10
+        '400':
+          description: Request parameters error
+        '404':
+          description: 'Record with ID {record_id} not found'
+        '409':
+          description: Record listing error
+
+  /api/page/:
+    post:
+      tags:
+        - Slug
+      description: Fetch instance information by slug
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/page_by_slug'
+        description: Slug information
+        required: true
+      responses:
+        '200':
+          description: The venue or space information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Record not found
+        '409':
+          description: Record reading error
+  /api/space/:
+    post:
+      tags:
+        - Space
+      description: Add a new space
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/space_create'
+        description: A new space
+        required: true
+      responses:
+        '201':
+          description: |
+            The space is successfully created. Returns the created space object
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           space_id: 11457
+          #           venue_id: 60
+          #           space_name: "Medisch Centrum Molenaar #60101"
+          #           internal_name: Big space with good view
+          #           space_description: Custom space description
+          #           space_reference: "101"
+          #           access_instructions: On the corner near shopping mall
+          #           booking_limit: 100
+          #           has_discount: true
+          #           booking_type: MANUAL
+          #           service_break: 10
+          #           has_mandatory: true
+          #           is_active: true
+          #           label_id: 1
+        '400':
+          description: Request parameters error
+        '404':
+          description: Categories not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+  /api/space/{space_id}/:
+    get:
+      tags:
+        - Space
+      description: Fetch a space with specified ID
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Space with specified ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+    delete:
+      tags:
+        - Space
+      description: Delete a space with specified ID
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: The space is successfully deleted
+          content:
+            application/json:
+              schema:
+                type: string
+                nullable: true
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space not found
+        '409':
+          description: Record deleting failed
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Space
+      description: Update a space with specified ID
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/space_update'
+        description: Space data
+        required: true
+      responses:
+        '200':
+          description: |
+            The space is successfully updated. Returns the updated space.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_update_response'
+        '400':
+          description: Request parameters error
+        '403':
+          description: API access error in case if the user is not a vendor or the space can not be activated because of a low organisation rating
+        '404':
+          description: Space not found
+        '409':
+          description: Record updating failed
+      security:
+        - Bearer: []
+  /api/venue/{venue_id}/space/:
+    get:
+      tags:
+        - Space
+      description: Fetch a list of venue spaces
+      operationId: getSpacesByVenueId
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Spaces list by venue ID
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/space/{space_id}/configuration/:
+    get:
+      tags:
+        - Space Configuration
+      description: Fetch a list of space configurations
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Configurations list by space ID
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_configuration_items'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record reading failed
+  /api/space/{space_id}/configuration/bulk/:
+    post:
+      tags:
+        - Space Configuration
+      description: Add space configurations in bulk
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/space_configuration_create'
+        description: Add new space configurations
+        required: true
+      responses:
+        '201':
+          description: >
+            The configurations is successfully created. Returns the created
+            space  configurations list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_configuration_items'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Space Configuration
+      description: Update space configurations
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/space_configuration_update'
+        description: New space configurations data
+        required: true
+      responses:
+        '200':
+          description: >
+            The configurations is successfully updated. Returns the updated
+            space  configurations list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/space_configuration_items'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record updating failed
+      security:
+        - Bearer: []
+  /api/space/{venue_id}/services/:
+    get:
+      tags:
+        - Space Services
+      description: Fetch a list of the available services for space
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Space services list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_services_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue not found
+        '409':
+          description: Records listing failed
+      security:
+        - Bearer: []
+  /api/space/{space_id}/facility/:
+    get:
+      tags:
+        - Space Services
+      description: Fetch a list of space facilities
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Space facilities list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_services_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Records listing failed
+      security:
+        - Bearer: []
+  /api/space/facility/bulk/:
+    post:
+      tags:
+        - Space Services
+      description: Add space facilities in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/bulk_space_services_create'
+        description: New space facilities
+        required: true
+      responses:
+        '201':
+          description: >
+            Space facilities are successfully created. Return the created space
+            facilities list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_services_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record creating error
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Space Services
+      description: Update space facilities in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/bulk_space_services_update'
+        description: Space facilities updated data
+        required: true
+      responses:
+        '200':
+          description: >
+            Space facilities are successfully updated. Return the updated space
+            facilities list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_services_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record updating error
+      security:
+        - Bearer: []
+  /api/space/{space_id}/feature/:
+    get:
+      tags:
+        - Space Feature
+      description: Fetch a list of space features
+      parameters:
+        - name: space_id
+          in: path
+          description: Space ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Space features list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_feature_items'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/invitation-verify-email/{token}/:
+    get:
+      tags:
+        - Team
+      description: Invitation link
+      operationId: InvitationEmailVerification
+      parameters:
+        - name: token
+          in: path
+          description: Token
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Account organisation role model
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/team_invitation'
+        '400':
+          description: Request parameters error
+        '401':
+          description: Unauthorized
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/space/feature/bulk/:
+    post:
+      tags:
+        - Space Feature
+      description: Add space features in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/space_feature'
+        description: Add new space features
+        required: true
+      responses:
+        '201':
+          description: >
+            The features are successfully created. Returns the created features
+            list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/space_feature_items'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Space with ID {space_id} not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+  /api/venue/{venue_id}/:
+    get:
+      tags:
+        - Venue
+      description: Venue instance by id (with User instance)
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Venue by user_id from headers token and venue_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/venue_response'
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+    delete:
+      tags:
+        - Venue
+      description: Delete a venue with specified ID
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: The venue is successfully deleted
+          content:
+            application/json:
+              schema:
+                type: string
+                nullable: true
+        '400':
+          description: Request parameters are incorrect
+        '404':
+          description: Venue not found
+        '409':
+          description: Record deleting failed
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Venue
+      description: Update venue details
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/venue_update'
+        description: Venue data
+        required: true
+      responses:
+        '200':
+          description: |
+            The venue is successfully updated. Returns the updated venue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/venue_response'
+        '404':
+          description: Venue not found
+        '409':
+          description: >
+            Call to PlaceAPI was not successful (probably because of invalid
+            place_id).
+      security:
+        - Bearer: []
+  /api/venue/:
+    get:
+      tags:
+        - Venue
+      description: Fetch a list of venues
+      operationId: venuesGet
+      responses:
+        '200':
+          description: Current account venues list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/venue_response'
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+    post:
+      tags:
+        - Venue
+      description: Add a new venue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/venue_create'
+        description: A new venue
+        required: true
+      responses:
+        '201':
+          description: |
+            The venue is successfully created. Returns the created venue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/venue_response'
+        '409':
+          description: >
+            Call to PlaceAPI was not successful (probably because of invalid
+            place_id).
+      security:
+        - Bearer: []
+  /api/venue/{venue_id}/feature/:
+    get:
+      tags:
+        - Venue Feature
+      description: Fetch a list of venue features
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Venue features list
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           - feature_id: 1
+          #             venue_id: 1
+          #             feature_type: VENUE
+          #             name: wheelchair accessible
+          #             description: Description
+          #             icon_name: iconName
+          #           - feature_id: 2
+          #             venue_id: 1
+          #             feature_type: VENUE
+          #             name: public transport nearby
+          #             description: Description
+          #             icon_name: iconName
+          #           - feature_id: 3
+          #             venue_id: 1
+          #             feature_type: VENUE
+          #             name: rooms for overnight stay
+          #             description: Description
+          #             icon_name: iconName
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue with ID {venue_id} not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/venue/{venue_id}/services/:
+    get:
+      tags:
+        - Venue Services
+      description: Fetch a list of venue services either caterings or facilities
+      parameters:
+        - name: venue_id
+          in: path
+          description: Venue ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of services either caterings or facilities
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           - venue_id: 27
+          #             venue_service_id: 1
+          #             system_service_id: 2
+          #             system_service_name: parking
+          #             system_service_type: FACILITY
+          #             price: 10.0
+          #             vat_rate: 21
+          #             description: parking
+          #             is_inventory_enabled: true
+          #             is_on_demand: true
+          #             is_enabled: true
+          #             max_inventory: 10
+          #             order_type: PER_HOUR
+          #             is_inventory_allowed: true
+          #             is_vendor_manageable: true
+          #             is_venue: true
+          #             is_always_on_demand: true
+          #             expect_quantity: true
+          #             is_space: false
+          #             allow_on_demand: true
+          #             system_service_order_type: PER_ITEM_PER_HOUR
+          #           - venue_id: 28
+          #             venue_service_id: 2
+          #             system_service_id: 3
+          #             system_service_name: lunch vegan
+          #             system_service_type: CATERING
+          #             price: 10.0
+          #             vat_rate: 9
+          #             description: null
+          #             is_inventory_enabled: true
+          #             is_on_demand: true
+          #             is_enabled: true
+          #             max_inventory: 0
+          #             order_type: STATIC
+          #             is_inventory_allowed: true
+          #             is_mandatory: false
+          #             is_vendor_manageable: true
+          #             is_venue: true
+          #             is_always_on_demand: true
+          #             expect_quantity: true
+          #             is_space: false
+          #             allow_on_demand: true
+          #             system_service_order_type: STATIC
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue with ID {venue_id} not found
+        '409':
+          description: Record reading failed
+      security:
+        - Bearer: []
+  /api/venue/services/bulk/:
+    post:
+      tags:
+        - Venue Services
+      description: Add venue services in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/bulk_venue_services_create'
+        description: New venue services
+        required: true
+      responses:
+        '201':
+          description: |
+            The services are successfully created. Returns the created services
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue with ID {venue_id} not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Venue Services
+      description: Update venue services in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/bulk_venue_services_update'
+        description: New venue services data
+        required: true
+      responses:
+        '200':
+          description: >
+            Venue services are successfully updated. Return the updated services
+            list
+        '400':
+          description: Request parameters error
+        '409':
+          description: Record updating error
+      security:
+        - Bearer: []
+  /api/venue/feature/bulk:
+    post:
+      tags:
+        - Venue Feature
+      description: Add venue features in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/venue_feature_create'
+        description: Add new venue features
+        required: true
+      responses:
+        '201':
+          description: >
+            The features are successfully created. Returns the created features
+            list
+          # content:
+          #   application/json:
+          #     examples:
+          #       response:
+          #         value:
+          #           - feature_id: 1
+          #             venue_id: 1
+          #             feature_type: VENUE
+          #             name: wheelchair accessible
+          #             description: Description
+          #             icon_name: iconName
+          #           - feature_id: 2
+          #             venue_id: 1
+          #             feature_type: VENUE
+          #             name: public transport nearby
+          #             description: Description
+          #             icon_name: iconName
+          #           - feature_id: 3
+          #             venue_id: 1
+          #             feature_type: VENUE
+          #             name: rooms for overnight stay
+          #             description: Description
+          #             icon_name: iconName
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue feature not found
+        '409':
+          description: Record creating failed
+      security:
+        - Bearer: []
+    patch:
+      tags:
+        - Venue Feature
+      description: Delete venue features in bulk
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/venue_feature_update'
+        description: Delete venue features
+        required: true
+      responses:
+        '204':
+          description: Venue features are successfully deleted.
+        '400':
+          description: Request parameters error
+        '404':
+          description: Venue feature not found
+        '409':
+          description: Record deleting failed
+      security:
+        - Bearer: []
+servers:
+  # Added by API Auto Mocking Plugin
+  - description: SwaggerHub API Auto Mocking
+    url: https://virtserver.swaggerhub.com/asq_backend/asq_dev_api/0.7.0
+  - url: /
+  - url: https://backend.dev.asq.global
+components:
+  securitySchemes:
+    Bearer:
+      type: apiKey
+      name: Authorization
+      in: header
+  schemas:
+    space_facility_update_items:
+      type: object
+      properties:
+        venue_service_id:
+          type: integer
+          description: Venue Service ID
+          example: 1
+        price:
+          type: number
+          description: Facility price (for on demand only)
+          example: 20.0
+        vat_rate:
+          type: integer
+          description: VAT rate in %
+          example: 21
+        description:
+          type: string
+          description: Facility description
+        is_inventory_enabled:
+          type: boolean
+          description: If the facility is enabled by default
+        is_enabled:
+          type: boolean
+        is_present_in_space:
+          type: boolean
+          description: Is the service enabled by default in the space itself
+        max_inventory:
+          type: integer
+          example: 5
+        is_on_demand:
+          type: boolean
+        order_type:
+          type: string
+          enum:
+            - PER_ITEM
+            - PER_HOUR
+            - STATIC
+    venue_working_time:
+      type: object
+      properties:
+        week_day:
+          type: integer
+          description: Week day number (MON is 1, ..., SUN is 7)
+        open_time:
+          type: integer
+          description: Opening time in minutes starting from midnight
+        close_time:
+          type: integer
+          description: Closing time in minutes starting from midnight
+    account_registration:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        first_name:
+          type: string
+        last_name:
+          type: string
+        phone:
+          $ref: '#/components/schemas/phone_input'
+        is_subscribed:
+          type: boolean
+        locale:
+          type: string
+          enum:
+            - EN
+            - NL
+        account_state:
+          type: string
+          enum:
+            - VENDOR
+            - BOOKER
+    feature_id:
+      type: object
+      properties:
+        feature_id:
+          type: integer
+          description: General Feature ID
+    image_space:
+      type: object
+      properties:
+        images_ids:
+          type: array
+          items:
+            type: integer
+            description: Image ID
+    booking_change:
+      type: object
+      properties:
+        booking_id:
+          type: integer
+          description: Booking ID
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/booking_change_order_items'
+    image_venue:
+      type: object
+      properties:
+        images_ids:
+          type: array
+          items:
+            type: integer
+            description: Image ID
+    venue_find_search:
+      type: object
+      properties:
+        location:
+          $ref: '#/components/schemas/venue_find_location'
+      example: {"location":{"latitude":51.77395248413086,"longitude":4.672032833099365}}
+    payment_status_alter:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Payment token (ID) for fetching payment info
+    venue_find:
+      type: object
+      properties:
+        filters:
+          $ref: '#/components/schemas/venue_find_filters'
+        search:
+          $ref: '#/components/schemas/venue_find_search'
+    venue_find_response:
+      type: object
+      properties:
+        hits:
+          $ref: '#/components/schemas/venue_find_response_hits'
+        price_histogram:
+          $ref: '#/components/schemas/venue_find_response_price_histogram'
+        available_filters:
+          $ref: '#/components/schemas/venue_find_response_available_filters'
+        similarity_suggestions:
+          type: object
+          properties:
+            cities:
+              type: array
+              items:
+                  type: string
+                  description: City name
+            regions:
+              type: array
+              items:
+                type: string
+                description: Region name
+            spaces:
+              type: array
+              items:
+                type: string
+                description: Space name
+            venues:
+              type: array
+              items:
+                type: string
+                description: Venue name
+    venue_find_response_hits:
+          type: array
+          items:
+            type: object
+            properties:
+              venue_id:
+                type: integer
+                description: Venue Id
+              venue_name:
+                type: string
+                description: Venue Name
+              venue_url:
+                type: string
+                description: Venue URL
+              venue_type:
+                type: string
+                enum:
+                  - BUSINESS
+                  - SOCIAL
+                description: Venue Type
+              images:
+                type: array
+                items:
+                  type: string
+                  description: Image name
+              latitude:
+                type: number
+                description: Latitude for venue
+              longitude:
+                type: number
+                description: Longitude for venue
+              city:
+                type: string
+                description: Venue city name
+              address:
+                type: string
+                description: Venue address
+              starting_price:
+                type: number
+                description: Value for starting venue price
+              working_time:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    week_day:
+                      type: integer
+                      description: Number for week day (1..7)
+                    open_time:
+                      type: integer
+                      description: Open time for venue in minutes started from midnight (12pm=0, 1am=60)
+                    close_time:
+                      type: integer
+                      description: Close time for venue in minutes started from midnight (12pm=0, 1am=60)
+              features:
+                type: array
+                items:
+                  type: integer
+                  description: Feature Id
+              organisation_rating:
+                type: number
+                description: Rating of the venue organisation
+              spaces:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    space_id:
+                      type: integer
+                      description: Space Id
+                    space_name:
+                      type: string
+                      description: Space name
+                    internal_name:
+                      type: string
+                      description: Space internal name
+                    space_url:
+                      type: string
+                      description: Space URL
+                    images:
+                      type: array
+                      items:
+                        type: string
+                        description: Image name
+                    activities:
+                      type: array
+                      items:
+                        type: integer
+                        description: Facility Id
+                    favorite:
+                      type: boolean
+                      description: Favorite flag
+                    features:
+                      type: array
+                      items:
+                        type: integer
+                        description: Feature Id
+                    half_day_price:
+                      type: number
+                      description: Half day price for space
+                    booking_type:
+                      type: string
+                      description: Space booking type
+                      enum:
+                        - MANUAL
+                        - DIRECT
+                    is_available:
+                      type: boolean
+                      description: Availability for space
+                    space_size:
+                      type: number
+                      example: 120
+                    is_afterpay_allowed:
+                      type: boolean
+                    attendees:
+                      type: object
+                      properties:
+                        min_guests:
+                          type: integer
+                          description: Minimum number of attendees for space
+                        max_guests:
+                          type: integer
+                          description: Maximum number of attendees for space
+                    is_highlighted:
+                      type: boolean
+                      description: Highlighted flag
+                    is_new:
+                      type: boolean
+                      description: Is space new
+                    is_favorite:
+                      type: boolean
+                      description: Is space favorite for the current user
+    venue_find_response_price_histogram:
+      type: object
+      properties:
+        min_price:
+          type: number
+          description: Minimum price of all filtered spaces
+        max_price:
+          type: number
+          description: Maximum price of all filtered spaces
+        bins:
+          type: array
+          description: Price histogram bins
+          items:
+            type: object
+            description: Price histogram bin
+            properties:
+              from:
+                type: number
+                description: Minimum price within the price histogram bin
+              to:
+                type: number
+                description: Maximum price within the price histogram bin
+              count:
+                type: integer
+                description: Number of spaces within the price histogram bin
+    venue_find_response_available_filters:
+      type: object
+      properties:
+        price_from:
+          type: number
+          description: Minimum available price
+        price_to:
+          type: number
+          description: Maximum available price
+        categories:
+          type: array
+          description: Available categories
+          items:
+            type: integer
+            description: Category ID
+        facilities:
+          type: array
+          description: Available facilities
+          items:
+            type: integer
+            description: Facility ID
+        features:
+          type: array
+          description: Available features
+          items:
+            type: integer
+            description: Feature ID
+        configurations:
+          type: array
+          description: Available configurations
+          items:
+            type: integer
+            description: Configuration ID
+        is_direct_booking:
+          type: boolean
+          description: Has spaces with direct booking type
+        is_social:
+          type: boolean
+          description: Has spaces with social type
+        is_favorite:
+          type: boolean
+          description: Has favorite spaces for the current user
+        is_post_payment:
+          type: boolean
+          description: Has spaces with post payment option
+        attendees_from:
+          type: integer
+          description: Minimum available number of guests
+        attendees_to:
+          type: integer
+          description: Maximum available number of guests
+    organisation_response:
+      type: object
+      properties:
+        organisation_id:
+          type: integer
+          description: Organisation ID
+        organisation_type:
+          type: string
+          enum:
+            - PRIVATE
+            - PUBLIC
+        organisation_name:
+          type: string
+          example: "ASQ Global"
+        coc:
+          type: string
+          description: Organisation COC (KVK) number
+          example: '12345678'
+        coc_geo_id:
+          type: integer
+          description: Geo ID
+        place_id:
+          type: string
+          example: "ChIJ99d-kvfuxkcRhRMzCZbH4w8"
+        address:
+          type: string
+          description: Organisation address
+          example: "Brink 2, 3455 SE Utrecht, Netherlands"
+        vat_number:
+          type: string
+          description: Organisation VAT number (if exists)
+          example: "NL858687692B01"
+        rsin:
+          type: string
+          description: Organisation RSIN number (if exists)
+          example: "858687692"
+        vat_rate:
+          type: integer
+          description: VAT rate
+          example: 21
+        is_finance_coc_geo:
+          type: boolean
+          description: Is the finance address corresponds to the main address
+        finance_geo_id:
+          type: integer
+          description: Geo ID for the finance address
+        finance_address:
+          type: string
+          description: Organisation finance address
+          example: "Brink 22, 3455 SE Utrecht, Netherlands"
+        finance_place_id:
+          type: string
+          example: "ChIJ99d-kvfuxkcRhRMzCZbH4w8"
+        finance_email:
+          type: string
+          description: Finance email of the organisation
+          example: "finance@asq.global"
+        account_id:
+          type: integer
+          description: Vendor account ID
+        is_update_allowed:
+          type: boolean
+        service_fee:
+          type: integer
+        organisation_rating:
+          type: number
+          description: Organisation rating
+    organisation_private:
+      type: object
+      properties:
+        organisation_type:
+          type: string
+          description: Organization type
+          enum:
+            - PRIVATE
+            - PUBLIC
+        vat_number:
+          type: string
+          description: Organization VAT number
+        vat_rate:
+          type: integer
+          description: VAT rate, 0 stands for VAT exempt
+        is_finance_coc_geo:
+          type: boolean
+          description: Whether the address and financial address are the same
+        finance_email:
+          type: string
+          format: email
+        place_id:
+          type: string
+          description: Valid Google Places ID
+        finance_place_id:
+          type: string
+          description: Valid Google Place ID
+    organisation_public:
+      type: object
+      properties:
+        organisation_type:
+          type: string
+          description: Organization type
+          enum:
+            - PRIVATE
+            - PUBLIC
+        organisation_name:
+          type: string
+          description: Organization name
+          example: 'ASQ Global B.V.'
+        coc:
+          type: string
+          description: Chamber of Commerce number
+          example: '12345678'
+        vat_number:
+          type: string
+          description: Organization VAT number
+          example: 'NL12345678B01'
+        vat_rate:
+          type: integer
+          description: VAT rate, 0 stands for VAT exempt
+          example: 21
+        is_finance_coc_geo:
+          type: boolean
+          description: Whether the address and financial address are the same
+        finance_email:
+          type: string
+          format: email
+        finance_place_id:
+          type: string
+          description: Valid Google Place ID
+    space_images:
+      type: array
+      items:
+        type: object
+        properties:
+          image_id:
+            type: integer
+            example: 1
+          label_id:
+            type: integer
+            example: 1
+          entity_id:
+            type: integer
+            example: 1
+          entity_type:
+            type: string
+            example: 'SPACE'
+          image_filename:
+            type: string
+            example: 'filename.jpg'
+          order:
+            type: integer
+            example: 0
+          image_meta:
+            type: object
+            properties:
+              url:
+                type: string
+                example: 'https://media.asq.global/examples/space/1_ZFZEkUNLN.jpg'
+              name:
+                type: string
+                example: 'filename.jpg'
+              fileid:
+                type: string
+                example: '5ea443593329e312344412fa'
+              thumbnailurl:
+                type: string
+                example: 'https://media.asq.global/tr:n-media_library_thumbnail/examples/venue/1_ZFZEkUNLN.jpg'
+    venue_images:
+      type: array
+      items:
+        type: object
+        properties:
+          image_id:
+            type: integer
+            example: 1
+          label_id:
+            type: integer
+            example: 1
+          entity_id:
+            type: integer
+            example: 1
+          entity_type:
+            type: string
+            example: 'VENUE'
+          image_filename:
+            type: string
+            example: 'filename.jpg'
+          order:
+            type: integer
+            example: 0
+          image_meta:
+            type: object
+            properties:
+              url:
+                type: string
+                example: 'https://media.asq.global/examples/space/1_ZFZEkUNLN.jpg'
+              name:
+                type: string
+                example: 'filename.jpg'
+              fileid:
+                type: string
+                example: '5ea443593329e312344412fa'
+              thumbnailurl:
+                type: string
+                example: 'https://media.asq.global/tr:n-media_library_thumbnail/examples/venue/1_ZFZEkUNLN.jpg'
+    image_delete:
+      type: object
+      properties:
+        images_to_delete_ids:
+          type: array
+          items:
+            type: integer
+            description: Image ID
+        images_ids:
+          type: array
+          items:
+            type: integer
+            description: Image ID
+    images:
+      type: object
+      properties:
+        images_ids:
+          type: array
+          description: Image ID
+          items:
+            type: integer
+        height:
+          type: integer
+          description: Image height in pixels
+        widtht:
+          type: integer
+          description: Image width in pixels
+    booking_space_order_items:
+      type: object
+      properties:
+        reference_id:
+          type: integer
+          description: Reference ID
+        price:
+          type: number
+          description: Order item price
+        order_item_type:
+          type: string
+          description: Order item type
+          enum:
+            - SERVICE
+            - CUSTOM
+            - CONFIGURATION
+            - SPACE
+        order_item_description:
+          type: string
+          description: Order item description
+        quantity:
+          type: integer
+          description: If the service is enabled by default
+        service_fee:
+          type: integer
+          description: Deprecated
+        venue_service_order_type:
+          type: string
+          enum:
+            - PER_HOUR
+            - PER_ITEM
+            - ARRANGEMENT
+            - PER_PERSON
+          description: Deprecated
+        vat_rate:
+          type: integer
+          description: Deprecated
+        price_net:
+          type: number
+          description: Deprecated
+    booking_change_order_items:
+      type: object
+      properties:
+        order_item_id:
+          type: integer
+          description: Order Item ID to change
+        reference_id:
+          type: integer
+          description: Reference ID
+        price:
+          type: number
+          description: Order item price
+        order_item_type:
+          type: string
+          description: Order item type
+          enum:
+            - SERVICE
+            - CUSTOM
+            - CONFIGURATION
+            - SPACE
+        quantity:
+          type: integer
+          description: If the service is enabled by default
+        vat:
+          type: integer
+          description: VAT rate (customizable only for bespoke services)
+    booking_venue_order_items:
+      type: object
+      properties:
+        reference_id:
+          type: integer
+          description: Reference ID
+        price:
+          type: number
+          description: Order item price
+        order_item_type:
+          type: string
+          description: Order item type
+          enum:
+            - SERVICE
+            - CUSTOM
+            - CONFIGURATION
+            - VENUE
+        order_item_description:
+          type: string
+          description: Order item description
+        order_item_name:
+          type: string
+          description: Bespoke service name
+        quantity:
+          type: integer
+          description: If the service is enabled by default
+        vat:
+          type: integer
+          description: VAT rate (customizable only for bespoke services)
+    venue_find_location:
+      type: object
+      properties:
+        latitude:
+          type: number
+          description: Latitude within which spaces must be filtered
+        longitude:
+          type: number
+          description: Longtitude within which spaces must be filtered
+    space_configuration:
+      type: object
+      properties:
+        configurations:
+          type: array
+          items:
+            $ref: '#/components/schemas/space_configuration_items'
+        label_id:
+          type: integer
+    venue_system_service_items:
+      type: object
+      properties:
+        system_service_id:
+          type: integer
+          description: System Service ID
+        price:
+          type: number
+          description: Price (for on demand only)
+        vat_rate:
+          type: integer
+          description: VAT rate in %
+        description:
+          type: string
+          description: Description
+        max_inventory:
+          type: integer
+        is_inventory_enabled:
+          type: boolean
+          description: If the service is enabled by default
+        is_enabled:
+          type: boolean
+        is_on_demand:
+          type: boolean
+        is_mandatory:
+          type: boolean
+        order_type:
+          type: string
+          enum:
+            - STATIC
+            - PER_ITEM
+            - PER_HOUR
+        system_service_order_type:
+          type: string
+          enum:
+            - STATIC
+            - PER_ITEM
+            - PER_HOUR
+            - PER_ITEM_PER_HOUR
+    venue_service_items:
+      type: object
+      properties:
+        venue_service_id:
+          type: integer
+          description: Venue Service ID
+        price:
+          type: number
+          description: Price (for on demand only)
+        vat_rate:
+          type: integer
+          description: VAT rate in %
+        description:
+          type: string
+          description: Service description
+        is_mandatory:
+          type: boolean
+        max_inventory:
+          type: integer
+        is_inventory_enabled:
+          type: boolean
+          description: If the service is enabled by default
+        is_enabled:
+          type: boolean
+        is_on_demand:
+          type: boolean
+    space_configuration_create:
+      type: object
+      properties:
+        label_id:
+          type: integer
+          example: 1
+        configurations:
+          type: array
+          items:
+            $ref: '#/components/schemas/space_configuration_create_input'
+    space_configuration_update:
+      type: object
+      properties:
+        configurations:
+          type: array
+          items:
+            $ref: '#/components/schemas/space_configuration_update_input'
+        configuration_ids_to_delete:
+          type: array
+          items:
+            type: integer
+            description: General Configuration ID to unlink from current Space
+    space_response:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          description: Space ID
+        venue_id:
+          type: integer
+          description: Venue ID
+        space_name:
+          type: string
+          description: Space name generated by the system
+          example: "Medisch Centrum Molenaar #5102"
+        internal_name:
+          type: string
+          description: Space internal name set and visible only by vendor
+          example: "Big space with good view"
+        space_description:
+          type: string
+          description: Space description
+        space_reference:
+          type: string
+          description: System space reference
+          example: "5102"
+        access_instructions:
+          type: string
+          description: Additional access instructions
+        address:
+          type: string
+          description: Venue geographical address
+        space_categories:
+          type: array
+          items:
+            type: object
+            properties:
+              space_id:
+                type: integer
+              category_id:
+                type: integer
+              has_mandatory:
+                type: boolean
+              category_name:
+                type: string
+              category_description:
+                type: string
+        space_images:
+          type: array
+          items:
+            type: object
+            properties:
+              image_id:
+                type: integer
+                description: Image ID
+              entity_id:
+                type: integer
+                description: Entity ID
+              entity_type:
+                type: string
+                enum:
+                  - ACCOUNT
+                  - ORGANISATION
+                  - SPACE
+                  - VENUE
+              ts_created:
+                type: string
+                description: Date of the image creation
+              ts_updated:
+                type: string
+                description: Date of the image update
+              order:
+                type: integer
+                description: Order image on page
+              image_url:
+                type: string
+                description: Image URL
+        space_availability:
+          type: array
+          items:
+            type: object
+            properties:
+              slot_from:
+                type: string
+              slot_to:
+                type: string
+              is_opened:
+                type: boolean
+        booking_limit:
+          type: integer
+          description: Space booking limit per day
+          example: 5
+        space_size:
+          type: integer
+          description: Space size in square meters
+          example: 50
+        has_discount:
+          type: boolean
+          description: If the customer can request for a social discount for this space
+        discount_percentage:
+          type: integer
+          description: Discount rate in percents
+        discount_description:
+          type: string
+          description: Custom discount description set by vendor
+        wifi_name:
+          type: string
+          description: The name of the space WiFi network
+        wifi_code:
+          type: string
+          description: The space WiFi password
+        space_booking_type:
+          type: string
+          enum:
+            - DIRECT
+            - MANUAL
+        cancellation_th:
+          type: integer
+          description: Space booking cancellation time threshold
+        book_before_min_th:
+          type: integer
+          description: Last date, custom requests and acceptance bookings are allowed (hours)
+          example: 72
+        host_approval_th:
+          type: integer
+          description:
+            Time host has to respond to custom or on acceptance booking requests
+            (hours)
+          example: 72
+        short_day_price:
+          type: number
+          description: Space price for 2 hours
+        half_day_price:
+          type: number
+          description: Space price for 4 hours
+        day_price:
+          type: number
+          description: Space price for 8 hours
+        full_day_price:
+          type: number
+          description: Space price for 10 hours
+        service_break:
+          type: integer
+          description: Time in minutes the space personnel needs to clean the room after the finished event
+          example: 30
+        preparation_time:
+          type: integer
+          description: Time in minutes the space personnel needs to prepare the room for event (set configuration etc.)
+          example: 30
+        space_url:
+          type: string
+          description: Space relative URL to the detail page
+          example: "/vEjw1hKv/landgoed-de-biestheuvel/101"
+        is_active:
+          type: boolean
+          description: Space activation state
+        host_avatar_link:
+          type: string
+          description: The host avatar image (venue manager of the vendor)
+          example: "https://media.asq.global/examples/venue/2_oeu5dMy8n.jpg"
+        is_current_user_owner:
+          type: boolean
+          description: Is the current request user owner or manager of the space
+        is_afterpay_allowed:
+          type: boolean
+          description: Is the post payment request allowed for the space
+    space_create:
+      type: object
+      properties:
+        venue_id:
+          type: integer
+          description: Venue ID
+        internal_name:
+          type: string
+          description: Space internal name set and visible only by vendor
+          example: "Big space with good view"
+        space_description:
+          type: string
+          description: Space description
+        access_instructions:
+          type: string
+          description: Additional access instructions
+        categories:
+          type: array
+          items:
+            type: object
+            description: Space Categories Data
+            properties:
+              category_id:
+                type: integer
+              has_mandatory:
+                type: boolean
+        booking_limit:
+          type: integer
+          description: Space booking limit per day
+          example: 5
+        space_size:
+          type: integer
+          description: Space size in square meters
+          example: 50
+        has_discount:
+          type: boolean
+          description: If the customer can request for a social discount for this space
+        discount_percentage:
+          type: integer
+          description: Discount rate in percents
+          example: 15
+        discount_description:
+          type: string
+          description: Custom discount description set by vendor
+        wifi_name:
+          type: string
+          description: The name of the space WiFi network
+        wifi_code:
+          type: string
+          description: The space WiFi password
+        space_booking_type:
+          type: string
+          enum:
+            - DIRECT
+            - MANUAL
+        cancellation_th:
+          type: integer
+          description: Space booking cancellation time threshold
+          example: 24
+        book_before_min_th:
+          type: integer
+          description: Last date, custom requests and acceptance bookings are allowed (hours)
+          example: 24
+        host_approval_th:
+          type: integer
+          description:
+            Time host has to respond to custom or on acceptance booking requests
+            (hours)
+          example: 24
+        short_day_price:
+          type: number
+          description: Space price for less than 4 hours (can be equal to half-day price)
+        half_day_price:
+          type: number
+          description: Space price for 4 hours
+        day_price:
+          type: number
+          description: Space price for 8 hours
+        full_day_price:
+          type: number
+          description: Space price for 12 hours
+        service_break:
+          type: integer
+          description: Time in minutes the space personnel needs to clean the room after the finished event
+          example: 30
+        preparation_time:
+          type: integer
+          description: Time in minutes the space personnel needs to prepare the room for event (set configuration etc.)
+          example: 30
+        label_id:
+          type: integer
+          description: Space label ID
+        is_afterpay_allowed:
+          type: boolean
+        is_payment_options_selectable:
+          type: boolean
+          description: Is the payment options selectable by the user
+    space_update:
+      type: object
+      properties:
+        internal_name:
+          type: string
+          description: Space internal name visible only by vendor
+        space_description:
+          type: string
+          description: Space description
+        access_instructions:
+          type: string
+          description: Additional access instructions
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              category_id:
+                type: integer
+              has_mandatory:
+                type: boolean
+            description: Space Categories Data
+        booking_limit:
+          type: integer
+          description: Space booking limit per day
+        space_size:
+          type: integer
+          description: Space size in square meters
+        has_discount:
+          type: boolean
+        discount_percentage:
+          type: integer
+        discount_description:
+          type: string
+        wifi_name:
+          type: string
+          description: The name of the space WiFi network
+        wifi_code:
+          type: string
+          description: The space WiFi password
+        space_booking_type:
+          type: string
+          enum:
+            - DIRECT
+            - MANUAL
+        cancellation_th:
+          type: integer
+          description: Space booking cancellation time threshold
+        book_before_min_th:
+          type: integer
+          description: Last Date, custom requests and acceptance bookings are allowed
+        host_approval_th:
+          type: integer
+          description:
+            Time host has to respond to custom or on acceptance booking requests
+            (timestamp)
+        short_day_price:
+          type: number
+        half_day_price:
+          type: number
+        day_price:
+          type: number
+        full_day_price:
+          type: number
+        service_break:
+          type: integer
+        is_active:
+          type: boolean
+          description: space activation status
+        is_afterpay_allowed:
+          type: boolean
+        is_payment_options_selectable:
+          type: boolean
+          description: Is the payment options selectable by the user
+    space_update_response:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          example: 1
+        space_name:
+          type: string
+          example: 'Venue#101'
+        internal_name:
+          type: string
+          description: Space internal name visible only by vendor
+        space_reference:
+          type: string
+          example: '#101'
+        space_description:
+          type: string
+          description: Space description
+        access_instructions:
+          type: string
+          description: Additional access instructions
+        venue_id:
+          type: integer
+          example: 1
+        booking_limit:
+          type: integer
+          description: Space booking limit per day
+          example: 5
+        space_size:
+          type: integer
+          description: Space size in square meters
+          example: 50
+        has_discount:
+          type: boolean
+        discount_percentage:
+          type: integer
+          example: 5
+        discount_description:
+          type: string
+        wifi_name:
+          type: string
+          description: The name of the space WiFi network
+          example: 'WIFI'
+        wifi_code:
+          type: string
+          description: The space WiFi password
+          example: 'password'
+        space_booking_type:
+          type: string
+          enum:
+            - DIRECT
+            - MANUAL
+        cancellation_th:
+          type: integer
+          description: Space booking cancellation time threshold
+          example: 30
+        book_before_min_th:
+          type: integer
+          description: Last Date, custom requests and acceptance bookings are allowed
+          example: 30
+        host_approval_th:
+          type: integer
+          description:
+            Time host has to respond to custom or on acceptance booking requests
+          example: 30
+        short_day_price:
+          type: number
+          example: 100.0
+        half_day_price:
+          type: number
+          example: 150.0
+        day_price:
+          type: number
+          example: 200.0
+        full_day_price:
+          type: number
+          example: 300.0
+        service_break:
+          type: integer
+          example: 30
+        space_url:
+          type: string
+          example: '/397976/venue/#101'
+        is_active:
+          type: boolean
+          description: space activation status
+        space_availability:
+          type: array
+          items:
+            type: object
+            description: Space Availability Data
+            properties:
+              slot_from:
+                type: integer
+                example: 12345678
+              slot_to:
+                type: integer
+                example: 12345678
+              is_opened:
+                type: boolean
+    page_by_slug:
+      type: object
+      properties:
+        slug:
+          type: string
+          description: Raw slug
+          example: "/esbZwSub/boerderij-de-weistaar/102"
+    venue_update:
+      type: object
+      properties:
+        venue_name:
+          type: string
+          description: Venue name
+        venue_description:
+          type: string
+          description: Venue description
+        venue_rules:
+          type: string
+          description: Venue rules
+        place_id:
+          type: string
+          description: Google Place ID
+        working_time:
+          type: array
+          items:
+            $ref: '#/components/schemas/venue_working_time'
+        contact_name:
+          type: string
+          description: Venue contact name
+        contact_phone:
+          type: string
+          description: Venue contact phone
+        contact_email:
+          type: string
+          format: email
+          description: Venue contact email
+        allow_customer_catering:
+          type: boolean
+          description: Whether customers are allowed to organize their own catering
+        venue_type:
+            type: string
+            description: Venue type
+            enum:
+                - BUSINESS
+                - SOCIAL
+        is_active:
+          type: boolean
+          description: venue activation status
+    space_feature:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          description: Space ID
+        feature_ids:
+          $ref: '#/components/schemas/feature_id'
+    bulk_space_services_create:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          description: Space ID
+          example: 1
+        label_id:
+          type: integer
+          description: Label ID
+          example: 1
+        venue_services:
+          type: array
+          description: Space facilities data
+          items:
+            $ref: '#/components/schemas/space_venue_services'
+    bulk_space_services_update:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          example: 1
+        venue_services:
+          type: array
+          description: Space services data to update
+          items:
+            $ref: '#/components/schemas/space_facility_update_items'
+        venue_services_to_delete_ids:
+          type: array
+          items:
+            type: integer
+            description: Venue Service IDs pending to delete
+            example: 2
+    account_oauth:
+      type: object
+      properties:
+        token:
+          type: string
+        account_state:
+          type: string
+          enum:
+            - VENDOR
+            - BOOKER
+        locale:
+          type: string
+          enum:
+            - EN
+            - NL
+        auth_flow:
+          type: string
+          enum:
+            - LOGIN
+            - SIGNUP
+    update_account_profile:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        first_name:
+          type: string
+        last_name:
+          type: string
+        phone:
+          $ref: '#/components/schemas/phone_input'
+        locale:
+          type: string
+        account_state:
+          type: string
+          enum:
+            - VENDOR
+            - BOOKER
+        is_subscribed:
+          type: boolean
+        is_admin:
+          type: boolean
+    get_account_profile:
+      type: object
+      properties:
+        account_id:
+          type: integer
+          example: 1
+        email:
+          type: string
+          format: email
+          example: "john.doe@asq.global"
+        first_name:
+          type: string
+          example: "John"
+        last_name:
+          type: string
+          example: "Doe"
+        phone:
+          type: string
+          example: "1234567890"
+        is_subscribed:
+          type: boolean
+        locale:
+          type: string
+          enum:
+            - NL
+            - EN
+        social_networks:
+          type: object
+          additionalProperties:
+            type: string
+        email_verified:
+          type: boolean
+        phone_verified:
+          type: boolean
+        is_pending_update:
+          type: boolean
+        role_type:
+          type: string
+          enum:
+            - OWNER
+            - VENUE_MANAGER
+            - FINANCE
+            - CLEANER
+            - KEY_MANAGER
+            - SUPPORT
+        organisation_id:
+          type: integer
+          example: 1
+        account_state:
+          type: string
+          enum:
+            - VENDOR
+            - BOOKER
+        chat_token:
+          type: string
+          example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiMjE0MCJ9.jhYQs4zpqoPSz9yoArIdJLCiHqjP5K10Y2UpHyq_H5I"
+        chat_user_id:
+          type: string
+          example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiMjE0MCJ9.jhYQs4zpqoPSz9yoArIdJLCiHqjP5K10Y2UpHyq_H5I"
+        is_created:
+          type: boolean
+        is_admin:
+          type: boolean
+        avatar_image:
+          type: string
+          example: "https://media.asq.global/examples/venue/5_zo6f3pod6.jpg"
+        event_permissions:
+          type: object
+          additionalProperties:
+            type: boolean
+    auth_token:
+      type: object
+      properties:
+        login:
+          type: string
+    refresh_token:
+      type: object
+      properties:
+        token:
+          type: string
+          example: "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6MTA4OSwidGltZXN0IjoxNTcwMTgwODc5Ljc4Mzc1N30.4_2-NtJAsJAaiPlRZhiVC4HDiB_9Lr6kAyWUPUMHEJU"
+          description: Refresh token
+    venue_feature_update:
+      type: object
+      properties:
+        venue_id:
+          type: integer
+          description: Venue ID
+        feature_ids_to_delete:
+          type: array
+          description: Feature IDs to remove
+          items:
+            type: integer
+          example: [1, 2, 3]
+    venue_feature_create:
+      type: object
+      properties:
+        venue_id:
+          type: integer
+          description: Venue ID
+        feature_ids:
+          $ref: '#/components/schemas/feature_id'
+    booking_venue:
+      type: object
+      properties:
+        venue_id:
+          type: integer
+          description: Venue ID (nullable=true)
+        booking_start:
+          type: integer
+          description: Booking time start (Unix timestamp)
+        booking_end:
+          type: integer
+          description: Booking time end (Unix timestamp)
+        offer_validity_time:
+          type: integer
+          description:
+            Offer validity time in hours. If this field is specified the
+            reservation time is also set to this value.
+        order_items:
+          type: array
+          description: Booking data
+          items:
+            $ref: '#/components/schemas/booking_venue_order_items'
+    venue_create:
+      type: object
+      properties:
+        venue_name:
+          type: string
+          description: Venue name
+        venue_description:
+          type: string
+          description: Venue description
+        venue_rules:
+          type: string
+          description: Venue rules
+        place_id:
+          type: string
+          example: ChIJZaK6A18LxkcRtU0k5CK9ICA
+          description: Google Places ID
+        working_time:
+          type: array
+          items:
+            $ref: '#/components/schemas/venue_working_time'
+        allow_customer_catering:
+          type: boolean
+          description: |
+            Whether customers are allowed to organize their own catering
+        contact_name:
+          type: string
+          description: Venue contact name
+        contact_phone:
+          type: string
+          description: Venue contact phone
+        contact_email:
+          type: string
+          format: email
+          description: Venue contact email
+        venue_type:
+          type: string
+          enum:
+            - BUSINESS
+            - SOCIAL
+          description: Venue type
+        label_id:
+          type: integer
+          description: Label
+          example: 1
+    venue_response:
+      type: object
+      properties:
+        venue_id:
+          type: integer
+          description: Venue ID
+        venue_name:
+          type: string
+          description: Venue name
+        venue_description:
+          type: string
+          description: Venue description
+        venue_rules:
+          type: string
+          description: Venue rules
+        geo_id:
+          type: integer
+          description: Venue geo ID
+        place_id:
+          type: string
+          description: Venue geo place ID
+        working_time:
+          type: array
+          items:
+            $ref: '#/components/schemas/venue_working_time'
+        organisation_id:
+          type: integer
+          description: Venue organization ID
+        allow_customer_catering:
+          type: boolean
+          description: |
+            Whether customers are allowed to organize their own catering
+        contact_name:
+          type: string
+          description: Venue contact name
+        contact_phone:
+          type: string
+          description: Venue contact phone
+        contact_email:
+          type: string
+          format: email
+          description: Venue contact email
+        venue_slug:
+          type: string
+          description: Venue slug name
+          example: "wereldmuseum"
+        venue_type:
+          type: string
+          description: Venue type
+          enum:
+              - BUSINESS
+              - SOCIAL
+        venue_url:
+          type: string
+          description: Venue reference relative URL
+          example: "/HuL6MHtF/stayokay-maastricht"
+        is_active:
+          type: boolean
+          description: venue activation status
+        host_avatar_link:
+          type: string
+          description: The host avatar image (venue manager of the vendor)
+          example: "https://media.asq.global/examples/venue/2_oeu5dMy8n.jpg"
+        spaces_count:
+          type: integer
+          description: Number of active spaces in the venue
+    bulk_venue_services_create:
+      type: object
+      properties:
+        venue_id:
+          type: integer
+          description: Venue ID
+        venue_services:
+          type: array
+          description: Venue services data
+          items:
+            $ref: '#/components/schemas/venue_system_service_items'
+    bulk_venue_services_update:
+      type: object
+      properties:
+        venue_services:
+          type: array
+          description: Venue service data to update
+          items:
+            $ref: '#/components/schemas/venue_service_items'
+        venue_services_to_delete_ids:
+          type: array
+          description: Venue services to remove
+          items:
+            type: integer
+            description: Venue service ID
+            example: 1
+    verification_token:
+      type: object
+      properties:
+        method:
+          type: string
+          enum:
+            - email
+            - phone
+        account_id:
+          type: integer
+          description: Account ID
+    space_booking_response:
+      type: object
+      properties:
+        booking_id:
+          type: integer
+          description: Booking ID
+        venue_id:
+          type: integer
+          description: ID of the booked venue - only for the whole venue bookings (for space bookings is always null)
+        space_id:
+          type: integer
+          description: ID of the booked space
+        week_number:
+          type: integer
+          description: The number of the week of the year when the booking is made
+          example: 4
+        slot_start:
+          type: integer
+          description: Booking time start without preparation time (Unix timestamp)
+          example: 1234567
+        tech_slot_start:
+          type: integer
+          description: Booking time start with preparation time (Unix timestamp)
+          example: 1234567
+        slot_end:
+          type: integer
+          description: Booking time end without service break (Unix timestamp)
+          example: 1234567
+        tech_slot_end:
+          type: integer
+          description: Booking time end with service break (Unix timestamp)
+          example: 1234567
+        day_number:
+          type: integer
+          description: The number of the week day when the booking is made (1 - Monday, 7 - Sunday)
+          example: 1
+        attendees:
+          type: integer
+          description: The number of the event attendees
+          example: 30
+        reservation_time:
+          type: integer
+          description: Time in minutes within which the space is being reserved
+          example: 30
+        order_cancellation_time:
+          type: integer
+          description: Time in hours to set the custom order cancellation time. Otherwise the value is got from the space attributes
+        ts_reservation_end:
+          type: integer
+          description: Unix timestamp which stands for booking reservation end deadline
+          example: 1234567
+        is_reservation_extended:
+          type: boolean
+          description: Whether the booking reservation time was already extended by customer
+        is_discount_applied:
+          type: boolean
+          description: Whether the discount was applied to the booking prices
+        offer_validity_time:
+          type: integer
+          description:
+            Offer validity time in hours. If this field is specified the
+            reservation time is also set to this value.
+          example: 30
+        booking_status:
+          type: string
+          enum:
+            - DRAFT
+            - CANCELLED
+            - EXPIRED
+            - PAID
+            - PASSED
+            - PENDING
+        booking_type:
+          type: string
+          enum:
+            - DIRECT
+            - REQUEST
+            - OFFER
+        meeting_name:
+          type: string
+          description: Name of the event
+        meeting_description:
+          type: string
+        is_visible:
+          type: boolean
+          description: If the booking is visible at the customer dashboard
+    space_booking_input:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          description: Space ID (nullable=true)
+        space_configuration_id:
+          type: integer
+          description: Space Configuration ID
+        booking_start:
+          type: string
+          description: Booking time start (string in format YYYY-MM-DD HH24:MI)
+          example: "2020-05-01 10:00"
+        booking_end:
+          type: string
+          description: Booking time end (string in format YYYY-MM-DD HH24:MI)
+          example: "2020-05-01 12:00"
+        attendees:
+          type: integer
+          description:
+            Number of the event attendees (must be a valid number that fits the
+            selected configuration limits)
+          example: 10
+        preparation_time:
+          type: integer
+          description: Custom preparation time (in minutes) - optional, if not provided the value is got from space attributes
+          example: 30
+        offer_validity_time:
+          type: integer
+          description:
+            Offer validity time in hours. If this field is specified the
+            reservation time is also set to this value.
+          example: 72
+        is_offer:
+          type: boolean
+          description: Needs to be set to True when the host is creating an offer to customer. Default to False
+        force_cancel:
+          type: boolean
+          description: Needs to be set to True if the customer wants to cancel his previous pending (unpaid) booking and create a new one. Defaults to False
+        booking_id_to_cancel:
+          type: integer
+          description: ID of the booking to cancel if the force_cancel is set to True
+        order_cancellation_time:
+          type: integer
+          description: Time in hours to set the custom order cancellation time. Otherwise the value is got from the space attributes
+        is_reservation_extended:
+          type: boolean
+          description: Needs to be set to True if the customer wants to extend the reservation time (time for payment). Defaults to False
+        is_pending_for_discount:
+          type: boolean
+          description: Needs to be set to True if the customer wants to apply for a social discount. Defaults to False
+        order_items:
+          type: array
+          description: Booking data
+          items:
+            $ref: '#/components/schemas/booking_space_order_items'
+        coupon_id:
+          type: integer
+          description: Coupon ID (if applied, can be null)
+        booking_edit_mode:
+          type: object
+          properties:
+            booking_id:
+              type: integer
+              description: Booking ID of the original booking
+    space_venue_services:
+      type: object
+      properties:
+        system_service_id:
+          type: integer
+          description: System Service ID
+          example: 1
+        price:
+          type: number
+          description: Facility price (for on demand only)
+          example: 20.0
+        vat_rate:
+          type: integer
+          description: VAT rate in %
+          example: 21
+        description:
+          type: string
+          description: Space service description
+        is_inventory_enabled:
+          type: boolean
+          description: If the facility is enabled by default
+        is_enabled:
+          type: boolean
+        is_on_demand:
+          type: boolean
+        max_inventory:
+          type: integer
+          example: 5
+        is_present_in_space:
+          type: boolean
+          description: Is the service enabled by default in the space itself
+    space_services_response:
+      type: object
+      properties:
+        system_service_id:
+          type: integer
+          description: System Service ID
+          example: 1
+        system_service_name:
+          type: string
+          example: "smart_board"
+        system_service_type:
+          type: string
+          enum:
+            - FACILITY
+            - CATERING
+        is_vendor_manageable:
+          type: boolean
+        allow_on_demand:
+          type: boolean
+        is_always_on_demand:
+          type: boolean
+        is_inventory_allowed:
+          type: boolean
+        expect_quantity:
+          type: boolean
+        order_type:
+          type: string
+          enum:
+            - STATIC
+            - PER_ITEM
+            - PER_HOUR
+        is_space:
+          type: boolean
+        is_venue:
+          type: boolean
+        price:
+          type: number
+          description: Facility price (for on demand only)
+          example: 20.0
+        vat_rate:
+          type: integer
+          description: VAT rate in %
+          example: 21
+        description:
+          type: string
+          description: Space service description
+        is_inventory_enabled:
+          type: boolean
+          description: If the facility is enabled by default
+        is_enabled:
+          type: boolean
+        is_on_demand:
+          type: boolean
+        max_inventory:
+          type: integer
+          example: 5
+        venue_service_id:
+          type: integer
+          example: 12
+        venue_id:
+          type: integer
+          example: 1
+        space_id:
+          type: integer
+          example: 2
+        label_id:
+          type: integer
+          example: 1
+        is_present_in_space:
+          type: boolean
+          description: Is the service enabled by default in the space itself
+    venue_find_filters:
+      type: object
+      properties:
+        slot_from:
+          type: string
+          description: Date started from which the space must be available (venue time)
+          example: "2020-05-06 10:00"
+        slot_to:
+          type: string
+          description: Date until which the space must be available (venue time)
+          example: "2020-05-06 14:00"
+        categories:
+          type: array
+          items:
+            type: integer
+            description: Category ID
+          example: [1, 2, 3]
+        price_from:
+          type: number
+          description: Space lower price limit
+          example: 100.0
+        price_to:
+          type: number
+          description: Space top price limit
+        facilities:
+          type: array
+          items:
+            type: integer
+            description: System Service ID
+        features:
+          type: array
+          items:
+            type: integer
+            description: Feature ID
+        is_direct_booking:
+          type: boolean
+          description: Filter spaces only with direct booking
+        is_social:
+          type: boolean
+          description: Filter only social venue spaces
+        is_post_payment:
+          type: boolean
+          description: Filter spaces with the post payment option only
+        attendees:
+          type: integer
+          description: Filter spaces by attendees amount
+        configurations:
+          type: array
+          items:
+            type: integer
+            description: Configuration ID
+        has_favorites_only:
+          type: boolean
+          description: Filter only within the user's favorite spaces
+        collection_slug:
+          type: string
+          description: Collection slug to search for the spaces of the certain organisation collection
+        has_distance_disabled:
+          type: boolean
+          description: Whether to disable distance filter or not. Disabled filter does not apply radius to the search results
+        search:
+          type: string
+          description: User search query
+        tag:
+          type: string
+          description: Tag name to filter spaces by
+      example: {"slot_from":"2020-05-06 10:00","slot_to":"2020-05-06 14:00","categories":[1,2],"price_from":100,"price_to":300,"facilities":[1,2],"is_direct_booking":true,"attendees":20,"configurations":[1,2], "collection_slug": "/vwE0It3D/wework-ltd", "has_distance_disabled":false, "is_post_payment": false, "is_social": true}
+    space_configuration_items:
+      type: object
+      properties:
+        configuration_id:
+          type: integer
+          description: General Configuration ID
+        is_default:
+          type: boolean
+          description: Whether this configuration is default
+        configuration_price:
+          type: number
+          description: Configuration price
+        min_guests:
+          type: integer
+        max_guests:
+          type: integer
+        configuration_type:
+          type: string
+          enum:
+            - BLOCK
+            - U_SHAPE
+            - THEATRE
+            - CLASSROOM
+            - CIRCLE
+            - OPEN_SPACE
+            - COCKTAIL
+            - INFORMAL
+            - BANQUET
+    space_configuration_create_input:
+      type: object
+      properties:
+        configuration_id:
+          type: integer
+          description: General Configuration ID
+        is_default:
+          type: boolean
+          description: Whether this configuration is default
+        configuration_price:
+          type: number
+          description: Configuration price
+        min_guests:
+          type: integer
+        max_guests:
+          type: integer
+    space_configuration_update_input:
+      type: object
+      properties:
+        configuration_id:
+          type: integer
+          description: General Configuration ID
+        is_default:
+          type: boolean
+          description: Whether this configuration is default
+        configuration_price:
+          type: number
+          description: Configuration price
+        min_guests:
+          type: integer
+        max_guests:
+          type: integer
+    space_feature_items:
+      type: object
+      properties:
+        space_id:
+          type: integer
+          description: Space ID
+        feature_id:
+          type: integer
+          description: General Feature ID
+        feature_type:
+          type: string
+          enum:
+            - VENUE
+            - SPACE
+            - GLOBAL
+        feature_name:
+          type: string
+        description:
+          type: string
+        icon_name:
+          type: string
+    team_invitation:
+      type: object
+      properties:
+        account_id:
+          type: integer
+          description: Account ID
+        organisation_id:
+          type: integer
+          description: Organisation ID
+        role_id:
+          type: integer
+          description: Role ID
+
+    phone_input:
+      type: object
+      properties:
+        formatted_number:
+          type: string
+          description: national or E164 formatted phone number
+        region_code:
+          type: string
+          description: ISO 3166-1 formatted country code
+        phone_usage_type:
+          type: string
+          enum:
+            - GENERAL
+            - LOGIN
+          description: Default value is login. With login the phonenumber must be of type mobile. Use GENERAL for any type of phonenumber.
+
+    too_many_requests_error:
+      type: object
+      properties:
+        status_code:
+          type: integer
+          example: 429
+        message:
+          type: string
+          example: 'TOO_MANY_REQUESTS'
+        reason:
+          type: string
+          example: 'The user has sent too many requests in a given amount of time (\"rate limiting\")'
+        details:
+          type: string
+          example: ''
+        errors:
+          type: object
+          properties:
+            account:
+              type: object
+              properties:
+                key:
+                  type: string
+                  example: 'rate.limit'
+                message:
+                  type: string
+                  example: 'Too many requests'

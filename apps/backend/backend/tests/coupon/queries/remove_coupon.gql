@@ -1,0 +1,5 @@
+mutation RemoveCoupon($coupon_id: Int!) {
+    remove_coupon(coupon_id: $coupon_id) {
+        coupon_id
+    }
+}

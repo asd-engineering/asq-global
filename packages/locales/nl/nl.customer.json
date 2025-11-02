@@ -1,0 +1,148 @@
+{
+  "customer": {
+    "common": {
+      "show_less": "Toon {n} minder",
+      "show_more": "Laat volgende {n} zien"
+    },
+    "space": {
+      "activities": {
+        "activities": "Ondersteunde activiteiten"
+      },
+      "additional_facilities": {
+        "added": "Verwijderen ",
+        "price_label": "Voeg toe",
+        "required_extra_service": "Vereist",
+        "title": "Faciliteiten op aanvraag in deze kamer",
+        "venue_list_label": "Faciliteiten op aanvraag in deze locatie"
+      },
+      "attendees": {
+        "content_title": "Selecteer hoeveel gasten naar de bijeenkomst komen",
+        "error_text": "Geef het verwachte aantal gasten op",
+        "guests": "Gasten",
+        "popover_content": "Bekijk hieronder de andere mogelijkheden voor de de indeling van de ruimte, de capaciteit van de ruimte kan verschillen door de gekozen indeling. Bekijk de opties onderaan deze pagina",
+        "toast_message": "Het aantal gasten is gewijzigd"
+      },
+      "book_preview": {
+        "accept_discount": "Ga door",
+        "back_to_original_booking": "Ga terug naar de oorspronkelijke boeking",
+        "booking_slots_error": "Selecteer aub een datum- en tijd venster voor je boeking",
+        "book_now": "Deze ruimte boeken",
+        "cancel_discount": "Annuleer",
+        "discount_level": "{count}% korting",
+        "discount_remove": "Boek zonder {count}% korting",
+        "discount_request": "Boek met {count}% sociale korting",
+        "discount_tooltip": "ASQ Global biedt hosts de mogelijkheid een sociale korting aan te bieden. Je eventuele \"directe\" boeking verandert hierdoor in een boeking \"op aanvraag\" zodra je de korting aanvraagt. Wil je boeken zonder te wachten? Boek dan zonder korting. Het boekingsproces voor ruimten die alleen op aanvraag beschikbaar zijn verandert niet. ",
+        "price": {
+          "excl": {
+            "subtitle": "Excl. btw",
+            "title": "Totaal"
+          },
+          "incl": {
+            "subtitle": "Btw specificatie",
+            "title": "Totaal"
+          },
+          "total_incl": "Totaal, incl. btw"
+        },
+        "request_booking": "Deze ruimte aanvragen",
+        "request_update": "Boekingsupdate aanvragen",
+        "select_guest_role": "Selecteer gastrol om te boeken",
+        "vat": "btw {n}%"
+      },
+      "catering": {
+        "title": "Catering"
+      },
+      "configurations": {
+        "added": "Gekozen",
+        "add_free": "Voeg toe · Gratis",
+        "max_attendees": "Max {n} deelnemers",
+        "select": "Selecteer",
+        "title": "Ondersteunde indelingen"
+      },
+      "contact": {
+        "cancel_rule": {
+          "description": "Je kunt annuleren met 100% terugbetaling tot {hours} uur voor aanvang",
+          "title": "Annuleringsvoorwaarden"
+        }
+      },
+      "date_time": {
+        "day": "Selecteer dag",
+        "month": "Maand",
+        "time": "Dagdeel",
+        "title": "Selecteer hieronder datum en tijd",
+        "week": "Week"
+      },
+      "default_facilities": "Standaard faciliteiten op deze locatie",
+      "details": {
+        "DIRECT": "Directe boeking",
+        "location_introduction": "Je vindt de ingang op de hoek, naast Albert Heijn",
+        "MANUAL": "Boeking aanvraag ",
+        "space_size": {
+          "label": "Ruimtegrootte ",
+          "size": "{n} m2"
+        }
+      },
+      "nearby": {
+        "continue_search": "Zoek verder",
+        "venue_page": "Locatiepagina",
+        "title": "Locaties dichtbij"
+      },
+      "organisation_rating": {
+        "title": "Host betrouwbaarheidsbeoordeling"
+      },
+      "share": {
+        "copy_link": "Kopieer link",
+        "send_email": "Stuur naar dit e-mail adres",
+        "send_messenger": "Verstuur als bericht",
+        "subtitle": "Vertel anderen over deze plek",
+        "title": "Deel"
+      },
+      "space": "De Ruimte",
+      "unpaid_reservation_modal": {
+        "action_button_label": "Ga door",
+        "cancel_button_label": "Terug",
+        "selector_placeholder": "Selecteer welke boeking je wilt annuleren",
+        "subtitle": "Om verder te gaan, moet u een van de vorige reserveringen annuleren",
+        "title": "Je hebt al {n} onbetaalde reservering gemaakt | Je hebt al {n} onbetaalde reserveringen gemaakt"
+      }
+    },
+    "venue": {
+      "details": {
+        "address": "Nieuwe Herengracht 18, 1018 DP Amsterdam, Nederland",
+        "contact_host": "Contacteer host",
+        "contact_person": "Neem contact op",
+        "title": "Diaconie",
+        "venue": "Vergaderen, werken of ontmoeten bij {venue_name} in {city_name}",
+        "venue_details": "De vergaderruimte is op de verdieping onder ons appartement, in een 17e eeuws grachtenpand aan de Keizersgracht vlakbij de Leidsestraat. \n\nDe vergaderruimte is op de tweede verdieping en heeft een oppervlak van 24 m2. Er staat een vergadertafel van 120x240 en een hoekbank. Keuken voor koffie en thee en het opwarmen van maaltijden en eigen wc aanwezig. ",
+        "working_days_hours": "Openingstijden"
+      },
+      "facilities": {
+        "facilities": "Faciliteiten",
+        "general": "Algemeen",
+        "kitchen": "Keuken (mag gebruikt worden)",
+        "lockers": "Kluisjes",
+        "parking": "Parkeren (geen valet)",
+        "printer": "Printer ",
+        "scanner": "Scanner"
+      },
+      "features": {
+        "bar": "Bar/cafe",
+        "category": "Catering",
+        "features": "Kenmerken",
+        "inspiring": "Inspirerende locatie",
+        "overnight_root": "Kamers voor overnachtingen",
+        "public_transport": "Openbaar vervoer dichtbij",
+        "wheelchair": "Rolstoel toegankelijk "
+      },
+      "location": {
+        "location": "Locatie"
+      },
+      "spaces": {
+        "show_more": "TOON_VOLGENDE_10",
+        "spaces": "Beschikbare ruimtes",
+        "spaces_in_venue": "Beschikbare ruimtes bij {venue_name} in {city_name}",
+        "starting_price": "Prijzen vanaf",
+        "supported_activities": "geschikt voor"
+      }
+    }
+  }
+}

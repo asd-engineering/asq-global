@@ -1,0 +1,228 @@
+query spaceServicesAvailability(
+  $space_id: Int!
+  $booking_start: String!
+  $booking_end: String!
+  $first: Int
+  $skip: Int
+  $booking_edit_mode: BookingEditModeInput) {
+  space_service_balance(
+    space_id: $space_id,
+    booking_start: $booking_start,
+    booking_end: $booking_end,
+    first: $first,
+    skip: $skip,
+    booking_edit_mode: $booking_edit_mode) {
+    venue_service {
+      venue_service_id
+      system_service_id
+      system_service_name
+      system_service_type
+      price
+      price_net
+      description
+      is_on_demand
+      is_mandatory
+      max_inventory
+      is_inventory_enabled
+      expect_quantity
+      is_venue
+      vat_rate
+      order_type
+      venue_service_order_type
+    }
+    remaining_inventory
+  }
+}
+
+query getSpace($slug: String!) {
+  specific_instance_by_slug(slug: $slug){
+    ...on Space{
+      vat_rate
+      service_fee_rate
+      access_instructions
+      book_before_min_th
+      book_before_max_th
+      booking_limit
+      cancellation_th
+      day_price
+      discount_percentage
+      discount_description
+      full_day_price
+      half_day_price
+      has_discount
+      host_approval_th
+      internal_name
+      is_active
+      is_afterpay_allowed
+      is_payment_options_selectable
+      is_favorite
+      organisation_rating {
+        score
+      }
+      preparation_time
+      service_break
+      short_day_price
+      space_booking_type
+      space_description
+      space_id
+      space_name
+      space_reference
+      space_images {
+        image_url
+      }
+      space_size
+      space_url
+      venue {
+        allow_customer_catering
+        venue_id
+        venue_name
+        venue_url
+        venue_type
+        host_avatar_link
+        working_time {
+          week_day
+          open_time
+          close_time
+        }
+        venue_geo {
+          longitude
+          latitude
+          city {
+            seo_entity_name
+            seo_entity_slug
+          }
+          region {
+            seo_entity_name
+            seo_entity_slug
+          }
+          address
+          postal_code
+        }
+        venue_images {
+          image_url
+        }
+        collection {
+          collection_name
+          slug
+          has_public_page
+        }
+        venue_rules
+        venue_services {
+          venue_service_id
+          system_service_id
+          system_service_name
+          system_service_type
+          price
+          description
+          is_on_demand
+          max_inventory
+          is_inventory_enabled
+          expect_quantity
+          order_type
+        }
+      }
+      space_features {
+        feature_type
+        feature_name
+        feature_id
+        description
+      }
+      space_services {
+        system_service_id
+        system_service_name
+        system_service_type
+        description
+        price
+        max_inventory
+        is_inventory_enabled
+        expect_quantity
+        is_on_demand
+        vat_rate
+        order_type
+      }
+      space_configurations {
+        configuration_id
+        configuration_price
+        is_default
+        configuration_type
+        max_guests
+      }
+      space_categories {
+        category_id
+        category_name
+        category_description
+      }
+      is_current_user_owner
+      is_prospect
+      coupon {
+        coupon_id
+        coupon_code
+        discount_percentage
+      }
+    }
+  }
+}
+
+query getSpaceTags($slug: String!) {
+  specific_instance_by_slug(slug: $slug){
+    ...on Space{
+      venue {
+        venue_tags {
+          importance
+          nl
+          en
+        }
+      }
+    }
+  }
+}
+
+query getSpaceSeo($slug: String!) {
+  specific_instance_by_slug(slug: $slug){
+    ...on Space{
+      seo {
+        description
+        h1
+        h2
+        meta_description
+        meta_title
+      }
+      seo_extra {
+        space_id
+        title
+        description
+        language
+      }
+      faqs {
+        question
+        answer
+        language
+      }
+    }
+  }
+}
+
+query getSpaceDetails($space_id: Int!) {
+  specific_space(space_id: $space_id){
+    space_id
+    is_active
+    space_url
+    space_description
+    space_name
+    internal_name
+    half_day_price
+    is_afterpay_allowed
+    is_payment_options_selectable
+    space_booking_type
+    venue {
+      venue_id
+      venue_images {
+        image_url
+      }
+      venue_name
+    }
+    space_calendars {
+      is_synchronized
+    }
+  }
+}

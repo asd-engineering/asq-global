@@ -1,0 +1,8 @@
+query ($space_id: Int!) {
+    specific_space(space_id: $space_id) {
+        space_id
+        coupon {
+            coupon_id
+        }
+    }
+}

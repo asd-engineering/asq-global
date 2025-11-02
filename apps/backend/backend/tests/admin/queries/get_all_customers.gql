@@ -1,0 +1,7 @@
+query {
+    get_customers {
+        account_state
+        organisation_id
+        organisation_name
+    }
+}

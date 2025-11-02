@@ -1,0 +1,8 @@
+query ($company_name: String!) {
+    get_companies (company_name: $company_name) {
+        legal_name
+        coc_number
+        vat_number
+        address
+    }
+}

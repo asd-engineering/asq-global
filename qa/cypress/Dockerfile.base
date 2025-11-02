@@ -1,0 +1,52 @@
+# docker build -t ghcr.io/asd-engineering/asq-cypress:base_14.21.3_chrome_99 - < Dockerfile.base && docker push ghcr.io/asd-engineering/asq-cypress:base_14.21.3_chrome_99
+FROM node:14.21.3-bullseye-slim as BASE
+
+RUN apt-get update && \
+    apt-get install --no-install-recommends -y \
+    libgtk2.0-0 \
+    libgtk-3-0 \
+    libnotify-dev \
+    libgconf-2-4 \
+    libgbm-dev \
+    libnss3 \
+    libxss1 \
+    libasound2 \
+    libxtst6 \
+    xauth \
+    xvfb \
+    # wget for validating backend launch
+    wget \ 
+    # Chrome libraries
+    xdg-utils \
+    fonts-liberation \
+    libcurl3-gnutls \
+    libcurl3-nss \
+    libcurl4 \
+    # clean up
+    && apt-get purge --auto-remove -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# RUN npm install -g npm@latest && rm ./opt/yarn-v1.22.4/ -rf && rm /usr/local/bin/yarn
+RUN npm --version
+
+# https://www.ubuntuupdates.org/package/google_chrome/stable/main/base/google-chrome-stable
+# Chrome stable 99.0.4844.51 is an old version, can be removed from Google servers at any time, consider using a newer version in this case
+RUN wget --no-verbose -O /tmp/chrome.deb http://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_99.0.4844.51-1_amd64.deb
+
+RUN apt update && apt install -y ca-certificates
+
+RUN dpkg -i /tmp/chrome.deb \
+  && apt-get install -f \
+  && rm /tmp/chrome.deb
+
+# a few environment variables to make NPM installs easier
+# good colors for most applications
+ENV TERM xterm
+# avoid million NPM install messages
+ENV npm_config_loglevel warn
+# allow installing when the main user is root
+ENV npm_config_unsafe_perm true
+
+# Node libraries
+RUN node -p process.versions

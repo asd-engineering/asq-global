@@ -1,0 +1,6 @@
+query {
+    get_vendors {
+        organisation_id
+        organisation_name
+    }
+}

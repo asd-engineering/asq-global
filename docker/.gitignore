@@ -1,0 +1,10 @@
+# Local environment variables
+.env
+
+# Personal Docker Compose overrides
+docker-compose.override.local.yml
+
+# Database backups
+*.sql
+backup_*
+docker_volumes_backup_*

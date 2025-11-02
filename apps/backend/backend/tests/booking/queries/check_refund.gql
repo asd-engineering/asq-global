@@ -1,0 +1,7 @@
+query CheckRefund($booking_id: Int!) {
+    check_refund(booking_id: $booking_id) {
+        is_available
+        refund_total
+        refund_currency
+    }
+}

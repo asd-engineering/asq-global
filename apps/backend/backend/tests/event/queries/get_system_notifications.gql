@@ -1,0 +1,13 @@
+query {
+    get_system_notifications {
+        event_id
+        event_name
+        event_scope
+        event_type
+        email
+        sms
+        is_booker
+        is_editable
+        is_vendor
+    }
+}

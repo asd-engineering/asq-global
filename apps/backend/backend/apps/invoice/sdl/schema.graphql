@@ -1,0 +1,33 @@
+enum InvoiceType {
+    INVOICE
+    PAYOUT
+    REFUND
+    PROOF_OF_PAYMENT
+}
+enum PayoutStatus {
+    COMPLETED
+    DUPLICATED_REQUEST
+    FAILED
+    PENDING
+}
+
+type Invoice {
+    invoice_id: String!
+    invoice_type: InvoiceType!
+    order: Order!
+    payout_status: PayoutStatus
+    ts_created: String
+}
+type Finance {
+    payout_id: Int!
+    payout_amount: Float!
+    invoice_id: String!
+    payout_status: PayoutStatus
+    booking_id: Int!
+    ts_created: String!
+    first_name: String!
+    last_name: String!
+    booking_start: String!
+    booking_end: String!
+    invoice_type: InvoiceType!
+}

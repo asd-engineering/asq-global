@@ -1,0 +1,39 @@
+{
+  "calendar": {
+    "event": {
+      "automatically_generated": "Deze activiteit is automatisch aangemaakt door ASQ Global"
+    },
+    "provider": {
+      "apple": "iCloud",
+      "exchange": "Exchange",
+      "google": "Google",
+      "live_connect": "Outlook",
+      "office365": "Office 365"
+    },
+    "calendar_sync": {
+      "modal_subtitle": "Problemen met het verbinden van uw agenda? Klik <a class=\"link\" target=\"_blank\" href=\"https://asq.global/helpdesk/verhuurders/hoe-werkt-de-agenda-synchronisatie\">hier</a>",
+      "modal_title": "Synchroniseer met je eigen externe agenda",
+      "no_spaces_title": "Voeg eerst ten minste één ruimte toe aan deze locatie",
+      "no_spaces_subtitle": "Voeg een ruimte toe of selecteer een andere locatie",
+      "select_placeholder": "Kies een agenda om te synchroniseren",
+      "create_calendar_label": "Maak een nieuwe agenda",
+      "helper_text": "Let op, gebruik één agenda voor één ruimte",
+      "warning_text": "Let op, venster niet afsluiten voordat de synchronisatie voltooid is",
+      "loading": "Agenda laden...",
+      "buttons": {
+        "synchronize": "Synchroniseer",
+        "cancel": "Annuleren",
+        "pending": "Bezig...",
+        "unsubscribe": "Stop agenda delen"
+      },
+      "last_sync": "Laatst gesynchroniseerd met {provider} agenda",
+      "synced_with": "Gesynchroniseerd met {provider} agenda",
+      "unsubscribe_option_one": "Stop externe agenda delen, bewaar geïmporteerde afspraken",
+      "unsubscribe_option_two": "Verwijder alle geïmporteerde afspraken uit je ASQ Global agenda",
+      "unsubscribe_checkbox": "Ja, ik stop met delen van mijn agenda"
+    },
+    "errors": {
+      "general_error": "Oeps, er is iets misgegaan, contact ASQ Global support"
+    }
+  }
+}

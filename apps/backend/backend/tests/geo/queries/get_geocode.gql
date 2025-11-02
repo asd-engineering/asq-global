@@ -1,0 +1,6 @@
+query GetGeocode($address: String!) {
+    get_geocode(address: $address) {
+        place_id
+        formatted_address
+    }
+}

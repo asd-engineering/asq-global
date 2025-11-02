@@ -1,0 +1,72 @@
+# queries
+query getPlaceGeocode($address: String!) {
+  get_geocode(address: $address) {
+    place_id
+  }
+}
+
+query getPlacesAutocomplete(
+  $autocompleteRequest: String!, $google_session_token: String, $language: String
+) {
+  places_autocomplete(
+    autocomplete_request: $autocompleteRequest,
+    google_session_token: $google_session_token,
+    language: $language
+  ) {
+    predictions {
+      description
+      matched_substrings {
+        length
+        offset
+      }
+      place_id
+      structured_formatting {
+        main_text
+        main_text_matched_substrings {
+          length
+          offset
+        }
+        secondary_text
+      }
+      terms {
+        offset
+        value
+      }
+      types
+      url
+    }
+    status
+  }
+}
+
+query getPlaceInfo($place_id: String!, $google_session_token: String) {
+  get_place_info(place_id: $place_id, google_session_token: $google_session_token) {
+    html_attributions
+    result {
+      address_components {
+        long_name
+        short_name
+        types
+      }
+      formatted_address
+      geometry {
+        location {
+          lat
+          lng
+        }
+        viewport {
+          northeast {
+            lat
+            lng
+          }
+          southwest {
+            lat
+            lng
+          }
+        }
+      }
+      place_id
+    }
+    status
+  }
+}

@@ -1,0 +1,8 @@
+query {
+    get_all_faq_categories {
+        faq_category_name_nl
+        faq_category_name_en
+        faq_category_slug_nl
+        faq_category_slug_en
+    }
+}

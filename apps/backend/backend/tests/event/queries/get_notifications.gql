@@ -1,0 +1,6 @@
+query ($venue_id: Int!) {
+    get_notifications (venue_id: $venue_id) {
+        event_notification_id
+        account_id
+    }
+}

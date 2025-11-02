@@ -1,0 +1,106 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "globals": {
+    "globalThis": true
+  },
+  "parser": "vue-eslint-parser",
+  "parserOptions": {
+    "sourceType": "module",
+    "ecmaVersion": 2018,
+    "ecmaFeatures": {
+        "globalReturn": false,
+        "impliedStrict": false,
+        "jsx": true,
+        "modules": true
+    }
+  },
+  "plugins": ["prettier"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:vue/recommended",
+    "@vue/typescript",
+    "plugin:prettier/recommended"
+  ],
+  "ignorePatterns": [
+    "*.vtpw.ts",
+    "*.vtpw.tsx",
+    "*.d.ts",
+    "src/generated-types/*",
+    "node_modules/",
+    "public/**",
+    "dist/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "*.ts",
+        "*.tsx"
+      ],
+      "parserOptions": {
+        "parser": "@typescript-eslint/parser",
+        "project": "./tsconfig.json",
+        "ecmaFeatures": {
+          "legacyDecorators": true
+        }
+      }
+    }
+  ],
+  "rules": {
+    "arrow-parens": [2, "as-needed"],
+    "space-before-function-paren": "off",
+    "@typescript-eslint/space-before-function-paren": ["error", {
+      "anonymous": "always",
+      "named": "never",
+      "asyncArrow": "always"
+    }],
+    "vue/component-name-in-template-casing": [
+      "error",
+      "PascalCase"
+    ],
+    "vue/multi-word-component-names": 0,
+    "vue/no-reserved-component-names": 0,
+    "prettier/prettier": [
+      "error",
+      {
+        // do not use pretterrc.json
+        "usePrettierrc": false,
+        "singleQuote": true,
+        "trailingComma": "none",
+        "arrowParens": "avoid",
+        "space-before-function-paren": true,
+        "semi": true
+      }
+    ],
+    // "global-require": 0,
+    "quotes": [
+      "error",
+      "single"
+    ],
+    "no-underscore-dangle": "off",
+    "class-methods-use-this": "off",
+    "no-unused-vars": "off",
+    "no-undef": "off",
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        "vars": "all",
+        "args": "none",
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern" :"^_",
+        "ignoreRestSiblings": false
+      }
+    ],
+    // "max-len": 0,
+    // "no-console": 0,
+    "no-param-reassign": [
+      "error",
+      {
+        "props": false
+      }
+    ]
+  }
+}

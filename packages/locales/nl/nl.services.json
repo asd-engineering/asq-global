@@ -1,0 +1,22 @@
+{
+  "services": {
+    "button_label_available": "BESCHIKBAAR",
+    "button_label_disabled": "NIET BESCHIKBAAR",
+    "price_input": {
+      "advertised_price_label": "getoonde prijs (excl. {n}btw)",
+      "asking_price_label": "je vraagprijs (excl. {n}btw)",
+      "final_price_label": "uiteindelijke prijs (incl. {n}btw)",
+      "service_fee_label": "service fee"
+    },
+    "table": {
+      "labels": {
+        "inventory": "BESCHIKBAAR",
+        "mandatory": "VERPLICHT",
+        "name": "NAAM",
+        "price": "PRIJS",
+        "space": "RUIMTE",
+        "status": "STATUS"
+      }
+    }
+  }
+}

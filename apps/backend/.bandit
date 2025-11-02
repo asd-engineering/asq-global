@@ -1,0 +1,9 @@
+[bandit] # file does not work atm with pre-commit
+exclude: "*/tests/*
+exclude_dirs:
+  - tests
+  - ./backend/tests
+  - ./tests
+  - backend/tests/
+  - backend/apps/organisation_bank/stores/
+skips: B413,B601,B501,B602,B605,B313,B410

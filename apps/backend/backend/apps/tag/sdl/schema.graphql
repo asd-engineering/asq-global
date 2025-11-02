@@ -1,0 +1,6 @@
+type Tag {
+    tag_id: Int!
+    importance: Int!
+    nl: String!
+    en: String!
+}

@@ -1,0 +1,393 @@
+{
+  "booking": {
+    "availability": {
+      "form": {
+        "slot_closing_reason_placeholder": "Type here your reason for closing the slots (optional)"
+      },
+      "full_day_mode": "Full day mode",
+      "legend": {
+        "month": {
+          "month-closed": "Closed day",
+          "opened": "Opened day",
+          "partially": "Some spaces closed",
+          "past": "Past day",
+          "selected": "Selected day",
+          "today": "Today",
+          "week-closed": "Closed slot"
+        },
+        "week": {
+          "opened": "Opened slot",
+          "past": "Past slot",
+          "selected": "Selected slot",
+          "week-closed": "Closed slot"
+        }
+      },
+      "save": {
+        "actions": {
+          "close": "Close",
+          "open": "Open",
+          "spaces": "{icon} Note, this will affect {spaces} selected spaces"
+        },
+        "confirmation": {
+          "actions": {
+            "approve": "I understand",
+            "back": "Go back"
+          },
+          "hasBookings": "You are closing dates ({date}) for these spaces. You still have upcoming bookings at these dates you will need to host. New bookings are prevented.",
+          "heading": "Are you sure?",
+          "text": "At the dates you selected these space(s) will become available for booking. Your preferred booking settings apply. ",
+          "text-close": "You are closing dates ({date}) for these spaces."
+        },
+        "empty": "Please select at least one space",
+        "notifications": {
+          "closed": "You have successfully closed this  space | You have successfully closed {count} spaces",
+          "error": "Sorry, something went wrong, please try again later",
+          "opened": "You have successfully opened this space | You have successfully opened {count} spaces"
+        },
+        "no_date": "Please select a date range"
+      },
+      "views": {
+        "month": {
+          "label": "Month"
+        },
+        "weak": {
+          "label": "Weak"
+        },
+        "week": {
+          "label": "Week"
+        }
+      }
+    },
+    "confirmation_modal": {
+      "back_button_text": "No, go back to change the booking request",
+      "main_text": "Have you ordered all of the catering items and services that your party requires for this meeting?",
+      "proceed_button_text": "YES, send booking request",
+      "prospect_space_confirmation_text": "This space requires around 48 hours for the booking request to be responded. Also, the prices you see may be outdated. As soon as the request is accepted by the host, they will contact you to finish the booking. Continue anyway?"
+    },
+    "details": {
+      "cancel": {
+        "actions": {
+          "cancel_booking": "Cancel this booking",
+          "cancel_changes": "Cancel booking changes",
+          "cancel_entire_booking": "Cancel entire booking (including original)",
+          "discard_changes": "Discard changes"
+        },
+        "confirmation": {
+          "cancel": "Cancel booking",
+          "choose_prospect_cancellation_method": "Select one of the following options to decline the booking:",
+          "decline_and_keep_receiving": "Decline and keep receiving requests",
+          "decline_and_opt_out": "Decline and opt out from future requests",
+          "description_no_refund": " No refund when you cancel this booking",
+          "description_refunded": "We will refund {price}, cost of payment is not refunded.",
+          "terms": {
+            "actions": "Terms and Conditions",
+            "description": "By pressing \"Cancel\" you agree to the applicable"
+          }
+        },
+        "discard_changes": {
+          "title": "Your booking changes will be discarded",
+          "description": "The original booking will be still active"
+        },
+        "reason": {
+          "description": "We will share your reason for cancelling with the customer",
+          "field": {
+            "decline_placeholder": "Type here your reason for the request cancellation",
+            "placeholder": "Type here your reason for the booking cancellation"
+          },
+          "label": "Booking cancellation reason",
+          "title": "What is the reason for your cancellation?"
+        },
+        "redirect_to_chat": {
+          "actions": {
+            "cancel": "Cancel",
+            "proceed": "Proceed"
+          },
+          "description": "We're sorry, but our policy does not permit to cancel paid bookings directly without the administration confirmation. However, we're here to assist you further. Please click the button below and proceed to the support chat in order to ask for the cancellation.",
+          "title": "Cancellation of the paid booking is not allowed"
+        },
+        "refund": {
+          "cancel": "Cancel booking",
+          "description_no_refund": " No refund when you cancel this booking",
+          "description_refunded": "We will refund {price}, cost of payment is not refunded.",
+          "terms": {
+            "actions": "Terms and Conditions",
+            "description": "By pressing \"Cancel\" you agree to the applicable"
+          },
+          "title": "Are you sure?"
+        }
+      },
+      "edit": {
+        "edit_booking": "Edit booking",
+        "edit_in_progress": "Edit in progress"
+      },
+      "expired": {
+        "direct": {
+          "actions": {
+            "resend_request": "Book again"
+          },
+          "header": {
+            "description": "This reservation has expired. Click to book the original timeslot again",
+            "title": "Re-create booking"
+          }
+        },
+        "not_available": "Sorry, but this timeslot is no longer available. Go to the space page and select another date or time",
+        "request": {
+          "actions": {
+            "resend_request": "Resend a booking request"
+          },
+          "description": "As the host did not respond to your booking request, your request has expired. Please use search to find another great space for your meeting on ASQ Global.",
+          "header": {
+            "description": "This booking request has expired. Re-send to request the original timeslot",
+            "title": "Resend request"
+          },
+          "title": "Booking request expired"
+        }
+      },
+      "host": {
+        "contact": "Contact",
+        "title": "Hosted by {user} | Booked by {user}"
+      },
+      "labels": {
+        "id": "ID",
+        "is_afterpay_requested": "Post payment",
+        "status": {
+          "direct": "Direct",
+          "request": "On request"
+        }
+      },
+      "pay": {
+        "button": "Pay",
+        "description": "you can pay or ask someone to pay",
+        "error": "Something went wrong with your payment. try again",
+        "expired": {
+          "description": "This booking request has expired but the timeslot is still available. Send again? ",
+          "title": "Pay this booking"
+        },
+        "need_time": "I need more time to pay",
+        "share_to_pay": {
+          "button": "Share payment link",
+          "error": "Unfortunately the payment link was not copied correctly, please try again or contact finance@asq.global ",
+          "success": "Payment link has been successfully copied"
+        },
+        "title": "Pay for this booking now"
+      },
+      "timeline": {
+        "actions": {
+          "booking_request_guest_view": "{time} left to book",
+          "booking_request_vendor_view": "{time} left to make a decision",
+          "decision_customer": "{time} left to book",
+          "decision_host": "{time} left to book",
+          "pay": "{time} left to pay",
+          "reserved": "Timeslot is reserved for the next {time}"
+        },
+        "booking_request_guest_view": "Your host has {time} to respond to your request",
+        "booking_request_vendor_view": "You have {time} to respond to the request",
+        "cancel": "You can cancel this booking",
+        "customer_cancel_without_refund": "You can cancel this booking",
+        "customer_cancel_with_refund": "You have {time} left to cancel this booking for a full refund",
+        "decision_customer": "You have {time} time left to decide | Customer has {time} time left to decide",
+        "decision_host": "Your host has {time} to respond  to your request",
+        "dispute": "You have {time} time to file a complaint | Customer has {time} time to file a complaint",
+        "edit_booking": "You can make changes within {time}",
+        "post_payment_for_booker": "Your booking has been confirmed. You will be invoiced by the host after the booking has taken place",
+        "post_payment_for_vendor": "This booking is confirmed. As of now, ASQ Global is not liable for any possible defaults of the guest/customer/tenant",
+        "make_changes": "You have {time} left to make changes",
+        "overdue_payment": "You should have made the payment {time} ago. Pay the order to avoid blocking your account",
+        "passed": "This booking is completed. Thank you for using ASQ Global!",
+        "pay": "You have {time} left to pay this booking",
+        "reserved": "Timeslot is reserved for the next {time}",
+        "review": "You have {time} time to leave a review | Customer has {time} time to leave a review",
+        "timeline_header": "Booking timeline",
+        "vendor_cancel": "You can cancel this booking",
+        "vendor_cancel_with_refund": "You can cancel this booking. Customer will be fully refunded",
+        "vendor_cancel_with_afterpay_refund": "You can cancel this booking. You will be fully refunded",
+        "vendor_post_payment_invoicing": "You will be invoiced by ASQ Global B.V. after the booking has taken place"
+      }
+    },
+    "direct": {
+      "request": {
+        "summary": {
+          "actions": {
+            "booking_details": "Continue to booking details",
+            "continue": "Continue to payment",
+            "request_time": "I need more time to pay",
+            "share": "Share payment link"
+          },
+          "description": "You will be redirected to the website of our partner {link}",
+          "mollie": "Mollie",
+          "paid": "This booking has been successfully paid. Now you can go to the booking page and check all the details",
+          "share-btn": "Copy link",
+          "share-text": "Paste this payment link in e.g an e-mail and forward to a colleague for payment by bank- or credit card through Mollie, our payment partner.",
+          "submit_free": "Click continue to submit your booking",
+          "submit_free_button": "Submit booking",
+          "title": "Time left to pay this booking: {time}",
+          "unlimited_time": "unlimited time"
+        }
+      }
+    },
+    "editable": {
+      "buttons": {
+        "original": "Original",
+        "updates": "Updates"
+      },
+      "request": {
+        "summary": {
+          "description": "Your host must approve the changes within {time}. If not, they will be automatically discarded",
+          "title": "Your change request has been sent to the host"
+        }
+      }
+    },
+    "header": {
+      "details": "Booking details",
+      "direct": "Payment",
+      "meeting": "Meeting",
+      "select": "Select space"
+    },
+    "history": {
+      "no_history": "Booking history is unavailable",
+      "status": {
+        "awaits_confirmation": "Reservation created and awaits host confirmation since {time} | Reservation created and awaits your confirmation since {time}",
+        "awaits_payout": "Awaits payout to the vendor since {time}",
+        "awaits_vendor_payment": "Booking has been successfully completed on {time} | Booking awaits your payment since {time}",
+        "cancelled_by_host": "Booking has been cancelled by host on {time} | Booking has been cancelled by you on {time}",
+        "cancelled_by_host_with_full_refund": "Booking has been cancelled by host with full refund on {time} | Booking has been cancelled by you with full refund on {time}",
+        "cancelled_by_guest": "Reservation has been cancelled by you on {time} | Reservation has been cancelled by guest on {time}",
+        "cancelled_by_guest_with_full_refund": "Booking has been cancelled by you with full refund on {time} | Booking has been cancelled by guest with full refund on {time}",
+        "cancelled_by_guest_without_refund": "Booking has been cancelled by you without refund on {time} | Booking has been cancelled by guest without refund on {time}",
+        "declined_by_host": "Booking request has been declined by host on {time} | Booking request has been declined by you on {time}",
+        "expired": "Reservation expired on {time}",
+        "paid": "Reservation has been successfully paid on {time}",
+        "paid_by_vendor": "Service fee has been successfully paid on {time}",
+        "passed_and_waits_for_payout": "Booking has been successfully completed on {time}",
+        "payment_failed": "Payment failed on {time}",
+        "payment_failed_vendors": "Payment failed on {time}",
+        "payment_pending": "Reservation created and awaits your payment since {time} | Reservation created and awaits payment from guest since {time}",
+        "payout_completed": "Payout completed on {time}",
+        "post_payment_confirmed": "Reservation with post-payment confirmed by the host on {time} | Reservation with post-payment confirmed by you on {time}"
+      },
+      "title": "Your booking history"
+    },
+    "manual": {
+      "request": {
+        "form": {
+          "actions": {
+            "submit": {
+              "invalid": "Fill in all required fields",
+              "valid": "Continue"
+            }
+          },
+          "heading": "Tell us about your meeting",
+          "meeting": {
+            "description": {
+              "discount_label": "Tell the host why are you eligible for discount",
+              "discount_placeholder": "e.g. the church",
+              "label": "Tell the host about your meeting",
+              "placeholder": "e.g. Business strategy"
+            },
+            "name": {
+              "label": "Meeting name",
+              "placeholder": "e.g. Business strategy"
+            },
+            "title": "Meeting information"
+          },
+          "payment_options": {
+            "direct_payment": "Direct payment (iDeal)",
+            "label": "Choose payment option",
+            "post_payment": "Invoice after your meeting"
+          },
+          "user": {
+            "organization": {
+              "address": {
+                "label": "Billing address (max. 100 characters, optional)",
+                "placeholder": "e.g. Prinsengracht 488, 1017 KH Amsterdam, Netherlands"
+              },
+              "kvk": {
+                "description": "Comment (max. 1000 characters, optional)",
+                "label": "CoC number (8 digits, optional)",
+                "placeholder": "e.g. 12345678"
+              },
+              "label": "Organization details",
+              "name": {
+                "label": "Organisation name (max. 50 characters, optional)"
+              },
+              "popover_text": "You can provide more details about your company for the payment invoice. If you skip this block, we will use your account name as reference",
+              "title": "Invoice details"
+            },
+            "terms": {
+              "label": "I have read and agree with the ",
+              "link": "Terms & Conditions",
+              "location_rules": " location rules"
+            },
+            "title": "Your details"
+          }
+        },
+        "summary": {
+          "actions": {
+            "accept_button": "Accept",
+            "claim_button": "Claim",
+            "decision_block_header": "Please make a decision",
+            "decision_block_otherwise": "Or the booking request will be declined automatically",
+            "decline_button": "Decline",
+            "details": "Go to booking details",
+            "not_yet_ready_button": "I'm not ready yet, decline"
+          },
+          "description": "Your host must reply within {time}. If not, your request will expire",
+          "title": "Your request has been sent to the host",
+          "update": "Want to make changes to your booking? Learn <a class=\"link\" target=\"_blank\" href=\"https://asq.global/en/helpdesk/tenants/changing-a-booking-tenant\">how</a>"
+        }
+      }
+    },
+    "payment_screen": {
+      "booker_details": "Booker details",
+      "booking_details": "Booking details",
+      "payer_details": {
+        "email_address_label": "Email address",
+        "full_name_label": "Full name",
+        "full_name_placeholder": "e.g. John Doe",
+        "organisation_address_label": "Billing address",
+        "organisation_address_placeholder": "Prinsengracht 488, 1017 KH Amsterdam, Netherlands",
+        "organisation_name_label": "Organisation name",
+        "payer_information": "Payer information",
+        "phone_number_label": "Phone number"
+      },
+      "title_fail": "Something went wrong, please try again",
+      "title_success": "Thank you, your colleague has received the booking confirmation.\nYour invoice has been e-mailed to {payer_email}.\nYou can log in now with the email address you have provided and manage the booking.\nAny financial questions left?"
+    },
+    "post_payment": {
+      "comment": "Comment"
+    },
+    "reservation_extended": "Booking reservation time has been successfully extended",
+    "status": {
+      "cancelled": {
+        "description": "Your reservation has been cancelled. Please use search to find another great space for your meeting on ASQ Global.",
+        "title": "Booking request cancelled"
+      },
+      "declined": {
+        "description": "Your reservation has been declined. Please use search to find another great space for your meeting on ASQ Global.",
+        "title": "Booking request declined"
+      },
+      "expired": {
+        "description": "As the host did not respond to your booking request, your request has expired. Please use search to find another great space for your meeting on ASQ Global.",
+        "title": "Booking request expired"
+      },
+      "passed": {
+        "description": "Thank you for using ASQ Global!",
+        "title": "This booking is completed!"
+      }
+    },
+    "user_bookings": {
+      "booking_types": {
+        "archived": "Archived",
+        "requests": "Requests",
+        "reservations": "Reservations",
+        "upcoming": "Upcoming"
+      },
+      "from_date": "Bookings from",
+      "invalid_date_format": "Please enter valid date in DD-MM-YYYY format",
+      "invalid_date_range": "'From' date must be earlier than or equal to 'To' date",
+      "tip_text": "You do not have any bookings in the selected date range",
+      "title": "Bookings",
+      "to_date": "Bookings to"
+    }
+  }
+}

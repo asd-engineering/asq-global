@@ -1,0 +1,6 @@
+query {
+    get_all_active_spaces {
+        is_active
+        is_highlighted
+    }
+}

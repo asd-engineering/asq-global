@@ -1,0 +1,105 @@
+enum EventNotificationType {
+    ACTION
+    NOTIFICATION
+    SYSTEM
+}
+enum EventScope {
+    ADMIN
+    AUTHENTICATION
+    BOOKING
+    LOCATION
+}
+enum EventNotificationName {
+    admin_added
+    admin_removed
+    booking_cancelled_by_customer
+    booking_cancelled_by_customer_with_refund
+    booking_cancelled_by_customer_without_refund
+    booking_cancelled_by_host
+    booking_expired
+    booking_passed
+    booking_refunded
+    booking_request_approved
+    booking_request_cancelled
+    booking_request_created_for_customer
+    booking_request_created_for_host
+    booking_request_declined
+    booking_request_expired_for_customer
+    booking_request_expired_for_host
+    booking_unpaid
+    booking_updated_by_host
+    change_request_cancelled_by_customer
+    change_request_cancelled_by_host
+    change_request_created_for_customer
+    change_request_created_for_host
+    change_request_declined
+    change_request_expired_for_customer
+    change_request_expired_for_host
+    day_overview
+    direct_booking_created
+    first_organisation_created
+    first_space_created
+    first_venue_created
+    login_email_verification
+    login_sms_verification
+    offer_accepted
+    order_paid
+    organisation_banned
+    organisation_rating_critical
+    payment_invoice
+    payout_credit_note
+    payout_details_submitted
+    payout_failure
+    phone_verification
+    prospect_request_approved
+    prospect_request_created_for_customer
+    prospect_request_created_for_host
+    prospect_request_unsubscribed_for_host
+    refund_invoice
+    signup_email_verification
+    space_activated
+    space_agenda_is_not_synchronized
+    team_membership_invitation
+    update_location_details
+    update_organisation_details
+    update_profile
+    update_space_details
+    welcome_email
+}
+enum EventNotificationStatus {
+    ACTIVE
+    EXPIRED
+    PERFORMED
+}
+
+type EventNotification {
+    event_notification_id: Int!
+    account_id: Int!
+    venue_id: Int
+    space: Space
+    booking: Booking
+    event_name: EventNotificationName!
+    event_type: EventNotificationType!
+    event_status: EventNotificationStatus!
+    is_read: Boolean!
+    is_deleted: Boolean!
+
+    "Get all bookings for event_name=day_overview"
+    day_overview_bookings: [Booking]
+}
+
+type UnreadNotificationCount {
+    count: Int!
+}
+
+type Event {
+    event_id: Int!
+    event_name: String!
+    event_scope: EventScope!
+    event_type: EventNotificationType!
+    email: Boolean!
+    sms: Boolean!
+    is_vendor: Boolean!
+    is_booker: Boolean!
+    is_editable: Boolean!
+}

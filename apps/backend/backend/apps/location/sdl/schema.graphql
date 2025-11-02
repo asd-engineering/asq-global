@@ -1,0 +1,78 @@
+enum LocationType {
+    CITY
+    REGION
+}
+type CitySEOExtra {
+    city_id: Int!
+    title: String!
+    description: String!
+    language: LocaleType!
+}
+type CityFAQ {
+    city_id: Int!
+    question: String!
+    answer: String!
+    language: LocaleType!
+}
+type LocationSeo {
+    location_id: Int!
+    h1: String!
+    h2: String
+    description: String
+    meta_title: String!
+    meta_description: String!
+    language: LocaleType!
+}
+type SeoEntity {
+    seo_entity_id: Int!
+    seo_entity_name: String!
+    seo_entity_type: LocationType!
+    seo_entity_slug: String!
+    seo_region_name: String
+    "The number of the active spaces related to the entity (eg., how many active spaces in the city)"
+    counter: Int!
+    longitude: Float!
+    latitude: Float!
+    video_url: String
+
+    "All SEO cities within SEO region"
+    cities: AllSeoEntitiesResponse
+
+    "All venues with active spaces within the SEO city (can be filtered by tag)"
+    venues(tag: String): AllSeoEntityVenuesResponse
+
+    "SEO text for the city or region page"
+    seo: LocationSeo
+
+    "Extra SEO text for the city page"
+    seo_extra: [CitySEOExtra]!
+
+    "FAQs for the city page"
+    faqs: [CityFAQ]!
+}
+type AllSeoEntitiesResponse {
+    result: [SeoEntity]!
+    page: Int!
+    size: Int!
+    total_pages: Int!
+}
+type AllSeoEntityVenuesResponse {
+    result: [Venue]!
+    page: Int!
+    size: Int!
+    total_pages: Int!
+}
+type MainMenuLink {
+    title: String!
+    to: String!
+}
+type MainMenuData {
+    cities: [MainMenuLink]!
+    regions: [MainMenuLink]!
+}
+input SeoCityDetails {
+    city_id: Int!
+    h1: String
+    h2: String
+    description: String
+}

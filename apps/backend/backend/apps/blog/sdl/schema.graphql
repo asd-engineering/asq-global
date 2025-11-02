@@ -1,0 +1,5 @@
+type BlogStoriesResponse {
+    stories: [CMSStory!]!
+    total: Int!
+    per_page: Int!
+}

@@ -1,0 +1,15 @@
+mutation ($space_id: Int! $has_rollback_selected: Boolean) {
+    unlink_calendar (
+        space_id: $space_id
+        has_rollback_selected: $has_rollback_selected
+    ) {
+        account_id
+        space_id
+        calendar_deleted
+        is_synchronized
+        provider_name
+        profile_id
+        calendar_id
+        calendar_name
+    }
+}

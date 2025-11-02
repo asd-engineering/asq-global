@@ -1,0 +1,33 @@
+query getFavoriteSpaces {
+    customer_favorite_spaces {
+        space_id
+        space_name
+        internal_name
+        is_afterpay_allowed
+        space_images {
+            image_url
+        }
+        space_booking_type
+        space_url
+        space_features {
+            feature_id
+        }
+        space_categories {
+            category_id
+        }
+        venue {
+            venue_name
+            venue_geo {
+                city {
+                    seo_entity_name
+                    seo_entity_slug
+                }
+            }
+        }
+        half_day_price
+        space_size
+        min_guests
+        max_guests
+
+    }
+}

@@ -1,0 +1,221 @@
+directive @auth on FIELD_DEFINITION
+directive @admin on FIELD_DEFINITION
+directive @show_if_auth on FIELD
+directive @cacheSchemaResponse on SCHEMA
+
+union SlugInstance = Space | Venue
+
+type IsAvailable {
+    is_available: Boolean!
+}
+
+type Query {
+    "Bookings listing for the dashboard"
+    get_bookings(filters: BookingOverviewFiltersInput): [Booking]! @auth
+
+    specific_booking(booking_id: Int! @owner): Booking @auth
+
+    specific_booking_by_hash(booking_hash: String!): Booking!
+
+    specific_space(space_id: Int!): Space!
+
+    "Check if the customer can be refunded on booking cancellation"
+    check_refund(booking_id: Int!): RefundDetails! @auth
+
+    specific_instance_by_slug(slug: String!): SlugInstance!
+
+    specific_venue(venue_id: Int!): Venue!
+
+    "List of all customer favorite spaces"
+    customer_favorite_spaces(pagination: Pagination, first: Int, skip:Int): [Space]! @auth
+
+    "List of all notifications"
+    get_notifications(venue_id: Int): [EventNotification]! @auth
+
+    "List of bookings for today"
+    get_day_overview(venue_id: Int! @owner): [Booking]! @auth
+
+    "Get companies by company name"
+    get_companies(company_name: String!): [Company]!
+
+    "List of all venue services for the specific venue"
+    venue_services(venue_id: Int!): [VenueService]!
+
+    "List of all venue features for the specific venue"
+    venue_features(venue_id: Int!): [VenueFeature]!
+
+    "List of all remaining services for the specific space within the specific datetime range"
+    space_service_balance(
+        space_id: Int!,
+        booking_start: String!,
+        booking_end: String!,
+        pagination: Pagination,
+        first: Int
+        skip: Int
+        booking_edit_mode: BookingEditModeInput
+    ): [SpaceServiceBalance]!
+
+    "List of all inventory services for the specific venue with related spaces"
+    inventory_services(
+        venue_id: Int! @owner,
+        pagination: Pagination,
+        first: Int
+        skip: Int
+    ): [InventoryService]!
+
+    "Get all existed team mates for particular vendor"
+    all_team_members: [Account]!
+
+    "Get the chat object for the provided user. Space, venue or booking IDs must be provided otherwise the support chat with administration will be opened."
+    get_chat(booking_id: Int space_id: Int venue_id: Int event_name: ChatMessageType): Chat! @auth
+
+    "Get iban details"
+    fetch_iban_details: OrganisationBank @auth
+    "Get finance history"
+    all_finance_history: [Finance]! @auth
+    "Check if phone number is valid"
+    phone_validity(input: PhoneInput!): PhoneValidity!
+    "Get booking invoices listing"
+    get_booking_invoices_history(booking_id: Int!): [Invoice]!
+
+    "Get spaces list matching the provided slugs"
+    get_spaces_by_slug(space_slugs: [String!]!): [Space!]!
+
+    "Get external calendars for the selected user"
+    get_external_calendars_by_provider_name(
+        auth_code: String
+        provider_name: CalendarProviderType!
+        space_id: Int! @owner
+    ): [Calendar]! @auth
+
+    "Get OAuth2 authorization URL for the selected social network provider"
+    get_social_network_authorization_url(
+        social_network: String!
+        auth_flow: AuthFlow!
+    ): SocialNetworkAuthUrl!
+
+    "Get Google place info given the place ID"
+    get_place_info(place_id: String! google_session_token: String): PlaceInfo!
+
+    "Get Google place suggestions for autocomplete request"
+    places_autocomplete(autocomplete_request: String! google_session_token: String language: String): PlacesSuggestion!
+
+    "Get place geocode by its name (1600 Amphitheatre Parkway, Mountain View, CA -> lat 37.423021, long -122.083739"
+    get_geocode(address: String!): [PlaceDetailsResult!]!
+
+    "Get all locations (cities, regions)"
+    get_all_locations(
+        entity_type: LocationType!
+        pagination: Pagination
+        location: LocationInput
+        show_all: Boolean
+    ): AllSeoEntitiesResponse!
+
+    "Get specific location by its slug"
+    get_specific_location(slug: String! pagination: Pagination tag: String): SeoEntity!
+
+    "Get public details about the organisation collection with provided slug"
+    get_collection(slug: String!): Collection!
+
+    "Get current user organisation collection details"
+    get_user_organisation_collection: Collection! @auth
+
+    "Get all organisation spaces with optional filter by venue ID"
+    get_collection_spaces(collection_id: Int! venue_id: Int pagination: Pagination): AllCollectionSpaces!
+
+    "Get all social media options"
+    get_all_social_media: [SocialMedia!]!
+
+    "Get calendar data for specified space (for space page, vendor dashboard, availability calendar)"
+    get_spaces_calendar_data(
+        venue_id: Int
+        space_ids: [Int!]
+        week: Int
+        months: [Int!]
+        year: Int
+        booking_edit_mode: BookingEditModeInput
+    ): [SpaceCalendarData!]!
+
+    "Get all available tags"
+    get_all_tags: [Tag!]!
+
+    "Get all user feedbacks"
+    get_all_feedbacks: [Feedback!]!
+
+    "Get top spaces (highlighted) for the home page"
+    get_top_spaces: [Space!]!
+
+    # Admin queries
+    "Get all available active spaces except highlighted"
+    get_all_active_spaces: [Space!]! @admin
+
+    "Get all active spaces"
+    get_all_spaces: [Space!]! @admin
+
+    "Get access and refresh tokens for the selected vendor account ID"
+    get_vendor_tokens(account_id: Int!): Account! @admin
+
+    "Get access and refresh tokens for the selected customer account ID"
+    get_customer_tokens(account_id: Int!): Account! @admin
+
+    "Get all vendors"
+    get_vendors: [Account]! @auth
+
+    "Get all bookers"
+    get_customers: [Account]! @admin
+
+    "Get all bookings with payouts"
+    all_payouts: [PayoutBooking]! @admin
+
+    "Get all venue coupons (for vendors and team members only)"
+    get_all_venue_coupons(venue_id: Int! @owner): [Coupon]! @auth
+
+    "Get all available system notifications"
+    get_system_notifications: [Event!]!
+
+    "Get all user system notifications"
+    get_all_user_system_notifications: [AccountEvent!]! @auth
+
+    "Get all available FAQ categories"
+    get_all_faq_categories: [FaqCategory!]!
+
+    "Get all available FAQ stories by provided slug"
+    get_all_faq_category_stories(category_slug: String! pagination: Pagination!): FaqStoriesResponse!
+
+    "Get specific Helpdesk story by provided slug"
+    get_helpdesk_story(story_slug: String! preview: Boolean!): CMSStory!
+
+    "Full-text search within FAQ stories"
+    search_helpdesk_stories(search_term: String!): BlogStoriesResponse!
+
+    "Get all available How To articles"
+    get_all_how_to_articles(pagination: Pagination!): BlogStoriesResponse!
+
+    "Get specific How To article by provided slug"
+    get_how_to_article(article_slug: String! preview: Boolean!): CMSStory!
+
+    "Get all available Blog articles"
+    get_all_blog_articles(pagination: Pagination!): BlogStoriesResponse!
+
+    "Get specific Blog article by provided slug"
+    get_blog_article(article_slug: String! preview: Boolean!): CMSStory!
+
+    "Get CMS content for the home page (as a json string)"
+    get_home_page_cms_content: CMSStory!
+
+    "Get CMS content for the footer (as a json string)"
+    get_footer_cms_content: CMSStory!
+
+    "Get CMS content for the about us page (as a json string)"
+    get_about_us_cms_content: CMSStory!
+
+    "Get CMS content for the home vendor page (as a json string)"
+    get_home_vendor_cms_content: CMSStory!
+
+    "Get data for main menu"
+    get_main_menu_data: MainMenuData!
+}
+
+schema @cacheSchemaResponse {
+    query: Query
+}

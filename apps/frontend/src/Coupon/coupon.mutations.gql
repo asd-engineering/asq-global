@@ -1,0 +1,38 @@
+mutation applyCoupon($code: String! $spaceId: Int!) {
+  apply_coupon(code: $code space_id: $spaceId) {
+    coupon_id
+    coupon_code
+    starts_from
+    expires_at
+    discount_percentage
+    usage_limit
+    times_applied
+    times_used
+    is_active
+    ts_created
+  }
+}
+
+mutation removeCoupon($couponId: Int!) {
+  remove_coupon(coupon_id: $couponId) {
+    coupon_id
+  }
+}
+
+mutation addCoupon($coupon: CouponCreationInput!) {
+  add_coupon(input: $coupon) {
+    coupon_id
+  }
+}
+
+mutation editCoupon($coupon: CouponEditingInput!) {
+  edit_coupon(input: $coupon) {
+    coupon_code
+  }
+}
+
+mutation deactivateCoupon($couponId: Int!) {
+  deactivate_coupon(coupon_id: $couponId) {
+    is_active
+  }
+}

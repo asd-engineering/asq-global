@@ -1,0 +1,5 @@
+query AllTopSpaces {
+    get_top_spaces {
+        space_id
+    }
+}

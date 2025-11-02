@@ -1,0 +1,21 @@
+{
+    "backendUrl": "http://localhost:8000",
+    "blockHosts": "ik.imagekit.io",
+    "browser": "electron",
+    "chromeWebSecurity": false,
+    "defaultLocale": "nl",
+    "excludeSpecPattern": "**/(skip*).spec.cy.ts",
+    "experimentalMemoryManagement": true,
+    "frontendUrl": "http://localhost:3000",
+    "mailcatcherUrl": "http://mailcatcher:1080",
+    "modifyObstructiveCode": false,
+    "numTestsKeptInMemory": 5,
+    "pageLoadTimeout": 20000,
+    "responseTimeout": 10000,
+    "requestTimeout": 10000,
+    "video": true,
+    "videoUploadOnPasses": false,
+    "viewportWidth": 1920,
+    "viewportHeight": 1080,
+    "watchForFileChanges": false
+}

@@ -1,0 +1,15 @@
+version: '3.6'
+
+services:
+  psychopomp:
+    container_name: psychopomp
+    image: asq-global/psychopomp
+    working_dir: /psychopomp
+    volumes:
+      - $PWD/app:/app
+    ports:
+      - '8080:8080'
+    restart: on-failure
+    environment:
+      ENV: DEVELOP
+    command: python app/server.py

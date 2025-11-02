@@ -1,0 +1,7 @@
+mutation ($input: SpaceSeoDetails!) {
+    update_space_seo(input: $input) {
+        h1
+        h2
+        description
+    }
+}

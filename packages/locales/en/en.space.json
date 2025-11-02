@@ -1,0 +1,234 @@
+{
+  "space": {
+    "activation_button": "Deactivate | Activate",
+    "booking_rules": {
+      "button_label_primary": "Continue",
+      "combined_payment": "Combined",
+      "combined_payment_description": "User can select between direct and post payment",
+      "direct_payment_only": "Direct payment on ASQ Global",
+      "input_label_available_time": "Space is available if time before booking start is not less than",
+      "input_label_booking_types": "Customer can make this type of booking:",
+      "input_label_cancellation_time": "Cancellation with 100% refund if time to meeting start time is not less than",
+      "input_label_host_approval": "Select the amount of time required to accept or decline a booking request.",
+      "input_label_post_payment_host_approval": "Select the amount of time required to accept or decline the booking request if the user has selected post-payment.",
+      "input_placeholder_available_time": "hrs",
+      "input_placeholder_cancellation_time": "hrs",
+      "input_placeholder_decision_time": "hours to make a decision",
+      "label_header": "About this space",
+      "post_payment_label": "Select which payment options are allowed for this space (Read the conditions <a class=\"link\" target=\"_blank\" href=\"https://asq.global/en/helpdesk/landlords/can-i-have-tenants-book-with-post-payment-at-we-meet\">here</a>)",
+      "post_payment_only": "Post-payment with invoice",
+      "post_payment_method_text": "Do you want users to be allowed to select the payment method themselves?",
+      "radio_description_direct_bookings": "All bookings will be accepted automatically, we recommend synchronizing your calendar for this purpose.",
+      "radio_description_manual_bookings": "You will need to accept or decline each booking.",
+      "radio_label_direct_bookings": "Direct bookings",
+      "radio_label_manual_bookings": "Booking on request only"
+    },
+    "calendar": {
+      "badge_popup": {
+        "booking_status": "Status, {status}",
+        "date": "Date, {date}",
+        "from": "From, {time}",
+        "to": "To, {time}"
+      },
+      "slot_unavailable": "Unavailable"
+    },
+    "card": {
+      "afterpay_badge_title": "Payment after event available",
+      "direct_booking_badge_title": "Instant booking",
+      "highlighted_location_badge_title": "Top location",
+      "new_space_badge_title": "New",
+      "toilet_for_disabled_title": "Has toilet for disabled"
+    },
+    "configurations": {
+      "button_label_primary": "Continue",
+      "errors": {
+        "size_empty": "Please enter space area",
+        "size_too_long": "Space size is too big"
+      },
+      "input_label_space_configurations": "This space supports the following configurations:",
+      "input_label_space_size": "The area of this space is",
+      "input_placeholder_space_size": "Enter space area in m2",
+      "label_header": "About this space",
+      "title": "Supported configurations"
+    },
+    "details": {
+      "button_label_primary": "Continue",
+      "button_label_primary_not_ready": "Fill in all required fields to continue",
+      "details_block_title": "Meeting location {space_name} in {city_name}",
+      "errors": {
+        "activities_empty": "Please select at least one activity",
+        "attendees_invalid": "Please enter max attendees for selected configurations",
+        "configurations_empty": "Please select at least one configuration",
+        "description_empty": "Please enter space description",
+        "description_too_long": "Space description is too long",
+        "images_empty": "Please upload at least three photos",
+        "name_empty": "Please enter space name",
+        "name_too_long": "Space name has too many characters"
+      },
+      "input_description_space_name": "Customer will see this name: {space_name}",
+      "input_label_space_about": "Please add a clear and descriptive text that describes the space in detail. For example, what are the highlights or are special features that the space has. Try using keywords such as spacious meeting room or meeting space with beamer (max. 1.000 characters). Check our guide <a class=\"link\" target=\"_blank\" href=\"https://asq.global/en/helpdesk/landlords/how-do-i-best-describe-my-meeting-location-meeting-space\">here</a> to know more about how to write a good description.",
+      "input_label_space_activities": "This space supports the following activities",
+      "input_label_space_address": "Additional access instructions",
+      "input_label_space_bookings_number": "Limit the number of bookings per day to",
+      "input_label_space_name": "What is the name of this room? (max. 100 characters)",
+      "input_placeholder_space_about": "e.g. \"Minimalistic design. Good for informal meetings\"",
+      "input_placeholder_space_address": "e.g. At the corner near the shopping mall",
+      "input_placeholder_space_name": "e.g. Big space",
+      "label_header": "About this space",
+      "label_photo_selector": "Please upload at least 3 high quality and authentic pictures",
+      "label_photo_selector_info": "📷 10 landscape images maximum. Each photo should not be smaller than 641x427 pixels and the file size must not exceed 20Mb. You must upload at least 3 photos.",
+      "post_payment_info": "Post payment is available in this space",
+      "value_bookings_number_unlimited": "Not limited",
+      "visit_more": "Visit more in {city_name}"
+    },
+    "facilities": {
+      "audio_conferencing": "Audio conferencing",
+      "beamer": "Beamer (including screen)",
+      "button_label_primary": "Continue",
+      "checkbox_label_mandatory_confirm": "I confirm that I have all mandatory facilities",
+      "default_facilities_limit_management": "The number of available lockers can be managed under the tab \"Services\", when logged in as a host",
+      "drinks": "Drinks",
+      "errors": {
+        "mandatory_confirm_empty": "Please confirm mandatory facilities",
+        "wifi_empty": "Please enter wi-fi name"
+      },
+      "flatscreen TV": "Flatscreen TV",
+      "flipover": "Flipover",
+      "hybrid_meeting": "Hybrid meeting facilities",
+      "input_placeholder_on_demand_facility_append": "+ {percent}% = €{price} advertised price",
+      "input_placeholder_on_demand_facility_description": "Add description",
+      "input_placeholder_wifi_name": "Wi-Fi name",
+      "input_placeholder_wifi_password": "Wi-Fi password",
+      "label_activities_reminder": "Please confirm that you have facilities required for these activities:",
+      "label_header": "About this space",
+      "label_info_wifi": "Share your wifi information now for your and your guests' convenience. This information is only shared with the guest after booking.",
+      "label_facilities_header": "Please select any of the facilities below.\nFacilities marked as default can be accessed by customers at no extra charge and are always available during the meeting.\nOn-demand facilities are requested in advance by customers and may incur extra charges.",
+      "light_installation": "Light installation",
+      "locker": "Lockers",
+      "lunch": "Lunch, p.p.",
+      "lunch_gluten_free": "Lunch, gluten free, p.p.",
+      "lunch_halal": "Lunch,  halal, p.p.",
+      "lunch_vegan": "Lunch, vegan, p.p.",
+      "lunch_vegetarian": "Lunch, vegetarian, p.p.",
+      "music_instruments": "Musical instruments",
+      "parking": "Parking",
+      "printer": "Printer",
+      "scanner": "Scanner",
+      "self_service_beverages": "Self service coffee, tea, water",
+      "smart_board": "Smart board",
+      "snacks": "Snacks",
+      "sound_system_excl_mic": "Sound system, excl. microphone",
+      "sound_system_incl_mic": "Sound system, incl. microphone",
+      "stage_parts": "Stage parts",
+      "white_board": "Whiteboard"
+    },
+    "features": {
+      "checkbox_label_airconditioning": "Airconditioning",
+      "checkbox_label_cabled_internet": "Cabled internet",
+      "checkbox_label_garden_terrace_courtyard": "Garden, terrace or courtyard",
+      "checkbox_label_privacy": "Privacy",
+      "checkbox_label_toilet_for_disabled": "Toilet for the disabled",
+      "checkbox_label_waterside": "Waterside",
+      "label_header": "About this space",
+      "page_description": "Features of the place where this space is located:"
+    },
+    "footer": {
+      "close_label": "Space details have been updated",
+      "revert_changes": "Revert changes",
+      "save_changes": "Save changes",
+      "save_label": "Space settings have been updated"
+    },
+    "low_rating_modal": {
+      "button_text": "I understand",
+      "content": "The rating for this space is low, typically indicating that the vendor may not respond to requests or may decline them. Please keep this in mind.",
+      "title": "Please be aware"
+    },
+    "pricing": {
+      "button_label_primary": "Continue",
+      "button_label_primary_not_ready": "Fill in all required fields to continue",
+      "button_label_reset": "Reset pricing",
+      "errors": {
+        "custom_price_empty": "Please enter custom price",
+        "day_price_empty": "Please enter the price for a day",
+        "day_price_validation": "The day rate can not be lower than the half day rate",
+        "discount_description_empty": "Tell guests for what type of meeting your discount may apply?",
+        "discount_percentage_empty": "A discount rate must be higher than 0",
+        "full_day_price_empty": "Please enter the price for a full day",
+        "full_day_price_validation": "The rate for day + evening should not be lower than day only",
+        "half_day_price_empty": "Please enter the price for a half day",
+        "service_brake_max_limit": "Service break interval must be a multiple thereof: 0, 30, 60, 90, 120",
+        "short_day_price_validation": "The rate for custom price should not be greater than half day rate"
+      },
+      "input_append_discount": "Apply to space and paid configurations",
+      "input_label_cleaning_interval": "Following each booking, allow this much time for cleaning",
+      "input_label_day_evening_price": "Day + evening rate (12 hours) is",
+      "input_label_day_price": "Day rate (8 hours) is",
+      "input_label_half_day_price": "Half day rate (4 hours) is",
+      "input_label_shorter_bookings": "The minimum price for short(er) bookings is",
+      "input_placeholder_cleaning_interval": "mins",
+      "input_placeholder_day_evening_price": "+ {percent}% = €{price} advertise price",
+      "input_placeholder_day_price": "+ {percent}% = €{price} advertised price",
+      "input_placeholder_discount_description": "Description",
+      "input_placeholder_half_day_price": "+ {percent}% = €{price} advertised price",
+      "input_prepend_unit_discount": "% discount ",
+      "input_price_popover_info": "We recommend to set day rate lower than half day * 2. Otherwise there is no benefits for the users to book 8 hours. They can make 2 bookings 4 hours each and it will be cheaper",
+      "label_chart": "Your pricing representation",
+      "label_header": "About this space",
+      "label_info": "⚠️ Currently you may have a limited number of hours available for booking. Even so, please fill in the pricing for day, day + evening etc as these  rates will be applied as more hours become available for booking",
+      "label_info_cleaning_interval": "⚠️ This time is not available for booking",
+      "label_info_discount": "⚠️ Note, customers applying for a discount can book on request only. Discounts apply to space and paid configurations only, not services.",
+      "price_validation_button": "Continue",
+      "price_validation_description": "Note👆, Your day price is more then double half day price. Do you want to proceed with this price? You can update this information at any time",
+      "price_validation_title": "Warning. Price validation",
+      "radio_label_custom_price": "Custom pricing",
+      "radio_label_discount": "I grant a discount to the following groups, organisations or activities:",
+      "radio_label_half_day_rate": "Half day rate €{price}",
+      "radio_label_no": "No",
+      "radio_label_yes": "Yes",
+      "radio_placeholder_half_day_rate": "+ {percent}% = €{price} advertised price"
+    },
+    "side_actions": {
+      "button_description_activate": "This space will become a public page",
+      "button_description_deactivate": "The spaces will be temporarily hidden from view",
+      "button_description_remove": "The space will be permanently deleted",
+      "button_label_activate": "Activate",
+      "button_label_deactivate": "Deactivate",
+      "button_label_preview": "Preview",
+      "button_label_remove": "Remove",
+      "button_label_share": "Share public link",
+      "listing": "Listing",
+      "other_actions": "Other actions",
+      "share_booking_button_text": "Share booking"
+    },
+    "side_menu": {
+      "label_booking_rules_link": "Booking rules",
+      "label_configurations_link": "Space configuration",
+      "label_details_link": "Space details",
+      "label_facilities_link": "Facilities & services",
+      "label_features_link": "Features",
+      "label_info": "Note👆, you will be able to update your space settings at any time.",
+      "label_pricing_link": "Pricing"
+    },
+    "space_page": {
+      "not_active": "Sorry, this space is not active",
+      "title_space": "Looking for an amazing meeting space? What about renting the meeting space {space_name} at ",
+      "title_city": " for your next meeting in {city_name}"
+    },
+    "status": {
+      "approved": "Approved"
+    },
+    "success_page": {
+      "button_label": "Add payout details",
+      "label_add_details": "Add your payout details",
+      "label_details_text": "Please provide us with your banking details to enable payout.",
+      "label_do_later": "Better to do it now but you can",
+      "label_header": "You are done 🎉",
+      "label_header_2": "Your space has been created",
+      "label_sub_header": "Please give us a day to review and activate your listing.",
+      "link_label": "do it later."
+    },
+    "visit_request": {
+      "button_label": "Request visit"
+    }
+  }
+}

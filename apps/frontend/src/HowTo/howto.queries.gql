@@ -1,0 +1,15 @@
+query getAllHowToArticles($pagination: Pagination!) {
+    get_all_how_to_articles(pagination: $pagination) {
+        stories {
+            story
+        }
+        total
+        per_page
+    }
+}
+
+query getHowToArticle($articleSlug: String! $preview: Boolean!) {
+    get_how_to_article(article_slug: $articleSlug preview: $preview) {
+        story
+    }
+}

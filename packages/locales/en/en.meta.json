@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "about_us": {
+      "description_tag": "Meet ASQ Global, your ultimate platform connecting vendors and tenants with the perfect locations for events and meetings. Explore a diverse selection of venues suited for any occasion and learn how we facilitate seamless bookings to bring your vision to life",
+      "title_tag": "ASQ Global | About Us"
+    },
+    "blog": {
+      "description_tag": "Explore the latest insights, tips, and trends in our blog. Stay informed and updated with our blog posts",
+      "title_tag": "ASQ Global | Explore the Latest Articles on Our Blog"
+    },
+    "general": {
+      "description_tag": "Discover the best meeting venues in the Netherlands. Easily book your ideal meeting space for any occasion. Experience professional meetings with ASQ Global.",
+      "meta_keywords": ["meeting venue", "meeting room", "space to rent", "locations", "meeting venues"],
+      "title_tag": "Best Meeting Venues in the Netherlands with ASQ Global"
+    },
+    "home_vendor": {
+      "description_tag": "Discover a new way to maximize your property's potential with ASQ Global. Join ASQ Global today and unlock the power of your property!",
+      "title_tag": "ASQ Global | Advertise your spaces for free"
+      },
+    "FAQ": {
+      "description_tag": "Find answers to frequently asked questions",
+      "title_tag": "FAQ"
+    },
+    "how_to": {
+      "description_tag": "Discover step-by-step tutorials and expert tips on a variety of topics with our comprehensive how-to guides!",
+      "title_tag": "How to...?"
+    },
+    "locations": {
+      "description_tag": "Meeting venues throughout the Netherlands. Find and book inspiring meeting rooms in various cities with the best facilities.",
+      "title_tag": "Meeting Venues Unique Spaces in the Netherlands | ASQ Global"
+    },
+    "not_found": {
+      "description_tag": "The page you are looking for does not exist. Please check the URL or go to the homepage",
+      "title_tag": "404 Page Not Found"
+    },
+    "organisation": {
+      "description_tag": "Meetings? Training? Celebrate? Work? Rent a space at {organisation_name}. Easy and fast via ASQ Global!",
+      "title_tag": "ASQ Global @ {organisation_name}"
+    },
+    "region": {
+      "description_tag": "The best locations in {region_name} for meetings, get-togethers, celebrations or work. Book directly online via ASQ Global!",
+      "title_tag": "The best locations in {region_name}"
+    },
+    "search": {
+      "description_tag": "Discover the best meeting rooms and event spaces for your business meetings, conferences, and events. Easily search, find, and book the perfect venue for your needs",
+      "title_tag": "Find & Book Meeting Rooms and Event Spaces"
+    },
+    "space": {
+      "description_tag": "Meetings? Training? Celebrate? Work? Now rent this space at {venue_name} in {city_name}. Easy and fast via ASQ Global!",
+      "title_tag": "Rent our {space_name} meeting space at {venue_name} in {city_name} - ASQ Global"
+    },
+    "venue": {
+      "description_tag": "Meetings? Training? Celebrate? Work? Rent a space at {venue_name} in {city_name} now. Easy and fast via ASQ Global!",
+      "title_tag": "ASQ Global @ {venue_name}"
+    }
+  }
+}

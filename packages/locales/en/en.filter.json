@@ -1,0 +1,436 @@
+{
+  "filter": {
+    "activity": {
+      "we_celebrate": {
+        "description": "A joyous occasion, but not a dancing or high Db event",
+        "title": "We Celebrate"
+      },
+      "we_meet": {
+        "description": "All purpose meetings focused on the exchange of ideas and opinions",
+        "title": "We Meet"
+      },
+      "we_present": {
+        "description": "Primarily, one person presents information to a group. Screening of films or documentaries",
+        "title": "We Present"
+      },
+      "we_train": {
+        "description": "A trainer presents information to a group but (group) interaction is an essential element",
+        "title": "We Train"
+      },
+      "we_work": {
+        "description": "A space to work, alone or together with others",
+        "title": "We Work"
+      }
+    },
+    "attendees": {
+      "description": "Use the slider to select the preferred number of seats",
+      "title": "Selected seats"
+    },
+    "configurations": {
+      "banquet": {
+        "description": "Several (round) tables. For dinners, celebrations, training sessions",
+        "title": "Banquet"
+      },
+      "block": {
+        "description": "A closed block shaped table (setting). Great for meetings.",
+        "title": "Block / boardroom"
+      },
+      "circle": {
+        "description": "A round table (setting) Better view of other attendees. Promotes equality.",
+        "title": "Circle"
+      },
+      "classroom": {
+        "description": "Seats and individual tables in rows. For training sessions and seminars",
+        "title": "Classroom"
+      },
+      "cocktail": {
+        "description": "High tables to stand at. Cocktail parties, celebrations",
+        "title": "Cocktail"
+      },
+      "informal": {
+        "description": "A relaxed (home) setting. Think couch, dinner table, individual seats, shaded lights, etc.",
+        "title": "Informal"
+      },
+      "open_space": {
+        "description": "No seats or tables. Own layout or activities such as dancing",
+        "title": "Open space"
+      },
+      "standing": {
+        "description": "No seats or tables. Own layout or activities such as dancing",
+        "title": "Standing"
+      },
+      "theatre": {
+        "description": "Seating in rows. No tables. For presentations, speeches, movies, etc.",
+        "title": "Theater"
+      },
+      "u_shape": {
+        "description": "An open rectangular table setting. Enables more interaction during presentations or training sessions",
+        "title": "U-Shape"
+      }
+    },
+    "date_filter_name": "Date & time filter",
+    "direct": {
+      "subtitle": "Direct booking",
+      "title": "Direct booking only"
+    },
+    "facility": {
+      "audio_conferencing": {
+        "icon": "volume-high",
+        "title": "Audio conferencing"
+      },
+      "beamer": {
+        "icon": "person-chalkboard",
+        "title": "Beamer (including screen)"
+      },
+      "breakfast": {
+        "icon": "utensils",
+        "title": "Breakfast, no restrictions, p.p."
+      },
+      "breakfast_gluten_free": {
+        "icon": "wheat-awn-circle-exclamation",
+        "title": "Breakfast, gluten free, p.p."
+      },
+      "breakfast_halal": {
+        "icon": "star-and-crescent",
+        "title": "Breakfast, halal, p.p."
+      },
+      "breakfast_vegan": {
+        "icon": "leaf",
+        "title": "Breakfast, vegan, p.p."
+      },
+      "breakfast_vegetarian": {
+        "icon": "egg",
+        "title": "Breakfast, vegetarian, p.p."
+      },
+      "childcare": {
+        "icon": "hands-holding-child",
+        "title": "Childcare (space to play, non supervised)"
+      },
+      "coffee_tea_is_served": {
+        "icon": "coffee",
+        "title": "Coffee and tea, served"
+      },
+      "copier": {
+        "icon": "images",
+        "title": "Copier"
+      },
+      "dinner": {
+        "icon": "utensils",
+        "title": "Dinner"
+      },
+      "dinner_gluten_free": {
+        "icon": "wheat-awn-circle-exclamation",
+        "title": "Dinner, gluten free, p.p."
+      },
+      "dinner_halal": {
+        "icon": "star-and-crescent",
+        "title": "Dinner, halal, p.p."
+      },
+      "dinner_vegan": {
+        "icon": "leaf",
+        "title": "Dinner, vegan, p.p."
+      },
+      "dinner_vegetarian": {
+        "icon": "egg",
+        "title": "Dinner, vegetarian, p.p."
+      },
+      "drinks": {
+        "icon": "glass",
+        "title": "Drinks, p.p."
+      },
+      "drinks_alcoholic": {
+        "icon": "glass-martini",
+        "title": "Drinks, p.p. (alcoholic)"
+      },
+      "drinks_non_alcoholic": {
+        "icon": "glass-water",
+        "title": "Drinks, p.p. (non-alcoholic)"
+      },
+      "flatscreen_tv": {
+        "icon": "desktop",
+        "title": "Flatscreen TV"
+      },
+      "flipover": {
+        "icon": "chalkboard-user",
+        "title": "Flipover"
+      },
+      "general_assistant": {
+        "icon": "user",
+        "title": "General assistant"
+      },
+      "hybrid_meeting": {
+        "icon": "video",
+        "description": "A hybrid meeting is a meeting where part of the audience joins remotely, enabled by audio and video conferencing technology",
+        "title": "Hybrid meeting facilities"
+      },
+      "kitchen": {
+        "icon": "kitchen-set",
+        "title": "Kitchen (may be used)"
+      },
+      "light_installation": {
+        "icon": "lightbulb",
+        "title": "Light installation"
+      },
+      "locker": {
+        "icon": "lock-open",
+        "title": "Lockers"
+      },
+      "lunch": {
+        "icon": "bowl-rice",
+        "title": "Lunch, no restrictions, p.p."
+      },
+      "lunch_gluten_free": {
+        "icon": "wheat-awn-circle-exclamation",
+        "title": "Lunch, gluten free, p.p."
+      },
+      "lunch_halal": {
+        "icon": "star-and-crescent",
+        "title": "Lunch, halal, p.p."
+      },
+      "lunch_vegan": {
+        "icon": "leaf",
+        "title": "Lunch, vegan, p.p."
+      },
+      "lunch_vegetarian": {
+        "icon": "egg",
+        "title": "Lunch, vegetarian, p.p."
+      },
+      "music_instruments": {
+        "icon": "music",
+        "title": "Musical Instruments"
+      },
+      "order_type": {
+        "arrangement": "arrangement",
+        "per_hour": "per hour",
+        "per_item": "per item",
+        "per_person": "per person",
+        "static": "fixed price"
+      },
+      "parking": {
+        "icon": "square-parking",
+        "title": "Parking (no valet)"
+      },
+      "printer": {
+        "icon": "print",
+        "title": "Printer"
+      },
+      "scanner": {
+        "icon": "copy",
+        "title": "Scanner"
+      },
+      "self_service_beverages": {
+        "icon": "coffee",
+        "title": "Self service coffee, tea, water"
+      },
+      "self_service_coffee": {
+        "icon": "coffee",
+        "title": "Self service coffee, tea, water"
+      },
+      "smart_board": {
+        "icon": "play",
+        "title": "Digiboard / smart board"
+      },
+      "snacks": {
+        "icon": "food",
+        "title": "Snacks, p.p."
+      },
+      "snacks_cakes": {
+        "icon": "cake-candles",
+        "title": "Snacks sweet, p.p. (cakes)"
+      },
+      "snacks_cold": {
+        "icon": "cookie-bite",
+        "title": "Snacks savoury, p.p. (cold)"
+      },
+      "snacks_cookies": {
+        "icon": "cookie",
+        "title": "Snacks sweet, p.p. (cookies, cakes)"
+      },
+      "snacks_pretzels": {
+        "icon": "stroopwafel",
+        "title": "Snacks savoury, p.p.(nuts, pretzels)"
+      },
+      "snacks_warm": {
+        "icon": "hotdog",
+        "title": "Snacks savoury, p.p. (warm)"
+      },
+      "sound_system_excl_mic": {
+        "icon": "microphone-slash",
+        "title": "Sound system, excl. microphone"
+      },
+      "sound_system_incl_mic": {
+        "icon": "microphone",
+        "title": "Sound system, incl. microphone"
+      },
+      "stage_parts": {
+        "icon": "chalkboard",
+        "title": "Stage parts"
+      },
+      "white_board": {
+        "icon": "display",
+        "title": "Whiteboard"
+      }
+    },
+    "favorite_locations": {
+      "title": "Search only within your favorite locations"
+    },
+    "feature": {
+      "airconditioning": {
+        "icon": "fan",
+        "title": "Airconditioning"
+      },
+      "bar_cafe": {
+        "icon": "coffee",
+        "title": "Bar/cafe"
+      },
+      "cabled_internet": {
+        "icon": "globe",
+        "title": "Cabled internet"
+      },
+      "catering": {
+        "icon": "utensils",
+        "title": "Catering"
+      },
+      "garden_terrace_courtyard": {
+        "icon": "tree-city",
+        "title": "Garden, terrace or courtyard"
+      },
+      "host_on_site": {
+        "icon": "user",
+        "title": "Host on site"
+      },
+      "inspiring_location": {
+        "icon": "star",
+        "title": "Inspiring location"
+      },
+      "own_catering_allowed": {
+        "icon": "plate-utensils",
+        "title": "Own catering allowed"
+      },
+      "privacy": {
+        "icon": "shield-halved",
+        "title": "Privacy"
+      },
+      "public_transport_nearby": {
+        "icon": "bus",
+        "title": "Public transport nearby"
+      },
+      "restaurant": {
+        "icon": "utensils",
+        "title": "Restaurant"
+      },
+      "rooms_for_overnight_stay": {
+        "icon": "moon",
+        "title": "Rooms for overnight stay"
+      },
+      "toilet_for_disabled": {
+        "icon": "wheelchair",
+        "title": "Toilet for the disabled"
+      },
+      "waterside": {
+        "icon": "water",
+        "title": "Waterside"
+      },
+      "wheelchair_accessible": {
+        "icon": "wheelchair",
+        "title": "Wheelchair accessible"
+      }
+    },
+    "google_map": {
+      "features_ten_minutes": "Features 10 minutes away from this venue",
+      "hide_map": "Hide map",
+      "search_while_moving": "Search while moving"
+    },
+    "label_activities": "Activities",
+    "label_apply_filters": "Apply Filters",
+    "label_attendees": "Seats",
+    "label_configurations": "Configurations",
+    "label_direct": "Direct",
+    "label_direct_booking": "Direct booking",
+    "label_facilities": "Services",
+    "label_favorite_locations": "Favorite Locations",
+    "label_features": "Features",
+    "label_features_nearby": "Features nearby",
+    "label_filters": "Filters",
+    "label_guests": "Guests",
+    "label_more": "More filters",
+    "label_more_mobile": "Filters",
+    "label_not_available": "not available",
+    "label_no_results": "No results",
+    "label_no_results_with_suggestions": "We couldn't find an exact match for your search, but we're here to help! Check out these related suggestions that might have what you need. Each one is closely aligned with your original search:",
+    "label_no_results_with_suggestions_more": "Select any suggestion to continue your search, or try refining your search terms for better results. We're dedicated to helping you find what you need.",
+    "label_no_results_become": "Become a {0}",
+    "label_no_results_become_vendor": "Host",
+    "label_no_results_search": "Try a different location",
+    "label_post_payment": "Postpay possible",
+    "label_price": "Price",
+    "label_price_from": "Half day from €{price}",
+    "label_price_from_raw": "Half day from",
+    "label_reset": "Reset",
+    "label_reset_filters": "Reset filter",
+    "label_results_spaces": "0 spaces | 1 space | {n} spaces",
+    "label_show": "Show",
+    "label_show_all": "show all",
+    "label_social_venue": "CSR",
+    "label_supported_activities": "Supported activities",
+    "post_payment": {
+      "subtitle": "Post payment",
+      "title": "Spaces with post payment only"
+    },
+    "price": {
+      "description": "Use the slider to set the left and right boundaries of the price",
+      "space": "0 spaces | 1 space | Around {n} spaces",
+      "title": "Selected price range"
+    },
+    "social": {
+      "subtitle": "Social",
+      "title": "Locations that distinguish themselves through their commitment to corporate social responsibility"
+    },
+    "sorting": {
+      "button_name": "Sort by",
+      "reset": "Reset",
+      "sort_by_price": "Price",
+      "sort_by_rating": "Rating",
+      "sort_by_size": "Space Size",
+      "sorting_variables": {
+        "low_to_high": "Low to high",
+        "high_to_low": "High to low",
+        "small_to_large": "Small to large",
+        "large_to_small": "Large to small"
+      }
+    },
+    "time": {
+      "afternoon": {
+        "description": "12:00 - 16:00",
+        "icon": "sun",
+        "title": "Afternoon"
+      },
+      "all_day": {
+        "description": null,
+        "title": "All day"
+      },
+      "custom_time": {
+        "description": null,
+        "icon": null,
+        "placeholder": {
+          "from": "From",
+          "to": "To"
+        },
+        "title": "Custom time slot"
+      },
+      "evening": {
+        "description": "16:00 - 19:00",
+        "icon": "moon",
+        "title": "Evening"
+      },
+      "morning": {
+        "description": "9:00 - 12:00",
+        "icon": "business-time",
+        "title": "Morning"
+      },
+      "no_selection": {
+        "title": "Date / Time"
+      }
+    }
+  }
+}

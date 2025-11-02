@@ -1,0 +1,24 @@
+{
+  "tag": {
+    "errors": {
+      "already_exists": "Tag with this name already exists"
+    },
+    "modal": {
+      "button_text": "Add",
+      "choose_tag": "Choose a tag",
+      "create_new_text": "or create new",
+      "tag_dutch_name_label": "Tag name in Dutch",
+      "tag_english_name_label": "Tag name in English",
+      "tag_importance_label": "Set the tag importance value (from 1 to 10)",
+      "title": "Add new venue tag"
+    },
+    "onboarding": {
+      "description": "Empower your location by selecting from a curated list of default tags to accurately represent your business. Enhance visibility, categorize offerings, and connect with the right audience effortlessly. Customize your location with tags that reflect your unique identity and offerings.",
+      "error_message": "Please select at least 3 tags",
+      "list_title": "Select at least 3 tags from the list below. The more tags you select the more target audience can see your location",
+      "title": "Customize your venue: Select tags for your business"
+    },
+    "title": "Tags",
+    "venue_page_button": "{tag} {city}"
+  }
+}

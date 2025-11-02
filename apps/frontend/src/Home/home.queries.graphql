@@ -1,0 +1,90 @@
+query getSpacesBySlug($slugs: [String!]!) {
+  get_spaces_by_slug(space_slugs: $slugs) {
+    space_id
+    space_name
+    internal_name
+    space_images {
+      image_url
+    }
+    vat_rate
+    half_day_price
+    space_url
+    space_booking_type
+    is_favorite
+  }
+}
+
+query getAllFeedbacks {
+  get_all_feedbacks {
+    feedback_id
+    avatar_url
+    user_name
+    user_company_name
+    user_company_position
+    user_role
+    feedback
+  }
+}
+
+query getTopSpaces {
+  get_top_spaces {
+    space_id
+    space_name
+    internal_name
+    is_afterpay_allowed
+    space_images {
+      image_url
+    }
+    space_booking_type
+    space_url
+    space_features {
+      feature_id
+    }
+    space_categories {
+      category_id
+    }
+    venue {
+      venue_name
+      venue_geo {
+        city {
+          seo_entity_name
+          seo_entity_slug
+        }
+      }
+    }
+    half_day_price
+    space_size
+    min_guests
+    max_guests
+    is_highlighted
+    organisation_rating {
+      score
+    }
+    is_new
+    is_favorite
+  }
+}
+
+query getHomePageContent {
+  get_home_page_cms_content {
+    story
+  }
+}
+
+query getFooterContent {
+  get_footer_cms_content {
+    story
+  }
+}
+
+query getAboutUsPageContent {
+  get_about_us_cms_content {
+    story
+  }
+}
+
+query getHomeVendorPageContent {
+  get_home_vendor_cms_content {
+    story
+  }
+}

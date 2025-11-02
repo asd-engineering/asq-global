@@ -1,0 +1,12 @@
+
+type OrganisationBank {
+    organisation_bank_id: Int
+    organisation_id: Int
+    bank_ascription: String
+    iban: String
+    is_active: Boolean
+    account_type: String
+    is_joined_account: Boolean
+    country_name: String
+
+}

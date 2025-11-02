@@ -1,0 +1,11 @@
+mutation DeclineBookingRequest($booking_id: Int! $reason: String! $opted_out_as_prospect: Boolean) {
+    booking_decline_by_vendor (
+        booking_id: $booking_id
+        cancellation_reason: $reason
+        opted_out_as_prospect: $opted_out_as_prospect
+    ) {
+        booking_id
+        booking_status
+        cancellation_reason
+    }
+}

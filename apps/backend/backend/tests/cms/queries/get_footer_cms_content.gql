@@ -1,0 +1,5 @@
+query {
+    get_footer_cms_content {
+        story
+    }
+}

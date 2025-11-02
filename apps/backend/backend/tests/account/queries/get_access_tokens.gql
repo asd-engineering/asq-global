@@ -1,0 +1,7 @@
+mutation GetAccessTokens($email_token: String!) {
+    get_access_tokens(email_token: $email_token) {
+        account_id
+        access_token
+        refresh_token
+    }
+}

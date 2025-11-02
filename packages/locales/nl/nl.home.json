@@ -1,0 +1,225 @@
+{
+  "home": {
+    "blocks": {
+      "meeting_venues": {
+        "description": "Of je nu een vergaderlocatie in Amsterdam, Rotterdam, Utrecht of een andere stad in Nederland zoekt, ASQ Global heeft het voor je. Onze vergaderlocaties zijn beschikbaar in vele steden verspreid door Nederland en bieden je de flexibiliteit om te vergaderen waar je maar wilt.",
+        "title": "Vergaderlocaties Door Heel Nederland"
+      },
+      "online_booking": {
+        "description": "Met ASQ Global is het boeken van een vergaderruimte eenvoudig en snel. Gebruik onze online zoekfunctie om de perfecte vergaderlocatie te vinden die aan al je wensen voldoet. Het proces van boeken is soepel en efficiënt, zodat jij je kunt concentreren op wat echt belangrijk is: jouw vergadering.",
+        "title": "Eenvoudig Online Vergaderingen Boeken"
+      },
+      "professional_meetings": {
+        "description": "Bij ASQ Global geloven we dat een goede vergaderlocatie het verschil maakt. Onze vergaderlocaties zijn gekozen om je vergader ervaring te optimaliseren. Boek vandaag nog je vergaderruimte en ervaar zelf het gemak en de efficiëntie van vergaderen met ASQ Global.",
+        "title": "Professioneel Vergaderen met ASQ Global"
+      },
+      "why_asq": {
+        "description": "De vergaderlocaties die wij aanbieden, zijn zorgvuldig geselecteerd op basis van kwaliteit en voorzieningen. Wij begrijpen dat het belangrijk is om in een inspirerende omgeving te vergaderen. Daarom zorgen wij ervoor dat elke vergaderruimte die wij aanbieden aan hoge standaarden voldoet.",
+        "title": "Waarom zou je kiezen voor een ASQ Global vergaderlocatie?"
+      }
+    },
+    "footer": {
+      "customer_service": "Klantenservice",
+      "items": {
+        "cost": {
+          "label_subtitle": "Tekst weghalen",
+          "label_title": "Monumenten"
+        },
+        "find": {
+          "label_subtitle": "Tekst weghalen",
+          "label_title": "Kerken"
+        },
+        "great": {
+          "label_subtitle": "Tekst weghalen",
+          "label_title": "Musea"
+        },
+        "idea": {
+          "label_subtitle": "Tekst weghalen",
+          "label_title": "Buurthuizen"
+        }
+      },
+      "label_subtitle": "Veel ruimte en verassend betaalbaar",
+      "label_title": "Wij denken maatschappelijk en sociaal, ruimten waarvan je niet weet dat ze bestaan",
+      "text": "ASQ Global werkt samen met lokale en bevlogen partners die ervoor zorgen dat je met iedere succesvolle vergadering ook sociaal impact maakt",
+      "links": {
+        "post": "WE POSTEN",
+        "help": "WE HELPEN",
+        "discover": "WE ONTDEKKEN"
+      }
+    },
+    "faq": {
+      "question_1": {
+        "answer": "Een effectieve vergadering begint met een goede voorbereiding en een duidelijke agenda. Het is belangrijk om een geschikte vergaderlocatie te kiezen die past bij het aantal deelnemers en de aard van de bijeenkomst. Zorg ervoor dat de vergaderruimte is voorzien van alle benodigde faciliteiten, zoals audiovisuele apparatuur en comfortabele stoelen. Tijdens het vergaderen is het cruciaal om de tijd goed te beheren en iedereen de kans te geven om bij te dragen.",
+        "title": "Hoe organiseer je een vergadering?"
+      },
+      "question_2": {
+        "answer": "Tijdens een vergadering worden verschillende fasen doorlopen, waaronder de opening, bespreking van agendapunten, besluitvorming en afsluiting. Vergaderen vindt meestal plaats in een vergaderruimte die speciaal is ingericht om een productieve werkomgeving te bevorderen. De voorzitter speelt een belangrijke rol in het leiden van de vergadering en zorgt ervoor dat alle belangrijke punten aan bod komen.",
+        "title": "Wat gebeurt er tijdens een vergadering?"
+      },
+      "question_3": {
+        "answer": "Vergaderen is het proces waarbij een groep mensen samenkomt om specifieke onderwerpen te bespreken en beslissingen te nemen. Het doel van vergaderen is om ideeën uit te wisselen, problemen op te lossen en strategische plannen te maken. Een goed gekozen vergaderlocatie kan de efficiëntie en productiviteit van het vergaderen aanzienlijk verhogen.",
+        "title": "Wat betekent vergaderen?"
+      },
+      "question_4": {
+        "answer": "Vergaderen is essentieel voor het delen van informatie, het plannen van strategieën en het nemen van beslissingen binnen een organisatie. Door te vergaderen kunnen teamleden hun standpunten delen en gezamenlijk tot oplossingen komen. Een goed gekozen vergaderlocatie draagt bij aan een productieve bijeenkomst, waarin alle deelnemers zich op hun gemak voelen en effectief kunnen samenwerken.",
+        "title": "Waarom is vergaderen belangrijk?"
+      }
+    },
+    "flexible_meeting": {
+      "title": "Flexibele vergaderruimtes voor elke gelegenheid",
+      "text": "Ontdek de beste vergaderlocaties in Nederland met ASQ Global. Onze vergaderlocaties zijn zorgvuldig geselecteerd om te voldoen aan al uw vergader behoeftes. Of je nu zoekt naar een intieme vergaderruimte of een grote vergaderlocatie voor grotere groepen, bij ASQ Global vindt u altijd de perfecte plek om te vergaderen. Boek eenvoudig uw ideale vergaderlocatie en ervaar het gemak van professioneel vergaderen met ASQ Global."
+    },
+    "hero": {
+      "highlighted_locations": "Uitgelichte Vergaderlocaties voor Succesvol Vergaderen",
+      "highlighted_locations_subtitle": "Ontdek de top van vergaderlocaties in Nederland met ASQ Global. Onze uitgelichte vergaderlocaties bieden de perfecte omgeving voor een succesvolle vergadering, met alle benodigde faciliteiten en een inspirerende sfeer. Of u nu in Amsterdam, Rotterdam of Utrecht wilt vergaderen, onze vergaderlocaties zijn er om aan al uw vergader behoeftes te voldoen. Vind een vergaderlocatie die bij uw wensen past en ervaar het gemak van professioneel vergaderen met ASQ Global. Boek vandaag nog uw ideale vergaderruimte en maak van elke bijeenkomst een succes.",
+      "label_search_where": "Plaatsnaam of locatie",
+      "label_title": "Geef je ontmoeting de ruimte",
+      "popular_regions": "Populaire provincies"
+    },
+    "howto": {
+      "label_button": "Klik hier",
+      "label_subtitle": "We helpen je daar graag bij",
+      "label_title_1": "Wil jij jouw locatie ook verhuren?",
+      "label_title_2": "Word gratis host"
+    },
+    "seo_text": {
+      "book_the_ideal_meeting_venue": {
+        "title": "Boek de Ideale Vergaderruimte met ASQ Global",
+        "text": "Het vinden en boeken van de ideale vergaderruimte is eenvoudig met ASQ Global. Ons gebruiksvriendelijke platform stelt je in staat om snel en efficiënt de perfecte vergaderlocatie te vinden. Met een groot aantal vergaderruimtes beschikbaar, kun je gemakkelijk de ruimte kiezen die het beste bij jouw vergader behoeften past. Ervaar het gemak van professioneel vergaderen door vandaag nog je vergaderruimte te boeken via ASQ Global."
+      },
+      "top_meeting_venues": {
+        "title": "Top Vergaderlocaties voor Elke Bijeenkomst",
+        "text": "Bij ASQ Global vind je een breed scala aan top vergaderlocaties die perfect zijn voor elke bijeenkomst. Of je nu een zakelijke vergadering, een creatieve brainstormsessie of een gezellige teambuildingsactiviteit plant, wij hebben de juiste vergaderlocatie voor elk doel. Onze vergaderlocaties zijn verspreid over heel Nederland en zijn voorzien van alle moderne gemakken die je nodig hebt voor een succesvol vergadering."
+      }
+    },
+    "testimonials": {
+      "testimonials_title": "Wat mensen denken over ASQ Global",
+      "toggle_option_names": {
+        "bookers": "Gebruikers",
+        "vendors": "Verhuurders"
+      }
+    },
+    "vendor": {
+      "features": {
+        "booking": {
+          "description": "Stuur offertes op maat, laat gasten automatisch boeken of beslis zelf. Met je eigen dashboard en de handige berichten service ben je altijd op de hoogte",
+          "title": "Real time boeken"
+        },
+        "chat": {
+          "description": "Makkelijk en daarom geliefd. Gebouwd voor effectieve communicatie tussen host en gast.",
+          "title": "Chat"
+        },
+        "finance": {
+          "description": "Het leukste gedeelte misschien. Je bepaalt zelf de prijs en wij garanderen een vlotte uitbetaling en zorgen voor de facturen en annuleringen. ",
+          "title": "Financieel"
+        }
+      },
+      "footer": {
+        "actions": {
+          "free": "100% gratis voor verhuurders",
+          "upload": "Word host"
+        },
+        "title": "Benut de ruimte(n) die je hebt!"
+      },
+      "heading": {
+        "actions": {
+          "register": "Word host"
+        },
+        "description": "ASQ Global is altijd opzoek naar nieuwe ruimtes. Heb je een prachtige locatie die geschikt is voor bijvoorbeeld kleine of grote vergaderingen, workshops, presentatie en/of trainingen? Meld je vergaderlocatie(s) bij ons aan en breng mensen bij elkaar!",
+        "introduction": "ASQ Global is een platform voor verhuur van sociaal-maatschappelijke locaties, transparant en eenvoudig in het gebruik",
+        "title": "Heb jij de ruimte?"
+      },
+      "questions": {
+        "actions": {
+          "chat": "Chat met ASQ Global",
+          "contact": "Stel je vraag hier"
+        },
+        "heading": "Populaire vragen",
+        "list": {
+          "booking_request": {
+            "description": "Natuurlijk, Je kunt er voor kiezen om boekingen \"automatisch\" te accepteren of \"op verzoek\". Zo bepaal je zelf eerst of de groep bij je past. ",
+            "title": "Kan ik over een boeking nadenken voor ik deze accepteer?"
+          },
+          "calendars": {
+            "description": "Je kunt de boekingen ook in je eigen kalender zien",
+            "title": "Zijn boekingen via ASQ Global ook zichtbaar in mijn andere kalenders? "
+          },
+          "call": {
+            "description": "De meeste mensen vinden chat handiger dan de telefoon voor eenvoudige vragen. Dus hebben we deze functionaliteit voor je ingebouwd. Alsjeblieft. ",
+            "title": "Gaan gasten me bellen voor informatie?"
+          },
+          "monitoring": {
+            "description": "Op ASQ Global heeft iedere host organisatie een eigen dashboard zodat je de verhuur goed kunt managen. De berichtenservice informeert je over belangrijke zaken zoals nieuwe boekingen.",
+            "title": "Hoe beheer ik mijn boekingen?"
+          },
+          "offers": {
+            "description": "Jazeker, je kunt gasten die geïnformeerd hebben een passende aanbieding sturen",
+            "title": "Kan ik mijn gasten aanbiedingen op maat sturen?"
+          },
+          "payout": {
+            "description": "ASQ Global betaalt na 48 uur automatisch uit op je bankrekening",
+            "title": "Wanneer wordt ik uitbetaald?"
+          }
+        }
+      },
+      "register": {
+        "actions": {
+          "join": "Word host"
+        },
+        "heading": {
+          "description": "We helpen je graag",
+          "title": "Ben je klaar om gasten welkom te heten en bij te verdienen? Het werkt heel eenvoudig en is helemaal gratis!"
+        },
+        "steps": {
+          "register": {
+            "description": "Verhuur je ruimte(n) zonder kosten: van kamer in een gebouw tot een hele kerk en alles daar tussenin",
+            "title": "Adverteer je ruimte gratis"
+          },
+          "spaces": {
+            "description": "Van te voren kun je met geïnteresseerde gasten chatten",
+            "title": "Verwelkom je eerste gast(en)"
+          },
+          "venue": {
+            "description": "Kies je eigen openingstijden, tarieven en vereisten voor gasten. ",
+            "title": "Bepaal hoe je wilt verhuren"
+          }
+        }
+      },
+      "space": {
+        "actions": {
+          "upload": "Word host"
+        },
+        "city": {
+          "description": "Laten we de ruimte die we hebben goed gebruiken!",
+          "title": "Onze steden zijn om te leven en te werken"
+        },
+        "help": {
+          "description": "ASQ Global vraagt een service fee van huurders",
+          "title": "100% gratis voor verhuurders"
+        },
+        "introduction": {
+          "description": "Wat ben je? Een kerk, buurthuis, museum, gemeentelijk vastgoed, cultuurtempel of een monument? Met ASQ Global kun je deze geweldige lokale en authentieke ruimten delen zodat mensen elkaar zakelijk en privé kunnen blijven ontmoeten",
+          "title": "Van pastorie tot sportclub..."
+        }
+      }
+    },
+    "what_we_do": {
+      "book_directly": {
+        "description": "Vind je een passende ruimte? Boek het direct! Betaal gelijk, zet hem in je agenda en je bent er helemaal klaar voor! ",
+        "title": "Je boekt direct!"
+      },
+      "connect": {
+        "description": "Wij zorgen voor het aanbod. Door het geautomatiseerde boekingssysteem boek je direct bij de verhuurder",
+        "title": "Wij brengen verhuurders en huurders bij elkaar "
+      },
+      "in_charge_of_account": {
+        "description": "Het gebruik van ASQ Global is kosteloos. Je account is altijd in je eigen beheer",
+        "title": "Je bent zelf de baas over je eigen account. "
+      },
+      "no_double_booking": {
+        "description": " Door de agenda synchronisatie kun je altijd zien of een ruimte beschikbaar is wanneer jij deze wilt reserveren. ",
+        "title": "Je krijgt nooit een dubbele boeking "
+      }
+    }
+  }
+}

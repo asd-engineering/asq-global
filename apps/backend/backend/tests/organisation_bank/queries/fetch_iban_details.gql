@@ -1,0 +1,12 @@
+query {
+    fetch_iban_details{
+      organisation_bank_id
+      organisation_id
+      bank_ascription
+      iban
+      is_active
+      account_type
+      is_joined_account
+      country_name
+    }
+}

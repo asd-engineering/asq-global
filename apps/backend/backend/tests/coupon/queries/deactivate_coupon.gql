@@ -1,0 +1,6 @@
+mutation DeactivateCoupon($coupon_id: Int!) {
+    deactivate_coupon(coupon_id: $coupon_id) {
+        coupon_id
+        is_active
+    }
+}

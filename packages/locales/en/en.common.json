@@ -1,0 +1,171 @@
+{
+  "common": {
+    "activation_status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "advised": "advised",
+    "applied": "Applied",
+    "apply": "Apply",
+    "author": "Author",
+    "breadcrumbs": {
+      "search": "Search results"
+    },
+    "back": "Back",
+    "booker": "Guest",
+    "cancel": "Cancel",
+    "close": "Close",
+    "closed": "Closed",
+    "country": "the Netherlands",
+    "day": "day | days",
+    "email": "Email",
+    "errors": {
+      "account": {
+        "has_unpaid_reservations": "You have unpaid reservations",
+        "verification_code_incorrect": "Code is incorrect or expired"
+      },
+      "availability_management": {
+        "non_working_day_selected": "Non-working days can be managed in a week view only"
+      },
+      "bank_ascription": {
+        "already_validated": "Bank ascription was already validated",
+        "not_valid": "Your bank ascription does not match your company"
+      },
+      "bluem": {
+        "external_error": "An error occurred while processing your request. Please try again later or contact support"
+      },
+      "booking": {
+        "book_before_max_violation": "Unfortunately, this spice is not available at the time you selected. The host has set a reservation policy that sets a maximum time before the event. Please select a different time or day",
+        "book_before_min_violation": "Unfortunately, this spice is not available at the time you selected. The host has set a reservation policy that sets a minimum time before the event. Please select a different time or day",
+        "booking_attendees_violation": "Attendees number is higher than max allowed by the selected configuration. Please reduce the attendees number or pick bigger seats configuration",
+        "booking_limit_violation": "No more bookings allowed by the vendor this day. Please select another day",
+        "declining_not_allowed": "This booking can not be declined",
+        "inventory_limits_violated": "Some services are not available any more. Please, select another quantity or another service",
+        "mandatory_services_violated": "Host requested one or more mandatory services. Please, select them",
+        "space_availability_violated": "Sorry, this space is not available any more. Please select another time or contact the host",
+        "space_not_active": "Sorry, this space is not available any more. Please select another location",
+        "space_slots_violated": "Sorry, this space is not available any more. Please select another time or contact the host",
+        "venue_slots_violated": "Sorry, this space is not available any more. Please select another time or contact the host",
+        "venue_working_time_violated": "Sorry, this space is not available any more. Please select another time or contact the host"
+      },
+      "checked": "This field is required",
+      "code_injection": "Your submission contains restricted symbols and cannot be processed. Please remove any special characters or code-like elements and try again",
+      "collection": {
+        "not_found": "Your organisation is not a part of any collection. Please, contact the administration to create your organisation social page"
+      },
+      "coupon": {
+        "code_exists": "Coupon code exists",
+        "not_valid": "Unknown coupon code",
+        "too_many_invalid_requests": "You have entered too many invalid codes. Next try is possible after {n} minute | You have entered too many invalid codes. Next try is possible after {n} minutes"
+      },
+      "delete": {
+        "success": "{location_type} {name} has been removed",
+        "reject": "The {location_type} can't be removed while there are active bookings"
+      },
+      "email": {
+        "exists": "This e-mail is already in use",
+        "invalid_new_email": "You need to enter your new email address here",
+        "invalid_old_email": "You need to enter your old email address here",
+        "not_found": "Account not found",
+        "sending_error": "The user with this e-mail is already assigned to your organization"
+      },
+      "emails": {
+        "not_valid": "Invalid e-mail address"
+      },
+      "email_invalid": "Invalid e-mail format",
+      "iban": {
+        "incorrect_type": "This IBAN does not belong to a company",
+        "not_active": "IBAN is not active",
+        "not_valid": "IBAN number cannot be found",
+        "unknown": "IBAN unknown or it was not mapped to the bank ascription"
+      },
+      "iban_invalid": "You have entered a wrong IBAN code",
+      "image": {
+        "image_max_photos": "⚠ Max. 10 photos. Please remove a photo to upload a new one.",
+        "image_wrong_aspect_ratio": "⚠ Wrong aspect ratio",
+        "image_wrong_format": "⚠ Wrong image format. Available formats: {available_formats}",
+        "image_wrong_size": "⚠ Minimum image size for photos is 641x427",
+        "more_than_one_image": "⚠ Only one image can be uploaded",
+        "not_valid": "⚠ This image can not be uploaded. The file type is incorrect or the image size exceeds 20Mb",
+        "too_big": "⚠ Image size exceeds 20mb"
+      },
+      "invalid_user_name": "Name must contain only alphabetical symbols or hyphens",
+      "invalid_verification_code": "Invalid verification code",
+      "onboarding": {
+        "mandatory_fields": "Please complete all mandatory fields in all steps. Be sure you have selected the valid venue address from the dropdown",
+        "space_activation_not_allowed": "Your organisation is not allowed to activate spaces. Please contact the administration"
+      },
+      "organisation_exists": "This organisation is already registered. Please use the support chat for further assistance",
+      "phone": {
+        "exists": "This phone is already in use",
+        "not_found": "Account not found",
+        "not_valid": "Phone number  invalid",
+        "parsing_error": "Invalid phone number",
+        "validation": "Invalid phone number"
+      },
+      "rate_limit": "You have sent too many requests, please try again later",
+      "required": "This field is required",
+      "same": "You have entered the same data, please change it",
+      "something_wrong": "Something went wrong. Please contact support",
+      "team_members": {
+        "already_invited": "Team member has already been invited"
+      }
+    },
+    "free": "Free",
+    "hour": "hour | hours",
+    "known": "Featured in",
+    "languages": {
+      "dutch": "Nederlands",
+      "english": "English"
+    },
+    "loading": "Loading...",
+    "month": "Month",
+    "month_plural": "month | months",
+    "no": "No",
+    "preSaveActionModal": {
+      "title": "Action required",
+      "info": {
+        "book": "You have unfinished booking process. Continue?",
+        "chat": "You have chat requested. Continue?",
+        "coupon": "You have coupon requested. Continue?",
+        "space_activation": "You have unfinished space activation action. Continue?"
+      }
+    },
+    "price_euro": "€{n}",
+    "published": "Published",
+    "reset": "Reset",
+    "search": "Search",
+    "search_bar": "Find your space!",
+    "search_with_filters": "Search with filters",
+    "seating_capacity": "Seating capacity",
+    "share": "Share",
+    "show": "Show {info}",
+    "show_on_map": "Show on map",
+    "service_worker": {
+      "update": "OK",
+      "update_message": "The website has been updated to a new version. The page will automatically refresh in {count} seconds to access the latest content. Click \"OK\" if you wish to refresh immediately"
+    },
+    "sms": "SMS",
+    "social_sharing": {
+      "copy": "Copy link",
+      "email": "Send to e-mail",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "link_copied": "Link has been copied to your clipboard",
+      "pinterest": "Pinterest",
+      "subtitle": "Tell your friends about this space",
+      "title": "Share",
+      "twitter": "X"
+    },
+    "space": "Space",
+    "spaces": "Spaces",
+    "spaces_countable": "space | spaces",
+    "update": "Update",
+    "vat": "VAT",
+    "vendor": "Host",
+    "venue": "Venue",
+    "week": "Week",
+    "week_plural": "week | weeks",
+    "yes": "Yes"
+  }
+}

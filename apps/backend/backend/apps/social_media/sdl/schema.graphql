@@ -1,0 +1,11 @@
+input SocialMediaInput {
+    "Social media ID"
+    social_media_id: Int!
+    "Link to the social media page"
+    social_media_link: String!
+}
+type SocialMedia {
+    social_media_id: Int!
+    social_media_name: String!
+    label_id: Int!
+}

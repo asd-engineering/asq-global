@@ -1,0 +1,148 @@
+{
+  "customer": {
+    "common": {
+      "show_less": "Show {n} less",
+      "show_more": "Show {n} more"
+    },
+    "space": {
+      "activities": {
+        "activities": "Supported activities"
+      },
+      "additional_facilities": {
+        "added": "Remove",
+        "price_label": "Add",
+        "required_extra_service": "Required",
+        "title": "On demand facilities in this room",
+        "venue_list_label": "On demand facilities in this location"
+      },
+      "attendees": {
+        "content_title": "Please select how many guests is coming to the meeting",
+        "error_text": "Please provide the expected guests number",
+        "guests": "Guests",
+        "popover_content": "Check out the other room configuration options below, the capacity of the room may vary due to the configuration you choose. View options at the bottom of this page",
+        "toast_message": "The number of guests has been changed"
+      },
+      "book_preview": {
+        "accept_discount": "Accept",
+        "back_to_original_booking": "Go back to original booking",
+        "booking_slots_error": "Please select date and time range for your booking",
+        "book_now": "Book this space",
+        "cancel_discount": "Cancel",
+        "discount_level": "{count}% discount",
+        "discount_remove": "Remove {count}% discount",
+        "discount_request": "Request {count}% social discount",
+        "discount_tooltip": "ASQ Global offer their hosts the opportunity to grant or decline a discount. For this reason a \"direct\" booking becomes a booking \"request\" when you decide to apply for a social discount. Wish to book without delay? Book without activating a discount. The booking process for spaces that are only available on request is unaffected",
+        "price": {
+          "excl": {
+            "subtitle": " · Excl. VAT",
+            "title": "Total"
+          },
+          "incl": {
+            "subtitle": " · VAT breakdown",
+            "title": "Total"
+          },
+          "total_incl": "Total, incl. VAT"
+        },
+        "request_booking": "Request this space",
+        "request_update": "Request booking update",
+        "select_guest_role": "Select guest role to book",
+        "vat": "vat {n}%"
+      },
+      "catering": {
+        "title": "Catering"
+      },
+      "configurations": {
+        "added": "Selected",
+        "add_free": "Add · Free",
+        "max_attendees": "Max {n} attendees",
+        "select": "Select",
+        "title": "Configurations supported"
+      },
+      "contact": {
+        "cancel_rule": {
+          "description": "Cancellation with 100% refund is available {hours} hours before the event start",
+          "title": "Cancellation rule"
+        }
+      },
+      "date_time": {
+        "day": "Select day",
+        "month": "Month",
+        "time": "Time slot",
+        "title": "Select date & time",
+        "week": "Week"
+      },
+      "default_facilities": "Default facilities in this location",
+      "details": {
+        "DIRECT": "Direct booking",
+        "location_introduction": "You can find the entrance at the corner next door to Tesco",
+        "MANUAL": "Booking request",
+        "space_size": {
+          "label": "Space size",
+          "size": "{n} m2"
+        }
+      },
+      "nearby": {
+        "continue_search": "Continue search",
+        "venue_page": "Venue page",
+        "title": "Nearby venues"
+      },
+      "organisation_rating": {
+        "title": "Host reliability rating"
+      },
+      "share": {
+        "copy_link": "Copy link",
+        "send_email": "Send to e-mail address",
+        "send_messenger": "Send in Messenger",
+        "subtitle": "Tell your friends about this space",
+        "title": "Share"
+      },
+      "space": "The Space",
+      "unpaid_reservation_modal": {
+        "action_button_label": "Proceed",
+        "cancel_button_label": "Go back",
+        "selector_placeholder": "Please select a booking to cancel",
+        "subtitle": "To continue, your need to cancel one of the previous reservations",
+        "title": "You already have {n} unpaid reservation created | You already have {n} unpaid reservations created"
+      }
+    },
+    "venue": {
+      "details": {
+        "address": "Nieuwe Herengracht 18, 1018 DP Amsterdam, Nederland",
+        "contact_host": "Contact host",
+        "contact_person": "Contact location",
+        "title": "Diaconate",
+        "venue": "Meet, work or gather at {venue_name} in {city_name}",
+        "venue_details": "The studio is below our appartment, in a 17th century building, just near the « Collège des Bernardins », rue de Poissy. \n\nThe studio, at the 2nd floor ( no elevator) is 15m3, the dinner table (200X160) is on a mezzanine, there’s a small bathroom with shower and WC , a fully fitted kitchen with fridge, microwave and everything needed for cooking and eating.",
+        "working_days_hours": "Business days & hours"
+      },
+      "facilities": {
+        "facilities": "Facilities",
+        "general": "General",
+        "kitchen": "Kitchen (can be used)",
+        "lockers": "Lockers",
+        "parking": "Parking (no assistant)",
+        "printer": "Printer",
+        "scanner": "Scanner"
+      },
+      "features": {
+        "bar": "Bar/cafe",
+        "category": "Catering",
+        "features": "Features",
+        "inspiring": "Inspiring location",
+        "overnight_root": "Rooms for overnight stay",
+        "public_transport": "Public transport nearby",
+        "wheelchair": "Wheelchair accessible"
+      },
+      "location": {
+        "location": "Location"
+      },
+      "spaces": {
+        "show_more": "SHOW_10_MORE,",
+        "spaces": "Available spaces",
+        "spaces_in_venue": "Available spaces at {venue_name} in {city_name}",
+        "starting_price": "Starting from",
+        "supported_activities": "Supported activities"
+      }
+    }
+  }
+}

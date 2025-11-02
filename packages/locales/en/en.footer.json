@@ -1,0 +1,48 @@
+{
+  "footer": {
+    "security_policy": {
+      "action": "Action:",
+      "conclusion": {
+        "content": "By following this policy, ethical hackers will help ensure the security of the company's systems and assets. If you have any questions about this policy or the procedures for reporting vulnerabilities, please contact the relevant department.",
+        "title": "Conclusion:"
+      },
+      "confidentiality": {
+        "content": "Ethical hackers must maintain the confidentiality of all information obtained during security assessments and not disclose any information to unauthorized parties. This includes the reporting of vulnerabilities, the methods used to identify them, and any information obtained during the assessment.",
+        "title": "Confidentiality:"
+      },
+      "definition": "Definition:",
+      "introduction": {
+        "content": "This policy outlines the procedures and guidelines for ethical hackers when conducting security assessments for the company. Ethical hackers are responsible for identifying potential security vulnerabilities in the company's systems and infrastructure, and reporting these findings in a timely and professional manner.",
+        "title": "Introduction:"
+      },
+      "levels": {
+        "content": "The following 5 levels outline the severity of the issues found during a security assessment, and the appropriate action to be taken by the ethical hacker:",
+        "level_five_action": "The ethical hacker should immediately report the finding to the relevant department and work closely with the department to ensure that the issue is addressed as soon as possible. The company may also require the ethical hacker to take appropriate actions to mitigate the risk until a permanent solution can be implemented.",
+        "level_five_definition": "Issues that pose an immediate and significant risk to the company and its assets, and require immediate action.",
+        "level_five_title": "Level 5: Emergency Vulnerability",
+        "level_four_action": "The ethical hacker should immediately report the finding to the relevant department, provide a detailed recommendation for remediation, and work closely with the department to ensure that the issue is addressed as soon as possible.",
+        "level_four_definition": "Issues that have a critical risk to the company and its assets, and have the potential to cause significant harm.",
+        "level_four_title": "Level 4: Critical Vulnerability",
+        "level_one_action": "The ethical hacker should report the finding to the relevant department and provide a recommendation for remediation.",
+        "level_one_definition": "Issues that have a low risk to the company and its assets.",
+        "level_one_title": "Level 1: Minor Vulnerability",
+        "level_three_action": "The ethical hacker should immediately report the finding to the relevant department, provide a detailed recommendation for remediation, and follow up to ensure that the issue is addressed as a priority.",
+        "level_three_definition": "Issues that have a significant risk to the company and its assets.",
+        "level_three_title": "Level 3: Significant Vulnerability",
+        "level_two_action": "The ethical hacker should report the finding to the relevant department, provide a recommendation for remediation, and follow up to ensure that the issue is addressed in a timely manner.",
+        "level_two_definition": "Issues that have a moderate risk to the company and its assets.",
+        "level_two_title": "Level 2: Moderate Vulnerability",
+        "title": "Levels of Issues:"
+      },
+      "requirements": {
+        "content": "All findings must be reported in a professional and concise manner, using the company's standard reporting template. The report should include the following information:",
+        "requirement_four": "Evidence of the vulnerability (e.g. screenshots, logs)",
+        "requirement_one": "A description of the vulnerability",
+        "requirement_three": "Recommendations for remediation",
+        "requirement_two": "The level of risk associated with the vulnerability",
+        "title": "Reporting Requirements:"
+      },
+      "title": "ASQ Global B.V. Security Policy"
+    }
+  }
+}

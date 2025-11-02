@@ -1,0 +1,31 @@
+mutation updateSpacesAvailability($input: SpacesAvailabilityInput!) {
+  manage_spaces_availability(input: $input) {
+    space_availability_id
+    is_opened
+    slot_from
+    slot_to
+    space_id
+    slot_description
+  }
+}
+
+
+query venueWorkingTime($venueId: Int!) {
+  specific_venue(venue_id: $venueId) {
+    venue_id
+    working_time {
+      week_day
+      open_time
+      close_time
+    }
+    venue_spaces(show_all_spaces: true) {
+      space_id
+      space_name
+      space_reference
+      internal_name
+      space_images {
+        image_url
+      }
+    }
+  }
+}

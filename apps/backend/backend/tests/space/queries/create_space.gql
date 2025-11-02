@@ -1,0 +1,40 @@
+mutation (
+    $venue_id: Int!,
+    $first_category_id: Int!,
+    $second_category_id: Int!
+) {
+    create_space (
+        input: {
+            venue_id: $venue_id
+            internal_name: "Internal name"
+            booking_limit: 4
+            space_size: 30
+            has_discount: false
+            space_booking_type: DIRECT
+            label_id: 1
+            service_break: 30
+            short_day_price: 30.0
+            half_day_price: 45.0
+            day_price: 60.0
+            full_day_price: 100.0
+            wifi_name: "WIFI"
+        }
+    ) {
+        space_id
+        space_name
+    }
+    bulk_create_space_categories (
+        objects: [
+            {
+                category_id: $first_category_id
+                has_mandatory: false
+            }
+            {
+                category_id: $second_category_id
+                has_mandatory: false
+            }
+        ]
+    ) {
+        category_id
+    }
+}

@@ -1,0 +1,7 @@
+query AllSocialMedia {
+    get_all_social_media {
+        social_media_id
+        social_media_name
+        label_id
+    }
+}

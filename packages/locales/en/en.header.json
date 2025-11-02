@@ -1,0 +1,28 @@
+{
+  "header": {
+    "about_us": "About us",
+    "blog": "Blog",
+    "button_label_login": "Login",
+    "button_label_signup": "Sign up",
+    "contact": "Contact",
+    "faq": "Helpdesk",
+    "input_placeholder_search": "Search",
+    "home": "Home",
+    "link_label_account": "Account",
+    "link_label_admin": "Admin",
+    "link_label_bookings": "Bookings",
+    "link_label_dashboard": "Dashboard",
+    "link_label_favorites": "Favorites",
+    "link_label_help": "Help",
+    "link_label_host": "Subletting for free?",
+    "link_label_language": "Language",
+    "link_label_messages": "Messages",
+    "link_label_notifications": "Notifications",
+    "link_label_other_cities": "Other cities",
+    "link_label_services": "Services",
+    "link_label_spaces": "Spaces",
+    "tab_label_cities": "Cities",
+    "tab_label_more": "More",
+    "tab_label_regions": "Regions"
+  }
+}

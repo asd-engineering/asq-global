@@ -1,0 +1,10 @@
+query ($booking_hash: String!) {
+    specific_booking_by_hash (booking_hash: $booking_hash) {
+        booking_history {
+            booking_status
+            order_state
+            order_status
+            ts_created
+        }
+    }
+}

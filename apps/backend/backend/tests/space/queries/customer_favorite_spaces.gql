@@ -1,0 +1,6 @@
+query CustomerFavoriteSpaces ($pagination: Pagination) {
+    customer_favorite_spaces (pagination: $pagination) {
+        space_id
+        space_name
+    }
+}

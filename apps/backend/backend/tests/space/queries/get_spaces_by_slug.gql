@@ -1,0 +1,12 @@
+query ($space_slugs: [String!]!) {
+    get_spaces_by_slug(space_slugs: $space_slugs) {
+        space_id
+        space_name
+        internal_name
+        space_images {
+            image_id
+            image_url
+        }
+        half_day_price
+    }
+}

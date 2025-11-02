@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Remote debugging",
+            "sourceMaps": true,
+            "breakOnLoad": true,
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceRoot}",
+            "skipFiles": [
+                "${workspaceFolder}/node_modules/**/*",
+                "**/frontend/webpack/**",
+                "/maps.googleapis.com/**"
+            ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Launch Webpack",
+            "program": "${workspaceRoot}/src/server.js",
+            "cwd": "${workspaceRoot}",
+            "sourceMaps": true,
+            "skipFiles": [
+                "${workspaceFolder}/node_modules/**/*"
+            ]
+        }
+    ]
+  }

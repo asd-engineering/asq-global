@@ -1,0 +1,7 @@
+query ($venue_id: Int!){
+  get_day_overview(venue_id: $venue_id){
+    booking_id
+    week_number
+    day_number
+  }
+}

@@ -1,0 +1,27 @@
+{
+    "type": "message.read",
+    "cid": "space:e09df9d4fff3adf1986c7f2121c8d3cc",
+    "channel_id": "e09df9d4fff3adf1986c7f2121c8d3cc",
+    "channel_type": "space",
+    "user": {
+        "id": "990644d7-dfc5-4c21-a05a-263c013d26d0",
+        "role": "user",
+        "created_at": "2021-11-25T16:52:05.193113Z",
+        "updated_at": "2021-11-25T16:55:12.694125Z",
+        "last_active": "2021-11-25T16:52:05.193113Z",
+        "banned": false,
+        "online": true,
+        "channel_last_read_at": "2021-11-25T16:55:17.02786688Z",
+        "unread_count": 0,
+        "account_id": "2140",
+        "avatar_link": "https://lh3.googleusercontent.com/a-/AOh14GiwmK-9u-eZ8K8iei6csTQdkp2oW17_iiQ=s96-c",
+        "name": "John Doe",
+        "total_unread_count": 0,
+        "email": "john.doe@asq.global",
+        "phone": "+100000000",
+        "unread_channels": 0,
+        "account_role": "customer",
+        "channel_unread_count": 0
+    },
+    "created_at": "2021-11-25T16:55:17.028508863Z"
+}

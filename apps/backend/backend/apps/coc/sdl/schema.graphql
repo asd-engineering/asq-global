@@ -1,0 +1,6 @@
+type Company {
+    legal_name: String!
+    coc_number: String!
+    vat_number: String
+    address: String
+}

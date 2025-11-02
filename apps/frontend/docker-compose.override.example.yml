@@ -1,0 +1,18 @@
+version: '3.6'
+
+services:
+  postgres_backend:
+    image: ghcr.io/asd-engineering/asq-postgresql-backend:10-alpine-master
+
+  redis_backend:
+    image: redis:5.0.4-alpine3.9
+
+  backend:
+    # Change the image to any tag you need to test:
+    #   ghcr.io/asd-engineering/asq-backend:<tag>
+    image: ghcr.io/asd-engineering/asq-backend:develop-latest
+
+  message_master_worker:
+    # Change the image to any tag you need to test:
+    #   ghcr.io/asd-engineering/asq-message-engine:<tag>
+    image: ghcr.io/asd-engineering/asq-message-engine:master-latest

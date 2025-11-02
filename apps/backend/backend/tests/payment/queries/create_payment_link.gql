@@ -1,0 +1,7 @@
+mutation (
+    $input: PaymentInput!
+) {
+    create_payment_link (input: $input) {
+        payment_link
+    }
+}

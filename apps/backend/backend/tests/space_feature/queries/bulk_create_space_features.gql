@@ -1,0 +1,7 @@
+mutation ($feature_ids: [Int!]! $space_id: Int!) {
+    bulk_create_space_features(feature_ids: $feature_ids space_id: $space_id) {
+        feature_id
+        feature_type
+        feature_name
+    }
+}

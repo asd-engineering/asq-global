@@ -1,0 +1,9 @@
+query ($slug: String!) {
+    get_collection(slug: $slug) {
+        social_media {
+            social_media_id
+            social_media_link
+            social_media_name
+        }
+    }
+}

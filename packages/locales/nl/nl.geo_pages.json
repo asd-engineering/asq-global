@@ -1,0 +1,76 @@
+{
+  "geo_pages": {
+    "breadcrumbs": {
+      "city": "stad",
+      "home": "Home",
+      "locations": "Locaties",
+      "region": "Province",
+      "regions": "provincies",
+      "space": "Ruimte",
+      "venue": "Locatie"
+    },
+    "city_page": {
+      "find_more_button": "Ontdek meer locaties in {region}",
+      "venues_available": "Beschikbare ruimten in {n}"
+    },
+    "footer": {
+      "close_label": "De stadsgegevens zijn bijgewerkt",
+      "revert_changes": "Wijzigingen ongedaan maken",
+      "save_changes": "Bewaar wijzigingen",
+      "save_label": "De stadsgegevens zijn bijgewerkt"
+    },
+    "locations_page": {
+      "faq": [
+        {
+          "answer": "Wij bieden een breed scala aan vergaderruimtes, van kleine intieme ruimtes voor vertrouwelijke besprekingen tot grote zalen voor conferenties en presentaties of zalen voor diners, events of bedrijfsborrels.",
+          "question": "Welke soorten vergaderruimtes bieden jullie aan?"
+        },
+        {
+          "answer": "Ja, al onze vergaderlocaties zijn voorzien van moderne faciliteiten zoals audiovisuele apparatuur, wifi, en comfortabele meubels om uw vergadering zo effectief mogelijk te maken.",
+          "question": "Zijn de vergaderlocaties uitgerust met moderne faciliteiten?"
+        },
+        {
+          "answer": "Ja, bij veel van onze locaties kunt u catering diensten boeken. Neem contact op met de desbetreffende vergaderlocatie voor meer informatie over de mogelijkheden.",
+          "question": "Kan ik cateringdiensten boeken voor mijn vergadering?"
+        },
+        {
+          "answer": "Je kan eenvoudig een vergaderruimte boeken via onze website. Selecteer de gewenste locatie, datum en tijd en volg de stappen om uw reservering te bevestigen.",
+          "question": "Hoe kan ik een vergaderruimte boeken?"
+        },
+        {
+          "answer": "Ja, wij begrijpen dat plannen kunnen veranderen. Daarom bieden wij flexibele opties om jouw boeking aan jouw behoeften te laten voldoen. Neem contact met ons op voor meer informatie over onze annulerings- en wijzigingsbeleid.",
+          "question": "Bieden jullie flexibele boekingsopties aan?"
+        },
+        {
+          "answer": "De meeste van onze vergaderlocaties bieden parkeermogelijkheden. Controleer de specifieke locatiepagina voor meer informatie over parkeermogelijkheden en tarieven.",
+          "question": "Zijn er parkeermogelijkheden bij de vergaderlocaties?"
+        }
+      ]
+    },
+    "region_page": {
+      "accordion_description": "Bij ASQ Global bieden wij een breed scala aan vergaderlocaties door heel Nederland. Onze ruimtes zijn modern, goed uitgerust en perfect voor elke zakelijke bijeenkomst",
+      "accordion_header": "Vergaderlocaties voor Elke Zakelijke Bijeenkomst",
+      "title": "Huur vandaag nog je perfecte vergaderruimte in {region_name}"
+    },
+    "seo_text": [
+      {
+        "title": "Vergaderlocaties voor Inspirerende Bijeenkomsten",
+        "description": "Ben je op zoek naar een inspirerende vergaderlocatie voor jouw volgende bijeenkomst? Bij ASQ Global vind je een gevarieerd aanbod aan vergaderruimtes in verschillende steden door heel Nederland. Of je nu een intieme ruimte nodig heeft voor een kleine groep of een grote zaal voor een conferentie, wij hebben de perfecte locatie voor jou. Onze vergaderlocaties zijn uitgerust met moderne faciliteiten en technologieën om uw vergadering soepel en succesvol te laten verlopen. Boek vandaag nog uw ideale vergaderruimte bij ASQ Global en ervaar het gemak en de professionaliteit die wij bieden."
+      },
+      {
+        "title": "Vergaderlocaties in Nederland",
+        "description": "Bij ASQ Global hebben we een uitgebreid aanbod van <a class=\"link\" href=\"https://asq.global\">vergaderlocaties</a> in heel Nederland. Of je nu een vergaderlocatie in de natuur zoekt, een inspirerende vergaderlocatie met mogelijkheid tot overnachting, of een bijzondere vergaderlocatie midden in Nederland, wij hebben het allemaal. Onze vergaderlocaties variëren van kleinschalige vergaderlocaties tot grote vergaderzalen en alles daartussenin."
+      },
+      {
+        "title": "Vergaderzalen Huren",
+        "description": "Wil je een vergaderzaal huren voor uw volgende bijeenkomst? Bij ASQ Global kun je eenvoudig vergaderzalen reserveren die volledig zijn uitgerust met moderne faciliteiten. Van kleine vergaderzalen tot grote congreszalen, wij hebben de perfecte ruimte voor uw evenement. Huur een vergaderzaal in een van onze mooie vergaderlocaties en geniet van een professionele en efficiënte omgeving."
+      },
+      {
+        "title": "Inspirerende en Bijzondere Vergaderlocaties",
+        "description": "Inspiratie nodig voor jouw volgende vergadering? Onze inspirerende vergaderlocaties zijn ontworpen om creativiteit en productiviteit te stimuleren. Van hippe vergaderlocaties in het hart van de stad tot originele vergaderlocaties in de natuur, wij hebben een ruimte die perfect past bij uw behoeften. Ontdek onze bijzondere vergaderlocaties en ervaar hoe de juiste omgeving het verschil kan maken."
+      }
+    ],
+    "spaces_available": "Ruimten: {n}",
+    "region_space_counter": "{n} ruimten"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "signup_email": {
+    "button_label_action": "Sign up",
+    "button_label_action_social": "Continue",
+    "checkbox_label_subscribe": "Yes, I would like to receive marketing messages from ASQ Global.",
+    "errors": {
+      "email_empty": "Please enter your e-mail",
+      "email_incorrect": "E-mail format is incorrect",
+      "first_name_empty": "Please enter you name",
+      "first_name_incorrect": "Name cannot have symbols or numbers",
+      "last_name_empty": "Please enter you name",
+      "last_name_incorrect": "Name cannot have symbols or numbers",
+      "phone_empty": "Please enter your phone number",
+      "phone_incorrect": "Phone format is incorrect"
+    },
+    "infoblock_phone_usage": "⚠️ SMS is only used for pressing matters such as login and cancellations.",
+    "input_placeholder_email": "Email Address *",
+    "input_placeholder_first_name": "First Name *",
+    "input_placeholder_last_name": "Last name *",
+    "input_placeholder_phone": "Phone Number *",
+    "label_and": "and",
+    "label_header": "Sign Up using email",
+    "label_header_social": "Complete your account",
+    "label_header_social_info": "Please verify details acquired from",
+    "label_info": "By clicking Sign up or Continue with, I agree to ASQ Global’s",
+    "label_nondiscrimination_link": "Anti-discrimination policy",
+    "label_or": "or",
+    "label_payments_link": "Payments terms of Service",
+    "label_privacy_link": "Privacy Policy",
+    "label_social": "Sign up with",
+    "label_terms_link": "Terms of Service"
+  }
+}

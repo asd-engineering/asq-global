@@ -1,0 +1,10 @@
+query AllFeedbacks {
+    get_all_feedbacks {
+        feedback_id
+        avatar_url
+        user_name
+        user_company_name
+        user_company_position
+        feedback
+    }
+}

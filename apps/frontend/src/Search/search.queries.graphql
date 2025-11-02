@@ -1,0 +1,120 @@
+query spaceCategories {
+  spaceCategories {
+    categoryName
+    categoryId
+  }
+}
+
+query spaceFeatures {
+  getSpaceFeatures {
+    featureId
+    featureName
+    featureType
+    iconName
+  }
+}
+
+query venueFeatures {
+  getVenueFeatures {
+    featureName
+    featureId
+    featureType
+    iconName
+  }
+}
+
+query spaceServices {
+  getApiServiceSpace {
+    systemServiceName
+    systemServiceId
+  }
+}
+query venueServices {
+  getApiServiceVenue {
+    systemServiceName
+    systemServiceId
+  }
+}
+
+query configurations {
+  getApiConfiguration {
+    configurationId
+    configurationType
+  }
+}
+
+mutation search($token: String = "", $input: VenueFindInput!) {
+  mutationViewerApiKey(apiKey: $token) {
+    searchVenues(venueFindInput: $input) {
+      hits {
+        startingPrice
+        venueId
+        venueName
+        latitude
+        venueUrl
+        organisationRating
+        venueType
+        longitude
+        workingTime {
+          closeTime
+          openTime
+          weekDay
+        }
+        city
+        address
+        images
+        spaces {
+          activities
+          images
+          bookingType
+          halfDayPrice
+          spaceId
+          features
+          spaceName
+          spaceUrl
+          internalName
+          spaceSize
+          isAfterpayAllowed
+          attendees {
+            minGuests
+            maxGuests
+          }
+          isHighlighted
+          isNew
+          isFavorite
+        }
+      }
+      priceHistogram {
+        bins {
+          count
+          from
+          to
+        }
+        maxPrice
+        minPrice
+      }
+      availableFilters {
+        attendeesFrom
+        attendeesTo
+        categories
+        configurations
+        facilities
+        features
+        isDirectBooking
+        isFavorite
+        isSocial
+        isPostPayment
+        priceFrom
+        priceTo
+      }
+      similaritySuggestions {
+        cities
+        regions
+        spaces
+        venues
+      }
+    }
+  }
+}
+
+

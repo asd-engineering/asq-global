@@ -1,0 +1,14 @@
+query ($collection_id: Int! $venue_id: Int $pagination: Pagination) {
+    get_collection_spaces(
+        collection_id: $collection_id
+        venue_id: $venue_id
+        pagination: $pagination
+    ) {
+        result {
+            space_id
+        }
+        page
+        size
+        total_pages
+    }
+}

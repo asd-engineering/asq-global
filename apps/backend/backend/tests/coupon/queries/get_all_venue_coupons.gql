@@ -1,0 +1,8 @@
+query ($venue_id: Int!) {
+    get_all_venue_coupons(venue_id: $venue_id) {
+        coupon_id
+        space {
+            space_id
+        }
+    }
+}

@@ -1,0 +1,67 @@
+mutation updateCityDetails($input: SeoCityDetails!) {
+  update_city_seo(input: $input) {
+    location_id
+  }
+}
+
+mutation updateSpaceSeoDetails($input: SpaceSeoDetails!) {
+  update_space_seo(input: $input) {
+    description
+  }
+}
+
+mutation deleteFeedback($feedbackId: Int!) {
+  delete_feedback(feedback_id: $feedbackId) {
+    feedback_id
+  }
+}
+
+mutation addFeedback(
+  $avatarImage: String
+  $userName: String!
+  $userCompanyName: String
+  $userCompanyPosition: String
+  $userRole: UserRoleState!
+  $feedback: String!
+) {
+  add_feedback(
+    avatar_image: $avatarImage
+    user_name: $userName
+    user_company_name: $userCompanyName
+    user_company_position: $userCompanyPosition
+    user_role: $userRole
+    feedback: $feedback
+  ) {
+    feedback_id
+  }
+}
+
+mutation editFeedback(
+  $feedbackId: Int!
+  $avatarImage: String
+  $userName: String
+  $userCompanyName: String
+  $userCompanyPosition: String
+  $userRole: UserRoleState
+  $feedback: String
+  $isAvatarChanged: Boolean!
+) {
+  edit_feedback(
+    feedback_id: $feedbackId
+    avatar_image: $avatarImage
+    user_name: $userName
+    user_company_name: $userCompanyName
+    user_company_position: $userCompanyPosition
+    user_role: $userRole
+    feedback: $feedback
+    is_avatar_changed: $isAvatarChanged
+  ) {
+    feedback_id
+  }
+}
+
+mutation editTopSpaces($input: [UpdatedSpaceTopInput!]!) {
+  edit_top_spaces(input: $input) {
+    space_id
+  }
+}

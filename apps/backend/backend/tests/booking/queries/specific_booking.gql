@@ -1,0 +1,33 @@
+query ($booking_id: Int!) {
+    specific_booking (booking_id: $booking_id) {
+        booking_id
+        slot_start
+        slot_end
+        ts_reservation_end
+        is_afterpay_requested
+        order {
+            order_id
+            order_subtotal
+            service_fee
+            vat_total
+            order_total_vat_excl
+            order_total
+            vendor {
+                account_id
+                organisation_id
+                first_name
+            }
+            booker {
+                account_id
+            }
+            order_items {
+                order_item_id
+                is_mandatory
+            }
+        }
+        origin {
+            booking_id
+        }
+        ts_created
+    }
+}

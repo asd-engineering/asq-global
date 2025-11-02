@@ -1,0 +1,14 @@
+query ($space_id: Int!) {
+    specific_space(space_id: $space_id) {
+        space_calendars{
+            account_id
+            space_id
+            calendar_deleted
+            is_synchronized
+            provider_name
+            profile_id
+            calendar_id
+            calendar_name
+        }
+    }
+}

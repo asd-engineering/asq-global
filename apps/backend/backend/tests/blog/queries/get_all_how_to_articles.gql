@@ -1,0 +1,9 @@
+query ($pagination: Pagination!) {
+    get_all_how_to_articles(pagination: $pagination) {
+        stories {
+            story
+        }
+        per_page
+        total
+    }
+}

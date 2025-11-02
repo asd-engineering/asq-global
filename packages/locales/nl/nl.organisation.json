@@ -1,0 +1,28 @@
+{
+  "organisation": {
+    "buttons": {
+      "search": "Zoeken & Filteren",
+      "show_all_spaces": "Toon alle",
+      "venue_page_btn": "deel van"
+    },
+    "editing_page": {
+      "about_us": "Over ons (max. 500 tekens)",
+      "about_us_placeholder": "Vertel over je collectie en waarom je ruimten verhuurt",
+      "company_name_label": "Bedrijfsnaam",
+      "preview_tip": "Paginavoorvertoning alleen beschikbaar na activering van de pagina",
+      "promo_text": "Advertentietekst",
+      "promo_text_placeholder": "Vertel waarom je ruimten aantrekkelijk zijn om te huren",
+      "social_links": "Links naar sociale media",
+      "social_links_popup": "Voeg links naar je sociale netwerken toe in het onderstaande blok"
+    },
+    "errors": {
+      "collection_logo": {
+        "missing": "Upload alstublieft een collectielogo"
+      }
+    },
+    "meet": "Huur bijzondere en unieke vergaderlocaties bij ",
+    "spaces_title": "Actieve Ruimtes in {venue_name}",
+    "spaces_title_all": "Alle actieve Ruimtes van {collection_name}",
+    "venues_title": "Locaties van {0} beschikbaar in:"
+  }
+}

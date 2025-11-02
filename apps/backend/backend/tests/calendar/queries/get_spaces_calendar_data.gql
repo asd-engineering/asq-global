@@ -1,0 +1,19 @@
+query (
+    $venue_id: Int
+    $space_ids: [Int!]
+    $week: Int
+    $months: [Int!]
+    $year: Int
+    $booking_edit_mode: BookingEditModeInput
+) {
+    get_spaces_calendar_data(
+        venue_id: $venue_id
+        space_ids: $space_ids
+        week: $week
+        months: $months
+        year: $year
+        booking_edit_mode: $booking_edit_mode
+    ) {
+        day
+    }
+}

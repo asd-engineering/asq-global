@@ -1,0 +1,8 @@
+mutation ManageSpacesAvailability ($input: SpacesAvailabilityInput!) {
+    manage_spaces_availability (input: $input) {
+      space_id
+      slot_from
+      slot_to
+      is_opened
+    }
+}

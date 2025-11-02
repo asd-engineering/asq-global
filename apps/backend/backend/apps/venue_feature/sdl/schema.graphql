@@ -1,0 +1,7 @@
+type VenueFeature {
+    venue_id: Int!
+    feature_id: Int!
+    feature_type: FeatureType!
+    feature_name: String!
+    description: String
+}

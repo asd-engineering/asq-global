@@ -1,0 +1,11 @@
+enum FeatureType {
+    VENUE
+    SPACE
+    GLOBAL
+}
+type Feature {
+    feature_id: Int!
+    feature_type: FeatureType!
+    feature_name: String!
+    description: String
+}

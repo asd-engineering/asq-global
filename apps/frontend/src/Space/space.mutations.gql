@@ -1,0 +1,151 @@
+mutation pageBySlug($input: PageBySlugInput!) {
+  postApiPage(pageBySlugInput: $input) {
+    accessInstructions
+    bookBeforeMinTh
+    bookingLimit
+    cancellationTh
+    dayPrice
+    discountDescription
+    discountPercentage
+    fullDayPrice
+    halfDayPrice
+    hasDiscount
+    hostApprovalTh
+    internalName
+    isActive
+    preparationTime
+    serviceBreak
+    shortDayPrice
+    spaceBookingType
+    spaceDescription
+    spaceId
+    spaceName
+    spaceReference
+    spaceImages {
+      imageId
+      imageUrl
+    }
+    spaceSize
+    spaceUrl
+    venueId
+    wifiCode
+    wifiName
+  }
+}
+
+mutation getPreliminaryBookingCalculations($input: BookingPreliminaryCalculationInput!) {
+  get_booking_preliminary_calculation(input: $input) {
+    space_price_with_service_fee_vat_excl
+    configuration_price_with_service_fee_vat_excl
+    order_items {
+      reference_id
+      order_item_price_with_service_fee_vat_excl
+    }
+    total_vat_excl
+    vat_21
+    vat_9
+    total_vat
+    total_vat_incl
+    discount
+    is_reservations_limit_reached
+    reservations_limit
+  }
+}
+
+mutation createBooking($input: SpaceBookingInputInput!, $token: String!) {
+  mutationViewerApiKey(apiKey: $token) {
+    postApiBookingSpace(spaceBookingInputInput: $input) {
+      bookingId
+    }
+  }
+}
+
+mutation addFeatures($feature_ids: [Int!]!, $space_id: Int) {
+  bulk_create_space_features(feature_ids: $feature_ids, space_id: $space_id) {
+    feature_id
+  }
+}
+
+mutation updateImagesList(
+  $input: ImageDeleteInput!
+  $spaceId: Int!
+  $token: String!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    patchApiImageSpaceSpaceIdBulk(imageDeleteInput: $input, spaceId: $spaceId) {
+      imageId
+    }
+  }
+}
+
+mutation addImages($images_ids: [Int!]!, $space_id: Int!) {
+  bulk_create_space_images(images_ids: $images_ids, space_id: $space_id) {
+    image_id
+  }
+}
+
+mutation removeSpace($spaceId: Int!, $token: String!) {
+  mutationViewerApiKey(apiKey: $token) {
+    deleteApiSpaceSpaceId(spaceId: $spaceId)
+  }
+}
+
+mutation updateSpaceDetails(
+  $spaceId: Int!
+  $input: SpaceUpdateInput!
+  $token: String!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    patchApiSpaceSpaceId(spaceId: $spaceId, spaceUpdateInput: $input) {
+      spaceId
+    }
+  }
+}
+
+mutation updateConfigurations(
+  $spaceId: Int!
+  $input: SpaceConfigurationUpdateInput!
+  $token: String!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    patchApiSpaceSpaceIdConfigurationBulk(
+      spaceId: $spaceId
+      spaceConfigurationUpdateInput: $input
+    ) {
+      configurationId
+    }
+  }
+}
+
+mutation addConfigurations(
+  $spaceId: Int!
+  $input: SpaceConfigurationCreateInput!
+  $token: String!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    postApiSpaceSpaceIdConfigurationBulk(
+      spaceId: $spaceId
+      spaceConfigurationCreateInput: $input
+    ) {
+      configurationId
+    }
+  }
+}
+
+mutation updateFacilities(
+  $input: BulkSpaceServicesUpdateInput!
+  $token: String!
+) {
+  mutationViewerApiKey(apiKey: $token) {
+    patchApiSpaceFacilityBulk(bulkSpaceServicesUpdateInput: $input) {
+      spaceId
+    }
+  }
+}
+mutation addFacilities($input: BulkSpaceServicesCreateInput!, $token: String!) {
+  mutationViewerApiKey(apiKey: $token) {
+    postApiSpaceFacilityBulk(bulkSpaceServicesCreateInput: $input) {
+      spaceId
+    }
+  }
+}
