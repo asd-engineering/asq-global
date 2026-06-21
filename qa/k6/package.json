@@ -6,7 +6,7 @@
   "dependencies": {
     "easygraphql-load-tester": "^2.0.5",
     "har-to-k6": "^0.3.3",
-    "ws": "^7.4.6"
+    "ws": "^7.5.11"
   },
   "scripts": {
     "k6:local": "k6 run",
