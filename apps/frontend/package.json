@@ -145,7 +145,7 @@
     "vuex-persistedstate": "^3.0.1",
     "webpack-strip-block": "^0.2.0",
     "workbox-window": "^6.5.4",
-    "ws": "^7.5.3"
+    "ws": "^7.5.11"
   },
   "devDependencies": {
     "@babel/plugin-proposal-class-properties": "^7.18.6",
