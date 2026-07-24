@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "21ddd032809876dc246a4f391648135c41f1645929fde8363513a4ed596ddfb6"
+            "sha256": "1a857d6b1f479c15cd7560504f6f07b19eeb17c0e4baf8ff672bd102c9d5044f"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -2649,11 +2649,12 @@
         },
         "setuptools": {
             "hashes": [
-                "sha256:0ff4183f8f42cd8fa3acea16c45205521a4ef28f73c6391d8a25e92893134f2e",
-                "sha256:c21c49fb1042386df081cb5d86759792ab89efca84cf114889191cd09aacc80c"
+                "sha256:025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef",
+                "sha256:29b23c360f22f414dc7336bb39178cc7bcbf6021ed2733cde173f09dba19abb3"
             ],
-            "markers": "python_version >= '3.8'",
-            "version": "==69.2.0"
+            "index": "pypi",
+            "markers": "python_version >= '3.10'",
+            "version": "==83.0.0"
         },
         "smmap": {
             "hashes": [
