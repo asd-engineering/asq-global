@@ -90,7 +90,7 @@
     "graphql-tag": "^2.12.6",
     "html-webpack-plugin": "^5.5.3",
     "http-proxy-middleware": "^2.0.6",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.3.0",
     "lint-staged": "^13.2.3",
     "lodash": "^4.17.21",
     "markerwithlabel": "^2.0.2",
