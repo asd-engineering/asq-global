@@ -82,7 +82,7 @@
     "date-fns": "^2.29.3",
     "dotenv": "^16.3.1",
     "drag-select-vue": "^1.8.0",
-    "express": "^4.18.2",
+    "express": "^4.22.2",
     "glob": "^8.1.0",
     "gmap-vue": "^3.5.4",
     "graphql": "^14.7.0",
