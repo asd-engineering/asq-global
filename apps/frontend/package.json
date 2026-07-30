@@ -167,7 +167,7 @@
     "@vue/cli-plugin-router": "~4.5.0",
     "@vue/cli-plugin-typescript": "~4.5.18",
     "@vue/cli-plugin-vuex": "~5.0.8",
-    "@vue/cli-service": "~4.5.18",
+    "@vue/cli-service": "~5.0.9",
     "@vue/eslint-config-typescript": "^11.0.0",
     "babel-helper-vue-jsx-merge-props": "^2.0.3",
     "babel-plugin-transform-vue-jsx": "^3.7.0",
